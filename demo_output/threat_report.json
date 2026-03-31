@@ -1,0 +1,5446 @@
+{
+  "report_title": "ThreatIntel — Threat Intelligence Report",
+  "generated_at": "2026-03-31T17:18:45.963192+00:00",
+  "generator": "ThreatIntel Platform by Edward Marez",
+  "version": "1.0.0",
+  "summary": {
+    "total": 71,
+    "active": 71,
+    "expired": 0,
+    "whitelisted": 0,
+    "by_type": {
+      "ipv4": 18,
+      "domain": 25,
+      "md5": 2,
+      "sha1": 1,
+      "sha256": 2,
+      "url": 14,
+      "email": 9
+    },
+    "by_status": {
+      "active": 71
+    },
+    "avg_reputation_score": 50.5,
+    "multi_feed_iocs": 19,
+    "feeds_ingested": 3,
+    "feed_ids": [
+      "sample_feed_1",
+      "sample_feed_2",
+      "sample_stix_bundle"
+    ],
+    "score_bands": {
+      "critical": 0,
+      "high": 9,
+      "medium": 59,
+      "low": 2,
+      "benign": 1
+    },
+    "campaign_count": 2,
+    "mitre_technique_count": 18
+  },
+  "feed_inventory": [
+    {
+      "feed_id": "sample_feed_1",
+      "source_path": "feeds/sample_feed_1.csv",
+      "fmt": "csv",
+      "confidence": 3,
+      "ttl_days": 90,
+      "description": "",
+      "campaign": null,
+      "ingested_at": "2026-03-31T17:18:45.927647+00:00",
+      "ioc_count": 47,
+      "parse_errors": []
+    },
+    {
+      "feed_id": "sample_feed_2",
+      "source_path": "feeds/sample_feed_2.json",
+      "fmt": "json",
+      "confidence": 3,
+      "ttl_days": 90,
+      "description": "",
+      "campaign": null,
+      "ingested_at": "2026-03-31T17:18:45.930119+00:00",
+      "ioc_count": 30,
+      "parse_errors": []
+    },
+    {
+      "feed_id": "sample_stix_bundle",
+      "source_path": "feeds/sample_stix_bundle.json",
+      "fmt": "stix",
+      "confidence": 3,
+      "ttl_days": 90,
+      "description": "",
+      "campaign": null,
+      "ingested_at": "2026-03-31T17:18:45.931240+00:00",
+      "ioc_count": 19,
+      "parse_errors": []
+    }
+  ],
+  "top_iocs": [
+    {
+      "value": "http://darkvipr-update1.xyz/payload/loader.exe",
+      "ioc_type": "url",
+      "status": "active",
+      "reputation_score": 66,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1",
+        "sample_stix_bundle"
+      ],
+      "first_seen": "2024-01-25T00:00:00+00:00",
+      "last_seen": "2024-12-31T23:59:59+00:00",
+      "tags": [
+        "dropper",
+        "exe_download",
+        "name:URL: http://darkvipr-update1.xyz/payload/loader.exe",
+        "malware:darkviper_loader",
+        "malicious-activity",
+        "cleartext_http",
+        "malware_ext:.exe",
+        "suspicious_path"
+      ],
+      "confidence": 5,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1583.001",
+        "T1105",
+        "T1027",
+        "T1036"
+      ],
+      "enrichment": {
+        "url_analysis": {
+          "scheme": "http",
+          "host": "darkvipr-update1.xyz",
+          "path": "/payload/loader.exe",
+          "port": null,
+          "is_https": false,
+          "has_ip_host": false,
+          "has_suspicious_path": true,
+          "path_keywords": [
+            "payload",
+            "loader"
+          ],
+          "malware_extension": true,
+          "advanced_suspicious_path": false,
+          "file_extension": ".exe"
+        },
+        "host_context": {
+          "type": "domain",
+          "tld": "xyz",
+          "tld_suspicious": true,
+          "dga_score": 0.358
+        },
+        "enriched_at": "2026-03-31T17:18:45.931970+00:00",
+        "score_breakdown": {
+          "base_type": 8,
+          "feed_presence": 12.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 17.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "http://185.234.219.45/gate.php",
+      "ioc_type": "url",
+      "status": "active",
+      "reputation_score": 64,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1",
+        "sample_stix_bundle"
+      ],
+      "first_seen": "2024-01-20T00:00:00+00:00",
+      "last_seen": "2024-12-31T23:59:59+00:00",
+      "tags": [
+        "c2_panel",
+        "gate",
+        "name:URL: http://185.234.219.45/gate.php",
+        "malicious-activity",
+        "malware:darkviper_rat",
+        "cleartext_http",
+        "ip_literal_host",
+        "suspicious_path"
+      ],
+      "confidence": 5,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1105",
+        "T1027",
+        "T1036",
+        "T1041"
+      ],
+      "enrichment": {
+        "url_analysis": {
+          "scheme": "http",
+          "host": "185.234.219.45",
+          "path": "/gate.php",
+          "port": null,
+          "is_https": false,
+          "has_ip_host": true,
+          "has_suspicious_path": true,
+          "path_keywords": [
+            "gate"
+          ],
+          "malware_extension": false,
+          "advanced_suspicious_path": true,
+          "file_extension": ".php"
+        },
+        "host_context": {
+          "type": "ip",
+          "geolocation": {
+            "country": "NL",
+            "asn": "AS209588",
+            "org": "Serverius Holding",
+            "method": "prefix_heuristic"
+          },
+          "is_ip_literal": true
+        },
+        "enriched_at": "2026-03-31T17:18:45.931907+00:00",
+        "score_breakdown": {
+          "base_type": 8,
+          "feed_presence": 12.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 15.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "secure-login-verification.xyz",
+      "ioc_type": "domain",
+      "status": "active",
+      "reputation_score": 62,
+      "threat_categories": [
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "first_seen": "2024-02-01T00:00:00+00:00",
+      "last_seen": "2024-12-31T23:59:59+00:00",
+      "tags": [
+        "phishing",
+        "credential_harvesting",
+        "brand_impersonation",
+        "name:DOMAIN: secure-login-verification.xyz",
+        "malware:credstorm_kit",
+        "dga_candidate",
+        "suspicious_tld:xyz"
+      ],
+      "confidence": 5,
+      "campaign": "CredStorm",
+      "mitre_techniques": [
+        "T1566.002",
+        "T1583.001",
+        "T1071.004",
+        "T1036",
+        "T1539"
+      ],
+      "enrichment": {
+        "domain_analysis": {
+          "tld": "xyz",
+          "tld_suspicious": true,
+          "subdomain_depth": 0,
+          "entropy": 3.733660689688186,
+          "consonant_ratio": 1.0909090909090908,
+          "dga_score": 0.478,
+          "is_punycode": false,
+          "is_known_benign": false,
+          "is_cdn": false,
+          "infrastructure_pattern": false,
+          "dga_candidate": true
+        },
+        "enriched_at": "2026-03-31T17:18:45.932473+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 12.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 16.82,
+          "campaign": 7.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "account-verify-portal.top",
+      "ioc_type": "domain",
+      "status": "active",
+      "reputation_score": 62,
+      "threat_categories": [
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "first_seen": "2024-02-03T00:00:00+00:00",
+      "last_seen": "2024-12-31T23:59:59+00:00",
+      "tags": [
+        "phishing",
+        "credential_harvesting",
+        "malware:credstorm_kit",
+        "name:DOMAIN: account-verify-portal.top",
+        "dga_candidate",
+        "suspicious_tld:top"
+      ],
+      "confidence": 5,
+      "campaign": "CredStorm",
+      "mitre_techniques": [
+        "T1566.002",
+        "T1583.001",
+        "T1071.004",
+        "T1036",
+        "T1539"
+      ],
+      "enrichment": {
+        "domain_analysis": {
+          "tld": "top",
+          "tld_suspicious": true,
+          "subdomain_depth": 0,
+          "entropy": 3.8208888513501886,
+          "consonant_ratio": 1.7142857142857142,
+          "dga_score": 0.497,
+          "is_punycode": false,
+          "is_known_benign": false,
+          "is_cdn": false,
+          "infrastructure_pattern": false,
+          "dga_candidate": true
+        },
+        "enriched_at": "2026-03-31T17:18:45.932527+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 12.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 16.98,
+          "campaign": 7.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "paypal-verify-account.site",
+      "ioc_type": "domain",
+      "status": "active",
+      "reputation_score": 62,
+      "threat_categories": [
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "first_seen": "2024-02-07T00:00:00+00:00",
+      "last_seen": "2024-12-31T23:59:59+00:00",
+      "tags": [
+        "phishing",
+        "brand_impersonation",
+        "paypal",
+        "name:DOMAIN: paypal-verify-account.site",
+        "malware:credstorm_kit",
+        "dga_candidate",
+        "suspicious_tld:site"
+      ],
+      "confidence": 5,
+      "campaign": "CredStorm",
+      "mitre_techniques": [
+        "T1566.002",
+        "T1583.001",
+        "T1071.004",
+        "T1036",
+        "T1539"
+      ],
+      "enrichment": {
+        "domain_analysis": {
+          "tld": "site",
+          "tld_suspicious": true,
+          "subdomain_depth": 0,
+          "entropy": 3.7849418274376427,
+          "consonant_ratio": 1.7142857142857142,
+          "dga_score": 0.489,
+          "is_punycode": false,
+          "is_known_benign": false,
+          "is_cdn": false,
+          "infrastructure_pattern": true,
+          "dga_candidate": true
+        },
+        "enriched_at": "2026-03-31T17:18:45.932585+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 12.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 16.91,
+          "campaign": 7.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "microsoft-account-secure.xyz",
+      "ioc_type": "domain",
+      "status": "active",
+      "reputation_score": 62,
+      "threat_categories": [
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "first_seen": "2024-02-08T00:00:00+00:00",
+      "last_seen": "2024-12-31T23:59:59+00:00",
+      "tags": [
+        "phishing",
+        "brand_impersonation",
+        "microsoft",
+        "name:DOMAIN: microsoft-account-secure.xyz",
+        "malware:credstorm_kit",
+        "dga_candidate",
+        "suspicious_tld:xyz"
+      ],
+      "confidence": 5,
+      "campaign": "CredStorm",
+      "mitre_techniques": [
+        "T1566.002",
+        "T1583.001",
+        "T1071.004",
+        "T1036",
+        "T1539"
+      ],
+      "enrichment": {
+        "domain_analysis": {
+          "tld": "xyz",
+          "tld_suspicious": true,
+          "subdomain_depth": 0,
+          "entropy": 3.5535088547976783,
+          "consonant_ratio": 1.4444444444444444,
+          "dga_score": 0.437,
+          "is_punycode": false,
+          "is_known_benign": false,
+          "is_cdn": false,
+          "infrastructure_pattern": true,
+          "dga_candidate": true
+        },
+        "enriched_at": "2026-03-31T17:18:45.932609+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 12.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 16.5,
+          "campaign": 7.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "secure-api-gateway.net",
+      "ioc_type": "domain",
+      "status": "active",
+      "reputation_score": 61,
+      "threat_categories": [
+        "malware_c2",
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_1",
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "first_seen": "2024-02-08T00:00:00+00:00",
+      "last_seen": "2024-12-31T23:59:59+00:00",
+      "tags": [
+        "masquerading",
+        "c2",
+        "cross_campaign",
+        "overlap",
+        "name:DOMAIN: secure-api-gateway.net",
+        "malicious-activity",
+        "malware:darkviper_rat",
+        "dga_candidate"
+      ],
+      "confidence": 5,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1583.001",
+        "T1071.001",
+        "T1071.004",
+        "T1036",
+        "T1041"
+      ],
+      "enrichment": {
+        "domain_analysis": {
+          "tld": "net",
+          "tld_suspicious": false,
+          "subdomain_depth": 0,
+          "entropy": 3.530493056757482,
+          "consonant_ratio": 1.0,
+          "dga_score": 0.399,
+          "is_punycode": false,
+          "is_known_benign": false,
+          "is_cdn": false,
+          "infrastructure_pattern": false,
+          "dga_candidate": true
+        },
+        "enriched_at": "2026-03-31T17:18:45.931782+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 16.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 11.19,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "http://cdn-updates-live.xyz/update/setup.exe",
+      "ioc_type": "url",
+      "status": "active",
+      "reputation_score": 61,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-02-01T00:00:00+00:00",
+      "last_seen": "2024-04-12T00:00:00+00:00",
+      "tags": [
+        "dropper",
+        "exe_download",
+        "cleartext_http",
+        "malware_ext:.exe",
+        "suspicious_path"
+      ],
+      "confidence": 4,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1105",
+        "T1027",
+        "T1036",
+        "T1041"
+      ],
+      "enrichment": {
+        "url_analysis": {
+          "scheme": "http",
+          "host": "cdn-updates-live.xyz",
+          "path": "/update/setup.exe",
+          "port": null,
+          "is_https": false,
+          "has_ip_host": false,
+          "has_suspicious_path": true,
+          "path_keywords": [
+            "update",
+            "setup"
+          ],
+          "malware_extension": true,
+          "advanced_suspicious_path": false,
+          "file_extension": ".exe"
+        },
+        "host_context": {
+          "type": "domain",
+          "tld": "xyz",
+          "tld_suspicious": true,
+          "dga_score": 0.386
+        },
+        "enriched_at": "2026-03-31T17:18:45.932004+00:00",
+        "score_breakdown": {
+          "base_type": 8,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 17.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "http://nqzrblwtxvkm.club/dropper/install.exe",
+      "ioc_type": "url",
+      "status": "active",
+      "reputation_score": 61,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-03-12T00:00:00+00:00",
+      "last_seen": "2024-05-03T00:00:00+00:00",
+      "tags": [
+        "dropper",
+        "install",
+        "cleartext_http",
+        "malware_ext:.exe",
+        "suspicious_path"
+      ],
+      "confidence": 5,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1105",
+        "T1027",
+        "T1036",
+        "T1041"
+      ],
+      "enrichment": {
+        "url_analysis": {
+          "scheme": "http",
+          "host": "nqzrblwtxvkm.club",
+          "path": "/dropper/install.exe",
+          "port": null,
+          "is_https": false,
+          "has_ip_host": false,
+          "has_suspicious_path": true,
+          "path_keywords": [
+            "install",
+            "dropper"
+          ],
+          "malware_extension": true,
+          "advanced_suspicious_path": false,
+          "file_extension": ".exe"
+        },
+        "host_context": {
+          "type": "domain",
+          "tld": "club",
+          "tld_suspicious": true,
+          "dga_score": 0.661
+        },
+        "enriched_at": "2026-03-31T17:18:45.932287+00:00",
+        "score_breakdown": {
+          "base_type": 8,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 17.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "xvnqpkrtdmb.top",
+      "ioc_type": "domain",
+      "status": "active",
+      "reputation_score": 59,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-01-20T00:00:00+00:00",
+      "last_seen": "2024-03-22T00:00:00+00:00",
+      "tags": [
+        "dga",
+        "c2",
+        "dga_candidate",
+        "suspicious_tld:top"
+      ],
+      "confidence": 4,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.004",
+        "T1071.001",
+        "T1583.001",
+        "T1036",
+        "T1041"
+      ],
+      "enrichment": {
+        "domain_analysis": {
+          "tld": "top",
+          "tld_suspicious": true,
+          "subdomain_depth": 0,
+          "entropy": 3.4594316186372973,
+          "consonant_ratio": 11.0,
+          "dga_score": 0.616,
+          "is_punycode": false,
+          "is_known_benign": false,
+          "is_cdn": false,
+          "infrastructure_pattern": false,
+          "dga_candidate": true
+        },
+        "enriched_at": "2026-03-31T17:18:45.931695+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 17.93,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "bkztfwlmjvqr.top",
+      "ioc_type": "domain",
+      "status": "active",
+      "reputation_score": 59,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-01-22T00:00:00+00:00",
+      "last_seen": "2024-03-25T00:00:00+00:00",
+      "tags": [
+        "dga",
+        "c2",
+        "dga_candidate",
+        "suspicious_tld:top"
+      ],
+      "confidence": 4,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.004",
+        "T1071.001",
+        "T1583.001",
+        "T1036",
+        "T1041"
+      ],
+      "enrichment": {
+        "domain_analysis": {
+          "tld": "top",
+          "tld_suspicious": true,
+          "subdomain_depth": 0,
+          "entropy": 3.584962500721156,
+          "consonant_ratio": 12.0,
+          "dga_score": 0.661,
+          "is_punycode": false,
+          "is_known_benign": false,
+          "is_cdn": false,
+          "infrastructure_pattern": false,
+          "dga_candidate": true
+        },
+        "enriched_at": "2026-03-31T17:18:45.931718+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 18.29,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "qpnvbtlzxkfm.xyz",
+      "ioc_type": "domain",
+      "status": "active",
+      "reputation_score": 59,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-02-01T00:00:00+00:00",
+      "last_seen": "2024-03-28T00:00:00+00:00",
+      "tags": [
+        "dga",
+        "c2",
+        "dga_candidate",
+        "suspicious_tld:xyz"
+      ],
+      "confidence": 3,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.004",
+        "T1071.001",
+        "T1583.001",
+        "T1036",
+        "T1041"
+      ],
+      "enrichment": {
+        "domain_analysis": {
+          "tld": "xyz",
+          "tld_suspicious": true,
+          "subdomain_depth": 0,
+          "entropy": 3.584962500721156,
+          "consonant_ratio": 12.0,
+          "dga_score": 0.661,
+          "is_punycode": false,
+          "is_known_benign": false,
+          "is_cdn": false,
+          "infrastructure_pattern": false,
+          "dga_candidate": true
+        },
+        "enriched_at": "2026-03-31T17:18:45.931739+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 18.29,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "http://45.153.160.140/panel/admin",
+      "ioc_type": "url",
+      "status": "active",
+      "reputation_score": 59,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-01-22T00:00:00+00:00",
+      "last_seen": "2024-04-05T00:00:00+00:00",
+      "tags": [
+        "c2_panel",
+        "webshell",
+        "cleartext_http",
+        "ip_literal_host",
+        "suspicious_path"
+      ],
+      "confidence": 5,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1105",
+        "T1027",
+        "T1036",
+        "T1041"
+      ],
+      "enrichment": {
+        "url_analysis": {
+          "scheme": "http",
+          "host": "45.153.160.140",
+          "path": "/panel/admin",
+          "port": null,
+          "is_https": false,
+          "has_ip_host": true,
+          "has_suspicious_path": true,
+          "path_keywords": [
+            "panel",
+            "admin"
+          ],
+          "malware_extension": false,
+          "advanced_suspicious_path": false,
+          "file_extension": null
+        },
+        "host_context": {
+          "type": "ip",
+          "geolocation": {
+            "country": "NL",
+            "asn": "AS211252",
+            "org": "Delis LLC",
+            "method": "prefix_heuristic"
+          },
+          "is_ip_literal": true
+        },
+        "enriched_at": "2026-03-31T17:18:45.931929+00:00",
+        "score_breakdown": {
+          "base_type": 8,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 15.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "nqzrblwtxvkm.club",
+      "ioc_type": "domain",
+      "status": "active",
+      "reputation_score": 59,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-03-01T00:00:00+00:00",
+      "last_seen": "2024-04-25T00:00:00+00:00",
+      "tags": [
+        "dga",
+        "c2",
+        "dga_candidate",
+        "suspicious_tld:club"
+      ],
+      "confidence": 4,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.004",
+        "T1071.001",
+        "T1583.001",
+        "T1036",
+        "T1041"
+      ],
+      "enrichment": {
+        "domain_analysis": {
+          "tld": "club",
+          "tld_suspicious": true,
+          "subdomain_depth": 0,
+          "entropy": 3.584962500721156,
+          "consonant_ratio": 12.0,
+          "dga_score": 0.661,
+          "is_punycode": false,
+          "is_known_benign": false,
+          "is_cdn": false,
+          "infrastructure_pattern": false,
+          "dga_candidate": true
+        },
+        "enriched_at": "2026-03-31T17:18:45.932184+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 18.29,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "xkzmvpqrtdwb.site",
+      "ioc_type": "domain",
+      "status": "active",
+      "reputation_score": 59,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-03-05T00:00:00+00:00",
+      "last_seen": "2024-04-28T00:00:00+00:00",
+      "tags": [
+        "dga",
+        "c2",
+        "dga_candidate",
+        "suspicious_tld:site"
+      ],
+      "confidence": 4,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.004",
+        "T1071.001",
+        "T1583.001",
+        "T1036",
+        "T1041"
+      ],
+      "enrichment": {
+        "domain_analysis": {
+          "tld": "site",
+          "tld_suspicious": true,
+          "subdomain_depth": 0,
+          "entropy": 3.584962500721156,
+          "consonant_ratio": 12.0,
+          "dga_score": 0.661,
+          "is_punycode": false,
+          "is_known_benign": false,
+          "is_cdn": false,
+          "infrastructure_pattern": false,
+          "dga_candidate": true
+        },
+        "enriched_at": "2026-03-31T17:18:45.932206+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 18.29,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "lpqvzknrwmtf.top",
+      "ioc_type": "domain",
+      "status": "active",
+      "reputation_score": 59,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-03-10T00:00:00+00:00",
+      "last_seen": "2024-05-01T00:00:00+00:00",
+      "tags": [
+        "dga",
+        "c2",
+        "dga_candidate",
+        "suspicious_tld:top"
+      ],
+      "confidence": 3,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.004",
+        "T1071.001",
+        "T1583.001",
+        "T1036",
+        "T1041"
+      ],
+      "enrichment": {
+        "domain_analysis": {
+          "tld": "top",
+          "tld_suspicious": true,
+          "subdomain_depth": 0,
+          "entropy": 3.584962500721156,
+          "consonant_ratio": 12.0,
+          "dga_score": 0.661,
+          "is_punycode": false,
+          "is_known_benign": false,
+          "is_cdn": false,
+          "infrastructure_pattern": false,
+          "dga_candidate": true
+        },
+        "enriched_at": "2026-03-31T17:18:45.932227+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 18.29,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "http://45.142.212.100/shell/cmd.php",
+      "ioc_type": "url",
+      "status": "active",
+      "reputation_score": 59,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-03-10T00:00:00+00:00",
+      "last_seen": "2024-05-01T00:00:00+00:00",
+      "tags": [
+        "webshell",
+        "shell",
+        "cleartext_http",
+        "ip_literal_host",
+        "suspicious_path"
+      ],
+      "confidence": 5,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1105",
+        "T1027",
+        "T1036",
+        "T1041"
+      ],
+      "enrichment": {
+        "url_analysis": {
+          "scheme": "http",
+          "host": "45.142.212.100",
+          "path": "/shell/cmd.php",
+          "port": null,
+          "is_https": false,
+          "has_ip_host": true,
+          "has_suspicious_path": true,
+          "path_keywords": [
+            "shell",
+            "cmd"
+          ],
+          "malware_extension": false,
+          "advanced_suspicious_path": false,
+          "file_extension": ".php"
+        },
+        "host_context": {
+          "type": "ip",
+          "geolocation": {
+            "country": "NL",
+            "asn": "AS211252",
+            "org": "Delis LLC",
+            "method": "prefix_heuristic"
+          },
+          "is_ip_literal": true
+        },
+        "enriched_at": "2026-03-31T17:18:45.932254+00:00",
+        "score_breakdown": {
+          "base_type": 8,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 15.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "darkvipr-update1.xyz",
+      "ioc_type": "domain",
+      "status": "active",
+      "reputation_score": 58,
+      "threat_categories": [
+        "malware_c2",
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_1",
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "first_seen": "2024-01-15T00:00:00+00:00",
+      "last_seen": "2024-12-31T23:59:59+00:00",
+      "tags": [
+        "dga",
+        "c2",
+        "beacon",
+        "cross_campaign",
+        "overlap",
+        "name:DOMAIN: darkvipr-update1.xyz",
+        "apt",
+        "malicious-activity",
+        "malware:darkviper_rat",
+        "suspicious_tld:xyz"
+      ],
+      "confidence": 5,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1583.001",
+        "T1071.001",
+        "T1036",
+        "T1071.004",
+        "T1041"
+      ],
+      "enrichment": {
+        "domain_analysis": {
+          "tld": "xyz",
+          "tld_suspicious": true,
+          "subdomain_depth": 0,
+          "entropy": 3.5,
+          "consonant_ratio": 1.8,
+          "dga_score": 0.358,
+          "is_punycode": false,
+          "is_known_benign": false,
+          "is_cdn": false,
+          "infrastructure_pattern": true,
+          "dga_candidate": false
+        },
+        "enriched_at": "2026-03-31T17:18:45.931640+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 16.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 7.86,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "darkvipr-update2.xyz",
+      "ioc_type": "domain",
+      "status": "active",
+      "reputation_score": 58,
+      "threat_categories": [
+        "malware_c2",
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_1",
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "first_seen": "2024-01-15T00:00:00+00:00",
+      "last_seen": "2024-12-31T23:59:59+00:00",
+      "tags": [
+        "dga",
+        "c2",
+        "beacon",
+        "cross_campaign",
+        "overlap",
+        "name:DOMAIN: darkvipr-update2.xyz",
+        "apt",
+        "malicious-activity",
+        "malware:darkviper_rat",
+        "suspicious_tld:xyz"
+      ],
+      "confidence": 5,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1583.001",
+        "T1036",
+        "T1071.001",
+        "T1071.004",
+        "T1041"
+      ],
+      "enrichment": {
+        "domain_analysis": {
+          "tld": "xyz",
+          "tld_suspicious": true,
+          "subdomain_depth": 0,
+          "entropy": 3.5,
+          "consonant_ratio": 1.8,
+          "dga_score": 0.358,
+          "is_punycode": false,
+          "is_known_benign": false,
+          "is_cdn": false,
+          "infrastructure_pattern": true,
+          "dga_candidate": false
+        },
+        "enriched_at": "2026-03-31T17:18:45.931670+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 16.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 7.86,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "cdn-updates-live.xyz",
+      "ioc_type": "domain",
+      "status": "active",
+      "reputation_score": 57,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-02-14T00:00:00+00:00",
+      "last_seen": "2024-04-20T00:00:00+00:00",
+      "tags": [
+        "dga",
+        "c2",
+        "dga_candidate",
+        "suspicious_tld:xyz"
+      ],
+      "confidence": 3,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.004",
+        "T1071.001",
+        "T1583.001",
+        "T1036",
+        "T1041"
+      ],
+      "enrichment": {
+        "domain_analysis": {
+          "tld": "xyz",
+          "tld_suspicious": true,
+          "subdomain_depth": 0,
+          "entropy": 3.625,
+          "consonant_ratio": 1.8,
+          "dga_score": 0.386,
+          "is_punycode": false,
+          "is_known_benign": false,
+          "is_cdn": false,
+          "infrastructure_pattern": false,
+          "dga_candidate": true
+        },
+        "enriched_at": "2026-03-31T17:18:45.931847+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 16.09,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "login-secure-update.club",
+      "ioc_type": "domain",
+      "status": "active",
+      "reputation_score": 57,
+      "threat_categories": [
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_2"
+      ],
+      "first_seen": "2024-02-05T00:00:00+00:00",
+      "last_seen": "2024-04-19T00:00:00+00:00",
+      "tags": [
+        "phishing",
+        "fake_login",
+        "dga_candidate",
+        "suspicious_tld:club"
+      ],
+      "confidence": 4,
+      "campaign": "CredStorm",
+      "mitre_techniques": [
+        "T1071.004",
+        "T1583.001",
+        "T1036",
+        "T1539",
+        "T1566"
+      ],
+      "enrichment": {
+        "domain_analysis": {
+          "tld": "club",
+          "tld_suspicious": true,
+          "subdomain_depth": 0,
+          "entropy": 3.787143960698139,
+          "consonant_ratio": 1.125,
+          "dga_score": 0.473,
+          "is_punycode": false,
+          "is_known_benign": false,
+          "is_cdn": false,
+          "infrastructure_pattern": true,
+          "dga_candidate": true
+        },
+        "enriched_at": "2026-03-31T17:18:45.932561+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 16.78,
+          "campaign": 7.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "amazon-verify-login.top",
+      "ioc_type": "domain",
+      "status": "active",
+      "reputation_score": 57,
+      "threat_categories": [
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_2"
+      ],
+      "first_seen": "2024-02-09T00:00:00+00:00",
+      "last_seen": "2024-04-23T00:00:00+00:00",
+      "tags": [
+        "phishing",
+        "brand_impersonation",
+        "amazon",
+        "dga_candidate",
+        "suspicious_tld:top"
+      ],
+      "confidence": 5,
+      "campaign": "CredStorm",
+      "mitre_techniques": [
+        "T1071.004",
+        "T1583.001",
+        "T1036",
+        "T1539",
+        "T1566"
+      ],
+      "enrichment": {
+        "domain_analysis": {
+          "tld": "top",
+          "tld_suspicious": true,
+          "subdomain_depth": 0,
+          "entropy": 3.721611723969901,
+          "consonant_ratio": 1.4285714285714286,
+          "dga_score": 0.458,
+          "is_punycode": false,
+          "is_known_benign": false,
+          "is_cdn": false,
+          "infrastructure_pattern": true,
+          "dga_candidate": true
+        },
+        "enriched_at": "2026-03-31T17:18:45.932631+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 16.66,
+          "campaign": 7.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "bankofamerica-secure.club",
+      "ioc_type": "domain",
+      "status": "active",
+      "reputation_score": 57,
+      "threat_categories": [
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_2"
+      ],
+      "first_seen": "2024-02-10T00:00:00+00:00",
+      "last_seen": "2024-04-24T00:00:00+00:00",
+      "tags": [
+        "phishing",
+        "brand_impersonation",
+        "banking",
+        "dga_candidate",
+        "suspicious_tld:club"
+      ],
+      "confidence": 4,
+      "campaign": "CredStorm",
+      "mitre_techniques": [
+        "T1071.004",
+        "T1583.001",
+        "T1036",
+        "T1539",
+        "T1566"
+      ],
+      "enrichment": {
+        "domain_analysis": {
+          "tld": "club",
+          "tld_suspicious": true,
+          "subdomain_depth": 0,
+          "entropy": 3.6464393446710157,
+          "consonant_ratio": 1.1111111111111112,
+          "dga_score": 0.458,
+          "is_punycode": false,
+          "is_known_benign": false,
+          "is_cdn": false,
+          "infrastructure_pattern": true,
+          "dga_candidate": true
+        },
+        "enriched_at": "2026-03-31T17:18:45.932654+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 16.66,
+          "campaign": 7.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "wellsfargo-account-update.site",
+      "ioc_type": "domain",
+      "status": "active",
+      "reputation_score": 57,
+      "threat_categories": [
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_2"
+      ],
+      "first_seen": "2024-02-11T00:00:00+00:00",
+      "last_seen": "2024-04-25T00:00:00+00:00",
+      "tags": [
+        "phishing",
+        "brand_impersonation",
+        "banking",
+        "dga_candidate",
+        "suspicious_tld:site"
+      ],
+      "confidence": 4,
+      "campaign": "CredStorm",
+      "mitre_techniques": [
+        "T1071.004",
+        "T1583.001",
+        "T1036",
+        "T1539",
+        "T1566"
+      ],
+      "enrichment": {
+        "domain_analysis": {
+          "tld": "site",
+          "tld_suspicious": true,
+          "subdomain_depth": 0,
+          "entropy": 3.893660689688186,
+          "consonant_ratio": 1.5555555555555556,
+          "dga_score": 0.514,
+          "is_punycode": false,
+          "is_known_benign": false,
+          "is_cdn": false,
+          "infrastructure_pattern": true,
+          "dga_candidate": true
+        },
+        "enriched_at": "2026-03-31T17:18:45.932677+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 17.11,
+          "campaign": 7.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "https://cred-collector.top/panel/submit.php",
+      "ioc_type": "url",
+      "status": "active",
+      "reputation_score": 57,
+      "threat_categories": [
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "first_seen": "2024-02-14T00:00:00+00:00",
+      "last_seen": "2024-12-31T23:59:59+00:00",
+      "tags": [
+        "phishing",
+        "panel",
+        "submit_form",
+        "name:URL: https://cred-collector.top/panel/submit.php",
+        "malware:credstorm_kit",
+        "suspicious_path"
+      ],
+      "confidence": 5,
+      "campaign": "CredStorm",
+      "mitre_techniques": [
+        "T1566.002",
+        "T1071.001",
+        "T1036",
+        "T1105",
+        "T1204"
+      ],
+      "enrichment": {
+        "url_analysis": {
+          "scheme": "https",
+          "host": "cred-collector.top",
+          "path": "/panel/submit.php",
+          "port": null,
+          "is_https": true,
+          "has_ip_host": false,
+          "has_suspicious_path": true,
+          "path_keywords": [
+            "panel"
+          ],
+          "malware_extension": false,
+          "advanced_suspicious_path": false,
+          "file_extension": ".php"
+        },
+        "host_context": {
+          "type": "domain",
+          "tld": "top",
+          "tld_suspicious": true,
+          "dga_score": 0.218
+        },
+        "enriched_at": "2026-03-31T17:18:45.932952+00:00",
+        "score_breakdown": {
+          "base_type": 8,
+          "feed_presence": 12.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 9.0,
+          "campaign": 7.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "185.220.101.47",
+      "ioc_type": "ipv4",
+      "status": "active",
+      "reputation_score": 56,
+      "threat_categories": [
+        "malware_c2",
+        "tor_exit"
+      ],
+      "feed_sources": [
+        "sample_feed_1",
+        "sample_stix_bundle"
+      ],
+      "first_seen": "2024-01-15T00:00:00+00:00",
+      "last_seen": "2024-12-31T23:59:59+00:00",
+      "tags": [
+        "apt",
+        "c2",
+        "tor",
+        "name:IPV4: 185.220.101.47",
+        "malicious-activity",
+        "malware:darkviper_rat",
+        "tor_exit_node"
+      ],
+      "confidence": 5,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1090.003",
+        "T1090",
+        "T1583.004",
+        "T1041"
+      ],
+      "enrichment": {
+        "network": {
+          "is_private": false,
+          "is_bogon": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "network_class": "B",
+          "possible_tor_exit": true
+        },
+        "geolocation": {
+          "country": "DE",
+          "asn": "AS205100",
+          "org": "F3 Netze e.V. (Tor)",
+          "method": "prefix_heuristic"
+        },
+        "whois_hint": {
+          "network": "185.220.0.0/16",
+          "country": "DE",
+          "asn": "AS205100",
+          "org": "F3 Netze e.V. (Tor)",
+          "rdap_hint": "https://rdap.arin.net/registry/ip/185.220.101.47",
+          "note": "Heuristic approximation — verify with live WHOIS/RDAP for accuracy"
+        },
+        "enriched_at": "2026-03-31T17:18:45.931380+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 12.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 10.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "b94f6f125c79e3a5ffaa826f584c10d52ada669e6762ea2a6b684f8f39a73e88",
+      "ioc_type": "sha256",
+      "status": "active",
+      "reputation_score": 55,
+      "threat_categories": [
+        "malware_c2",
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_1",
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "first_seen": "2024-01-22T00:00:00+00:00",
+      "last_seen": "2024-12-31T23:59:59+00:00",
+      "tags": [
+        "implant",
+        "beacon",
+        "phishing",
+        "kit",
+        "overlap",
+        "name:SHA256: b94f6f125c79e3a5ffaa826f584c10d52ada669e6762ea2a6b684f8f39a73e88",
+        "malware:darkviper_loader",
+        "malicious-activity",
+        "hash_type:sha256"
+      ],
+      "confidence": 5,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1566.001",
+        "T1027",
+        "T1036",
+        "T1059"
+      ],
+      "enrichment": {
+        "hash_analysis": {
+          "hash_type": "sha256",
+          "is_null_hash": false,
+          "value_lower": "b94f6f125c79e3a5ffaa826f584c10d52ada669e6762ea2a6b684f8f39a73e88"
+        },
+        "enriched_at": "2026-03-31T17:18:45.931870+00:00",
+        "score_breakdown": {
+          "base_type": 10,
+          "feed_presence": 16.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 0.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "http://secure-api-gateway.net/api/v2/beacon",
+      "ioc_type": "url",
+      "status": "active",
+      "reputation_score": 55,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-02-08T00:00:00+00:00",
+      "last_seen": "2024-04-15T00:00:00+00:00",
+      "tags": [
+        "c2_beacon",
+        "cleartext_http",
+        "suspicious_path"
+      ],
+      "confidence": 5,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1105",
+        "T1027",
+        "T1036",
+        "T1041"
+      ],
+      "enrichment": {
+        "url_analysis": {
+          "scheme": "http",
+          "host": "secure-api-gateway.net",
+          "path": "/api/v2/beacon",
+          "port": null,
+          "is_https": false,
+          "has_ip_host": false,
+          "has_suspicious_path": true,
+          "path_keywords": [
+            "beacon"
+          ],
+          "malware_extension": false,
+          "advanced_suspicious_path": false,
+          "file_extension": null
+        },
+        "host_context": {
+          "type": "domain",
+          "tld": "net",
+          "tld_suspicious": false,
+          "dga_score": 0.399
+        },
+        "enriched_at": "2026-03-31T17:18:45.932037+00:00",
+        "score_breakdown": {
+          "base_type": 8,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 11.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "update-service-cdn.com",
+      "ioc_type": "domain",
+      "status": "active",
+      "reputation_score": 52,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-02-10T00:00:00+00:00",
+      "last_seen": "2024-04-15T00:00:00+00:00",
+      "tags": [
+        "masquerading",
+        "c2",
+        "dga_candidate"
+      ],
+      "confidence": 3,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.004",
+        "T1071.001",
+        "T1583.001",
+        "T1036",
+        "T1041"
+      ],
+      "enrichment": {
+        "domain_analysis": {
+          "tld": "com",
+          "tld_suspicious": false,
+          "subdomain_depth": 0,
+          "entropy": 3.5724312513221195,
+          "consonant_ratio": 1.6666666666666667,
+          "dga_score": 0.408,
+          "is_punycode": false,
+          "is_known_benign": false,
+          "is_cdn": false,
+          "infrastructure_pattern": true,
+          "dga_candidate": true
+        },
+        "enriched_at": "2026-03-31T17:18:45.931805+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 11.26,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "darkv-implant.net",
+      "ioc_type": "domain",
+      "status": "active",
+      "reputation_score": 52,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-01-15T00:00:00+00:00",
+      "last_seen": "2024-05-10T00:00:00+00:00",
+      "tags": [
+        "c2",
+        "apt",
+        "dga_candidate"
+      ],
+      "confidence": 5,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.004",
+        "T1071.001",
+        "T1583.001",
+        "T1036",
+        "T1041"
+      ],
+      "enrichment": {
+        "domain_analysis": {
+          "tld": "net",
+          "tld_suspicious": false,
+          "subdomain_depth": 0,
+          "entropy": 3.546593564294939,
+          "consonant_ratio": 3.0,
+          "dga_score": 0.435,
+          "is_punycode": false,
+          "is_known_benign": false,
+          "is_cdn": false,
+          "infrastructure_pattern": false,
+          "dga_candidate": true
+        },
+        "enriched_at": "2026-03-31T17:18:45.932425+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 11.48,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "cred-collector.top",
+      "ioc_type": "domain",
+      "status": "active",
+      "reputation_score": 52,
+      "threat_categories": [
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "first_seen": "2024-02-14T00:00:00+00:00",
+      "last_seen": "2024-12-31T23:59:59+00:00",
+      "tags": [
+        "phishing",
+        "credential_harvesting",
+        "name:DOMAIN: cred-collector.top",
+        "malware:credstorm_kit",
+        "suspicious_tld:top"
+      ],
+      "confidence": 5,
+      "campaign": "CredStorm",
+      "mitre_techniques": [
+        "T1566.002",
+        "T1583.001",
+        "T1036",
+        "T1539",
+        "T1566"
+      ],
+      "enrichment": {
+        "domain_analysis": {
+          "tld": "top",
+          "tld_suspicious": true,
+          "subdomain_depth": 0,
+          "entropy": 2.8962915290459277,
+          "consonant_ratio": 2.25,
+          "dga_score": 0.218,
+          "is_punycode": false,
+          "is_known_benign": false,
+          "is_cdn": false,
+          "infrastructure_pattern": false,
+          "dga_candidate": false
+        },
+        "enriched_at": "2026-03-31T17:18:45.932899+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 12.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 6.74,
+          "campaign": 7.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "185.220.101.53",
+      "ioc_type": "ipv4",
+      "status": "active",
+      "reputation_score": 51,
+      "threat_categories": [
+        "malware_c2",
+        "tor_exit"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-01-15T00:00:00+00:00",
+      "last_seen": "2024-03-22T00:00:00+00:00",
+      "tags": [
+        "apt",
+        "c2",
+        "tor",
+        "tor_exit_node"
+      ],
+      "confidence": 5,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1090.003",
+        "T1090",
+        "T1071.001",
+        "T1583.004",
+        "T1041"
+      ],
+      "enrichment": {
+        "network": {
+          "is_private": false,
+          "is_bogon": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "network_class": "B",
+          "possible_tor_exit": true
+        },
+        "geolocation": {
+          "country": "DE",
+          "asn": "AS205100",
+          "org": "F3 Netze e.V. (Tor)",
+          "method": "prefix_heuristic"
+        },
+        "whois_hint": {
+          "network": "185.220.0.0/16",
+          "country": "DE",
+          "asn": "AS205100",
+          "org": "F3 Netze e.V. (Tor)",
+          "rdap_hint": "https://rdap.arin.net/registry/ip/185.220.101.53",
+          "note": "Heuristic approximation — verify with live WHOIS/RDAP for accuracy"
+        },
+        "enriched_at": "2026-03-31T17:18:45.931405+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 10.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "185.220.101.60",
+      "ioc_type": "ipv4",
+      "status": "active",
+      "reputation_score": 51,
+      "threat_categories": [
+        "malware_c2",
+        "tor_exit"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-03-01T00:00:00+00:00",
+      "last_seen": "2024-04-25T00:00:00+00:00",
+      "tags": [
+        "apt",
+        "c2",
+        "tor",
+        "tor_exit_node"
+      ],
+      "confidence": 4,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1090.003",
+        "T1090",
+        "T1071.001",
+        "T1583.004",
+        "T1041"
+      ],
+      "enrichment": {
+        "network": {
+          "is_private": false,
+          "is_bogon": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "network_class": "B",
+          "possible_tor_exit": true
+        },
+        "geolocation": {
+          "country": "DE",
+          "asn": "AS205100",
+          "org": "F3 Netze e.V. (Tor)",
+          "method": "prefix_heuristic"
+        },
+        "whois_hint": {
+          "network": "185.220.0.0/16",
+          "country": "DE",
+          "asn": "AS205100",
+          "org": "F3 Netze e.V. (Tor)",
+          "rdap_hint": "https://rdap.arin.net/registry/ip/185.220.101.60",
+          "note": "Heuristic approximation — verify with live WHOIS/RDAP for accuracy"
+        },
+        "enriched_at": "2026-03-31T17:18:45.932108+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 10.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "185.220.101.71",
+      "ioc_type": "ipv4",
+      "status": "active",
+      "reputation_score": 51,
+      "threat_categories": [
+        "malware_c2",
+        "tor_exit"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-03-05T00:00:00+00:00",
+      "last_seen": "2024-04-28T00:00:00+00:00",
+      "tags": [
+        "apt",
+        "c2",
+        "tor",
+        "tor_exit_node"
+      ],
+      "confidence": 4,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1090.003",
+        "T1090",
+        "T1071.001",
+        "T1583.004",
+        "T1041"
+      ],
+      "enrichment": {
+        "network": {
+          "is_private": false,
+          "is_bogon": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "network_class": "B",
+          "possible_tor_exit": true
+        },
+        "geolocation": {
+          "country": "DE",
+          "asn": "AS205100",
+          "org": "F3 Netze e.V. (Tor)",
+          "method": "prefix_heuristic"
+        },
+        "whois_hint": {
+          "network": "185.220.0.0/16",
+          "country": "DE",
+          "asn": "AS205100",
+          "org": "F3 Netze e.V. (Tor)",
+          "rdap_hint": "https://rdap.arin.net/registry/ip/185.220.101.71",
+          "note": "Heuristic approximation — verify with live WHOIS/RDAP for accuracy"
+        },
+        "enriched_at": "2026-03-31T17:18:45.932126+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 10.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "185.234.219.45",
+      "ioc_type": "ipv4",
+      "status": "active",
+      "reputation_score": 50,
+      "threat_categories": [
+        "malware_c2",
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_1",
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "first_seen": "2024-01-18T00:00:00+00:00",
+      "last_seen": "2024-12-31T23:59:59+00:00",
+      "tags": [
+        "apt",
+        "c2",
+        "phishing",
+        "hosting",
+        "shared_infra",
+        "name:IPV4: 185.234.219.45",
+        "malicious-activity",
+        "malware:darkviper_rat"
+      ],
+      "confidence": 5,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1583.004",
+        "T1036",
+        "T1041",
+        "T1071"
+      ],
+      "enrichment": {
+        "network": {
+          "is_private": false,
+          "is_bogon": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "network_class": "B",
+          "possible_tor_exit": false
+        },
+        "geolocation": {
+          "country": "NL",
+          "asn": "AS209588",
+          "org": "Serverius Holding",
+          "method": "prefix_heuristic"
+        },
+        "whois_hint": {
+          "network": "185.234.0.0/16",
+          "country": "NL",
+          "asn": "AS209588",
+          "org": "Serverius Holding",
+          "rdap_hint": "https://rdap.arin.net/registry/ip/185.234.219.45",
+          "note": "Heuristic approximation — verify with live WHOIS/RDAP for accuracy"
+        },
+        "enriched_at": "2026-03-31T17:18:45.931428+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 16.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 0.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "45.153.160.140",
+      "ioc_type": "ipv4",
+      "status": "active",
+      "reputation_score": 50,
+      "threat_categories": [
+        "malware_c2",
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_1",
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "first_seen": "2024-01-20T00:00:00+00:00",
+      "last_seen": "2024-12-31T23:59:59+00:00",
+      "tags": [
+        "apt",
+        "c2",
+        "phishing",
+        "hosting",
+        "shared_infra",
+        "name:IPV4: 45.153.160.140",
+        "malicious-activity",
+        "malware:darkviper_rat"
+      ],
+      "confidence": 5,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1583.001",
+        "T1583.004",
+        "T1036",
+        "T1041"
+      ],
+      "enrichment": {
+        "network": {
+          "is_private": false,
+          "is_bogon": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "network_class": "A",
+          "possible_tor_exit": false
+        },
+        "geolocation": {
+          "country": "NL",
+          "asn": "AS211252",
+          "org": "Delis LLC",
+          "method": "prefix_heuristic"
+        },
+        "whois_hint": {
+          "network": "45.153.0.0/16",
+          "country": "NL",
+          "asn": "AS211252",
+          "org": "Delis LLC",
+          "rdap_hint": "https://rdap.arin.net/registry/ip/45.153.160.140",
+          "note": "Heuristic approximation — verify with live WHOIS/RDAP for accuracy"
+        },
+        "enriched_at": "2026-03-31T17:18:45.931447+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 16.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 0.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "vipr-exfil-drop.xyz",
+      "ioc_type": "domain",
+      "status": "active",
+      "reputation_score": 49,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-02-01T00:00:00+00:00",
+      "last_seen": "2024-05-10T00:00:00+00:00",
+      "tags": [
+        "exfil",
+        "apt",
+        "suspicious_tld:xyz"
+      ],
+      "confidence": 4,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1071.004",
+        "T1583.001",
+        "T1036",
+        "T1041"
+      ],
+      "enrichment": {
+        "domain_analysis": {
+          "tld": "xyz",
+          "tld_suspicious": true,
+          "subdomain_depth": 0,
+          "entropy": 3.3735572622751855,
+          "consonant_ratio": 2.25,
+          "dga_score": 0.342,
+          "is_punycode": false,
+          "is_known_benign": false,
+          "is_cdn": false,
+          "infrastructure_pattern": false,
+          "dga_candidate": false
+        },
+        "enriched_at": "2026-03-31T17:18:45.932447+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 7.74,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "193.56.29.174",
+      "ioc_type": "ipv4",
+      "status": "active",
+      "reputation_score": 48,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-02-01T00:00:00+00:00",
+      "last_seen": "2024-04-10T00:00:00+00:00",
+      "tags": [
+        "apt",
+        "c2",
+        "geo:high_risk:ua"
+      ],
+      "confidence": 3,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1583.004",
+        "T1041",
+        "T1071",
+        "T1105"
+      ],
+      "enrichment": {
+        "network": {
+          "is_private": false,
+          "is_bogon": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "network_class": "C",
+          "possible_tor_exit": false
+        },
+        "geolocation": {
+          "country": "UA",
+          "asn": "AS58271",
+          "org": "GigaCloud",
+          "method": "prefix_heuristic"
+        },
+        "whois_hint": {
+          "network": "193.56.0.0/16",
+          "country": "UA",
+          "asn": "AS58271",
+          "org": "GigaCloud",
+          "rdap_hint": "https://rdap.arin.net/registry/ip/193.56.29.174",
+          "note": "Heuristic approximation — verify with live WHOIS/RDAP for accuracy"
+        },
+        "enriched_at": "2026-03-31T17:18:45.931508+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 7.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "194.165.16.72",
+      "ioc_type": "ipv4",
+      "status": "active",
+      "reputation_score": 48,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-02-08T00:00:00+00:00",
+      "last_seen": "2024-04-15T00:00:00+00:00",
+      "tags": [
+        "apt",
+        "c2",
+        "geo:high_risk:ru"
+      ],
+      "confidence": 5,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1583.004",
+        "T1041",
+        "T1071",
+        "T1105"
+      ],
+      "enrichment": {
+        "network": {
+          "is_private": false,
+          "is_bogon": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "network_class": "C",
+          "possible_tor_exit": false
+        },
+        "geolocation": {
+          "country": "RU",
+          "asn": "AS47764",
+          "org": "Selectel",
+          "method": "prefix_heuristic"
+        },
+        "whois_hint": {
+          "network": "194.165.0.0/16",
+          "country": "RU",
+          "asn": "AS47764",
+          "org": "Selectel",
+          "rdap_hint": "https://rdap.arin.net/registry/ip/194.165.16.72",
+          "note": "Heuristic approximation — verify with live WHOIS/RDAP for accuracy"
+        },
+        "enriched_at": "2026-03-31T17:18:45.931556+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 7.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "5.188.206.201",
+      "ioc_type": "ipv4",
+      "status": "active",
+      "reputation_score": 48,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-02-10T00:00:00+00:00",
+      "last_seen": "2024-04-18T00:00:00+00:00",
+      "tags": [
+        "apt",
+        "c2",
+        "geo:high_risk:ru"
+      ],
+      "confidence": 5,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1583.004",
+        "T1041",
+        "T1071",
+        "T1105"
+      ],
+      "enrichment": {
+        "network": {
+          "is_private": false,
+          "is_bogon": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "network_class": "A",
+          "possible_tor_exit": false
+        },
+        "geolocation": {
+          "country": "RU",
+          "asn": "AS47764",
+          "org": "Selectel",
+          "method": "prefix_heuristic"
+        },
+        "whois_hint": {
+          "network": "5.188.0.0/16",
+          "country": "RU",
+          "asn": "AS47764",
+          "org": "Selectel",
+          "rdap_hint": "https://rdap.arin.net/registry/ip/5.188.206.201",
+          "note": "Heuristic approximation — verify with live WHOIS/RDAP for accuracy"
+        },
+        "enriched_at": "2026-03-31T17:18:45.931576+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 7.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "176.123.1.45",
+      "ioc_type": "ipv4",
+      "status": "active",
+      "reputation_score": 48,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-03-15T00:00:00+00:00",
+      "last_seen": "2024-05-05T00:00:00+00:00",
+      "tags": [
+        "apt",
+        "c2",
+        "geo:high_risk:ua"
+      ],
+      "confidence": 4,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1583.004",
+        "T1041",
+        "T1071",
+        "T1105"
+      ],
+      "enrichment": {
+        "network": {
+          "is_private": false,
+          "is_bogon": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "network_class": "B",
+          "possible_tor_exit": false
+        },
+        "geolocation": {
+          "country": "UA",
+          "asn": "AS58271",
+          "org": "ALEXHOST SRL",
+          "method": "prefix_heuristic"
+        },
+        "whois_hint": {
+          "network": "176.123.0.0/16",
+          "country": "UA",
+          "asn": "AS58271",
+          "org": "ALEXHOST SRL",
+          "rdap_hint": "https://rdap.arin.net/registry/ip/176.123.1.45",
+          "note": "Heuristic approximation — verify with live WHOIS/RDAP for accuracy"
+        },
+        "enriched_at": "2026-03-31T17:18:45.932382+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 7.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "176.123.1.67",
+      "ioc_type": "ipv4",
+      "status": "active",
+      "reputation_score": 48,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-03-18T00:00:00+00:00",
+      "last_seen": "2024-05-08T00:00:00+00:00",
+      "tags": [
+        "apt",
+        "c2",
+        "geo:high_risk:ua"
+      ],
+      "confidence": 3,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1583.004",
+        "T1041",
+        "T1071",
+        "T1105"
+      ],
+      "enrichment": {
+        "network": {
+          "is_private": false,
+          "is_bogon": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "network_class": "B",
+          "possible_tor_exit": false
+        },
+        "geolocation": {
+          "country": "UA",
+          "asn": "AS58271",
+          "org": "ALEXHOST SRL",
+          "method": "prefix_heuristic"
+        },
+        "whois_hint": {
+          "network": "176.123.0.0/16",
+          "country": "UA",
+          "asn": "AS58271",
+          "org": "ALEXHOST SRL",
+          "rdap_hint": "https://rdap.arin.net/registry/ip/176.123.1.67",
+          "note": "Heuristic approximation — verify with live WHOIS/RDAP for accuracy"
+        },
+        "enriched_at": "2026-03-31T17:18:45.932400+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 7.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "https://secure-login-verification.xyz/login/verify?token=aK9mNv2",
+      "ioc_type": "url",
+      "status": "active",
+      "reputation_score": 48,
+      "threat_categories": [
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "first_seen": "2024-02-01T00:00:00+00:00",
+      "last_seen": "2024-12-31T23:59:59+00:00",
+      "tags": [
+        "phishing",
+        "credential_harvesting",
+        "lure_link",
+        "malware:credstorm_kit",
+        "name:URL: https://secure-login-verification.xyz/login/verify?token=aK9mNv2"
+      ],
+      "confidence": 5,
+      "campaign": "CredStorm",
+      "mitre_techniques": [
+        "T1566.002",
+        "T1036",
+        "T1204",
+        "T1539",
+        "T1566"
+      ],
+      "enrichment": {
+        "url_analysis": {
+          "scheme": "https",
+          "host": "secure-login-verification.xyz",
+          "path": "/login/verify",
+          "port": null,
+          "is_https": true,
+          "has_ip_host": false,
+          "has_suspicious_path": false,
+          "path_keywords": [],
+          "malware_extension": false,
+          "advanced_suspicious_path": false,
+          "file_extension": null
+        },
+        "host_context": {
+          "type": "domain",
+          "tld": "xyz",
+          "tld_suspicious": true,
+          "dga_score": 0.478
+        },
+        "enriched_at": "2026-03-31T17:18:45.932714+00:00",
+        "score_breakdown": {
+          "base_type": 8,
+          "feed_presence": 12.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 0.0,
+          "campaign": 7.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "credstorm-phish@secure-login-verification.xyz",
+      "ioc_type": "email",
+      "status": "active",
+      "reputation_score": 48,
+      "threat_categories": [
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "first_seen": "2024-02-01T00:00:00+00:00",
+      "last_seen": "2024-12-31T23:59:59+00:00",
+      "tags": [
+        "phishing",
+        "sender_address",
+        "name:EMAIL: credstorm-phish@secure-login-verification.xyz",
+        "malware:credstorm_kit",
+        "suspicious_tld:xyz"
+      ],
+      "confidence": 5,
+      "campaign": "CredStorm",
+      "mitre_techniques": [
+        "T1566.002",
+        "T1566.001",
+        "T1566",
+        "T1036",
+        "T1204"
+      ],
+      "enrichment": {
+        "email_analysis": {
+          "local_part": "credstorm-phish",
+          "domain": "secure-login-verification.xyz",
+          "domain_tld": "xyz",
+          "domain_tld_suspicious": true,
+          "domain_dga_score": 0.478,
+          "possibly_disposable": false
+        },
+        "enriched_at": "2026-03-31T17:18:45.932834+00:00",
+        "score_breakdown": {
+          "base_type": 3,
+          "feed_presence": 12.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 5.0,
+          "campaign": 7.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "noreply@account-verify-portal.top",
+      "ioc_type": "email",
+      "status": "active",
+      "reputation_score": 48,
+      "threat_categories": [
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "first_seen": "2024-02-03T00:00:00+00:00",
+      "last_seen": "2024-12-31T23:59:59+00:00",
+      "tags": [
+        "phishing",
+        "sender_address",
+        "malware:credstorm_kit",
+        "name:EMAIL: noreply@account-verify-portal.top",
+        "suspicious_tld:top"
+      ],
+      "confidence": 5,
+      "campaign": "CredStorm",
+      "mitre_techniques": [
+        "T1566.002",
+        "T1566.001",
+        "T1566",
+        "T1036",
+        "T1204"
+      ],
+      "enrichment": {
+        "email_analysis": {
+          "local_part": "noreply",
+          "domain": "account-verify-portal.top",
+          "domain_tld": "top",
+          "domain_tld_suspicious": true,
+          "domain_dga_score": 0.497,
+          "possibly_disposable": false
+        },
+        "enriched_at": "2026-03-31T17:18:45.932854+00:00",
+        "score_breakdown": {
+          "base_type": 3,
+          "feed_presence": 12.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 5.0,
+          "campaign": 7.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "harvester-panel.xyz",
+      "ioc_type": "domain",
+      "status": "active",
+      "reputation_score": 47,
+      "threat_categories": [
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_2"
+      ],
+      "first_seen": "2024-02-15T00:00:00+00:00",
+      "last_seen": "2024-04-27T00:00:00+00:00",
+      "tags": [
+        "phishing",
+        "panel",
+        "suspicious_tld:xyz"
+      ],
+      "confidence": 4,
+      "campaign": "CredStorm",
+      "mitre_techniques": [
+        "T1583.001",
+        "T1036",
+        "T1539",
+        "T1566",
+        "T1071.001"
+      ],
+      "enrichment": {
+        "domain_analysis": {
+          "tld": "xyz",
+          "tld_suspicious": true,
+          "subdomain_depth": 0,
+          "entropy": 3.323231428797621,
+          "consonant_ratio": 1.8,
+          "dga_score": 0.302,
+          "is_punycode": false,
+          "is_known_benign": false,
+          "is_cdn": false,
+          "infrastructure_pattern": false,
+          "dga_candidate": false
+        },
+        "enriched_at": "2026-03-31T17:18:45.932921+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 7.42,
+          "campaign": 7.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "a1b2c3d4e5f6789012345678abcdef0123456789",
+      "ioc_type": "sha1",
+      "status": "active",
+      "reputation_score": 46,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-01-20T00:00:00+00:00",
+      "last_seen": "2024-03-20T00:00:00+00:00",
+      "tags": [
+        "dropper",
+        "loader",
+        "hash_type:sha1"
+      ],
+      "confidence": 5,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1027",
+        "T1036",
+        "T1041",
+        "T1059",
+        "T1071"
+      ],
+      "enrichment": {
+        "hash_analysis": {
+          "hash_type": "sha1",
+          "is_null_hash": false,
+          "value_lower": "a1b2c3d4e5f6789012345678abcdef0123456789"
+        },
+        "enriched_at": "2026-03-31T17:18:45.931864+00:00",
+        "score_breakdown": {
+          "base_type": 10,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 0.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "f1e2d3c4b5a6978867584930abcdef123456789abcdef0123456789012345678",
+      "ioc_type": "sha256",
+      "status": "active",
+      "reputation_score": 46,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-03-05T00:00:00+00:00",
+      "last_seen": "2024-04-28T00:00:00+00:00",
+      "tags": [
+        "loader",
+        "stager",
+        "hash_type:sha256"
+      ],
+      "confidence": 5,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1027",
+        "T1059",
+        "T1547",
+        "T1566.001",
+        "T1036"
+      ],
+      "enrichment": {
+        "hash_analysis": {
+          "hash_type": "sha256",
+          "is_null_hash": false,
+          "value_lower": "f1e2d3c4b5a6978867584930abcdef123456789abcdef0123456789012345678"
+        },
+        "enriched_at": "2026-03-31T17:18:45.932234+00:00",
+        "score_breakdown": {
+          "base_type": 10,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 0.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "185.130.44.108",
+      "ioc_type": "ipv4",
+      "status": "active",
+      "reputation_score": 45,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-02-12T00:00:00+00:00",
+      "last_seen": "2024-04-20T00:00:00+00:00",
+      "tags": [
+        "apt",
+        "c2",
+        "geo:medium_risk:ro"
+      ],
+      "confidence": 3,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1583.004",
+        "T1041",
+        "T1071",
+        "T1105"
+      ],
+      "enrichment": {
+        "network": {
+          "is_private": false,
+          "is_bogon": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "network_class": "B",
+          "possible_tor_exit": false
+        },
+        "geolocation": {
+          "country": "RO",
+          "asn": "AS49981",
+          "org": "WorldStream B.V.",
+          "method": "prefix_heuristic"
+        },
+        "whois_hint": {
+          "network": "185.130.0.0/16",
+          "country": "RO",
+          "asn": "AS49981",
+          "org": "WorldStream B.V.",
+          "rdap_hint": "https://rdap.arin.net/registry/ip/185.130.44.108",
+          "note": "Heuristic approximation — verify with live WHOIS/RDAP for accuracy"
+        },
+        "enriched_at": "2026-03-31T17:18:45.931594+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 4.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "94.102.61.200",
+      "ioc_type": "ipv4",
+      "status": "active",
+      "reputation_score": 45,
+      "threat_categories": [
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "first_seen": "2024-02-20T00:00:00+00:00",
+      "last_seen": "2024-12-31T23:59:59+00:00",
+      "tags": [
+        "phishing",
+        "hosting",
+        "name:IPV4: 94.102.61.200",
+        "malware:credstorm_kit"
+      ],
+      "confidence": 5,
+      "campaign": "CredStorm",
+      "mitre_techniques": [
+        "T1566.002",
+        "T1583.001",
+        "T1071.001",
+        "T1090.003",
+        "T1583.004"
+      ],
+      "enrichment": {
+        "network": {
+          "is_private": false,
+          "is_bogon": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "network_class": "A",
+          "possible_tor_exit": false
+        },
+        "geolocation": {
+          "country": "NL",
+          "asn": "AS60781",
+          "org": "LeaseWeb Netherlands",
+          "method": "prefix_heuristic"
+        },
+        "whois_hint": {
+          "network": "94.102.0.0/16",
+          "country": "NL",
+          "asn": "AS60781",
+          "org": "LeaseWeb Netherlands",
+          "rdap_hint": "https://rdap.arin.net/registry/ip/94.102.61.200",
+          "note": "Heuristic approximation — verify with live WHOIS/RDAP for accuracy"
+        },
+        "enriched_at": "2026-03-31T17:18:45.932975+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 12.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 0.0,
+          "campaign": 7.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "e3b0c44298fc1c149afbf4c8996fb924",
+      "ioc_type": "md5",
+      "status": "active",
+      "reputation_score": 45,
+      "threat_categories": [
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_2"
+      ],
+      "first_seen": "2024-02-01T00:00:00+00:00",
+      "last_seen": "2024-02-01T00:00:00+00:00",
+      "tags": [
+        "hash",
+        "empty_file",
+        "hash_type:md5"
+      ],
+      "confidence": 3,
+      "campaign": "CredStorm",
+      "mitre_techniques": [
+        "T1566.001",
+        "T1204",
+        "T1027",
+        "T1036",
+        "T1059"
+      ],
+      "enrichment": {
+        "hash_analysis": {
+          "hash_type": "md5",
+          "is_null_hash": false,
+          "value_lower": "e3b0c44298fc1c149afbf4c8996fb924"
+        },
+        "enriched_at": "2026-03-31T17:18:45.933076+00:00",
+        "score_breakdown": {
+          "base_type": 10,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 0.0,
+          "campaign": 7.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "vk-cdn-update.net",
+      "ioc_type": "domain",
+      "status": "active",
+      "reputation_score": 44,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-02-05T00:00:00+00:00",
+      "last_seen": "2024-04-10T00:00:00+00:00",
+      "tags": [
+        "masquerading",
+        "c2"
+      ],
+      "confidence": 5,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1071.004",
+        "T1583.001",
+        "T1036",
+        "T1041"
+      ],
+      "enrichment": {
+        "domain_analysis": {
+          "tld": "net",
+          "tld_suspicious": false,
+          "subdomain_depth": 0,
+          "entropy": 3.3927474104487847,
+          "consonant_ratio": 2.6666666666666665,
+          "dga_score": 0.362,
+          "is_punycode": false,
+          "is_known_benign": false,
+          "is_cdn": false,
+          "infrastructure_pattern": true,
+          "dga_candidate": false
+        },
+        "enriched_at": "2026-03-31T17:18:45.931760+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 2.9,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "api-v3-telemetry.net",
+      "ioc_type": "domain",
+      "status": "active",
+      "reputation_score": 44,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-02-12T00:00:00+00:00",
+      "last_seen": "2024-04-18T00:00:00+00:00",
+      "tags": [
+        "masquerading",
+        "c2"
+      ],
+      "confidence": 4,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1071.004",
+        "T1583.001",
+        "T1036",
+        "T1041"
+      ],
+      "enrichment": {
+        "domain_analysis": {
+          "tld": "net",
+          "tld_suspicious": false,
+          "subdomain_depth": 0,
+          "entropy": 3.452819531114783,
+          "consonant_ratio": 1.6,
+          "dga_score": 0.348,
+          "is_punycode": false,
+          "is_known_benign": false,
+          "is_cdn": false,
+          "infrastructure_pattern": false,
+          "dga_candidate": false
+        },
+        "enriched_at": "2026-03-31T17:18:45.931826+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 2.78,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "malware-sender@darkvipr-update1.xyz",
+      "ioc_type": "email",
+      "status": "active",
+      "reputation_score": 44,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-01-18T00:00:00+00:00",
+      "last_seen": "2024-03-20T00:00:00+00:00",
+      "tags": [
+        "phishing",
+        "lure",
+        "suspicious_tld:xyz"
+      ],
+      "confidence": 4,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1566.001",
+        "T1566.002",
+        "T1027",
+        "T1036",
+        "T1041"
+      ],
+      "enrichment": {
+        "email_analysis": {
+          "local_part": "malware-sender",
+          "domain": "darkvipr-update1.xyz",
+          "domain_tld": "xyz",
+          "domain_tld_suspicious": true,
+          "domain_dga_score": 0.358,
+          "possibly_disposable": false
+        },
+        "enriched_at": "2026-03-31T17:18:45.932063+00:00",
+        "score_breakdown": {
+          "base_type": 3,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 5.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "recon@darkvipr-update2.xyz",
+      "ioc_type": "email",
+      "status": "active",
+      "reputation_score": 44,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-01-20T00:00:00+00:00",
+      "last_seen": "2024-03-22T00:00:00+00:00",
+      "tags": [
+        "recon",
+        "opsec",
+        "suspicious_tld:xyz"
+      ],
+      "confidence": 4,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1566.001",
+        "T1566.002",
+        "T1027",
+        "T1036",
+        "T1041"
+      ],
+      "enrichment": {
+        "email_analysis": {
+          "local_part": "recon",
+          "domain": "darkvipr-update2.xyz",
+          "domain_tld": "xyz",
+          "domain_tld_suspicious": true,
+          "domain_dga_score": 0.358,
+          "possibly_disposable": false
+        },
+        "enriched_at": "2026-03-31T17:18:45.932328+00:00",
+        "score_breakdown": {
+          "base_type": 3,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 5.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "https://api-v3-telemetry.net/exfil/upload",
+      "ioc_type": "url",
+      "status": "active",
+      "reputation_score": 44,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-02-20T00:00:00+00:00",
+      "last_seen": "2024-04-20T00:00:00+00:00",
+      "tags": [
+        "exfil",
+        "apt"
+      ],
+      "confidence": 5,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1027",
+        "T1036",
+        "T1041",
+        "T1071"
+      ],
+      "enrichment": {
+        "url_analysis": {
+          "scheme": "https",
+          "host": "api-v3-telemetry.net",
+          "path": "/exfil/upload",
+          "port": null,
+          "is_https": true,
+          "has_ip_host": false,
+          "has_suspicious_path": false,
+          "path_keywords": [],
+          "malware_extension": false,
+          "advanced_suspicious_path": false,
+          "file_extension": null
+        },
+        "host_context": {
+          "type": "domain",
+          "tld": "net",
+          "tld_suspicious": false,
+          "dga_score": 0.348
+        },
+        "enriched_at": "2026-03-31T17:18:45.932359+00:00",
+        "score_breakdown": {
+          "base_type": 8,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 0.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "https://account-verify-portal.top/microsoft/signin",
+      "ioc_type": "url",
+      "status": "active",
+      "reputation_score": 43,
+      "threat_categories": [
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_2"
+      ],
+      "first_seen": "2024-02-03T00:00:00+00:00",
+      "last_seen": "2024-04-17T00:00:00+00:00",
+      "tags": [
+        "phishing",
+        "brand_impersonation",
+        "lure_link"
+      ],
+      "confidence": 5,
+      "campaign": "CredStorm",
+      "mitre_techniques": [
+        "T1566.002",
+        "T1036",
+        "T1204",
+        "T1539",
+        "T1566"
+      ],
+      "enrichment": {
+        "url_analysis": {
+          "scheme": "https",
+          "host": "account-verify-portal.top",
+          "path": "/microsoft/signin",
+          "port": null,
+          "is_https": true,
+          "has_ip_host": false,
+          "has_suspicious_path": false,
+          "path_keywords": [],
+          "malware_extension": false,
+          "advanced_suspicious_path": false,
+          "file_extension": null
+        },
+        "host_context": {
+          "type": "domain",
+          "tld": "top",
+          "tld_suspicious": true,
+          "dga_score": 0.497
+        },
+        "enriched_at": "2026-03-31T17:18:45.932746+00:00",
+        "score_breakdown": {
+          "base_type": 8,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 0.0,
+          "campaign": 7.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "https://paypal-verify-account.site/secure/confirm",
+      "ioc_type": "url",
+      "status": "active",
+      "reputation_score": 43,
+      "threat_categories": [
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_2"
+      ],
+      "first_seen": "2024-02-07T00:00:00+00:00",
+      "last_seen": "2024-04-21T00:00:00+00:00",
+      "tags": [
+        "phishing",
+        "lure_link"
+      ],
+      "confidence": 5,
+      "campaign": "CredStorm",
+      "mitre_techniques": [
+        "T1566.002",
+        "T1036",
+        "T1204",
+        "T1539",
+        "T1566"
+      ],
+      "enrichment": {
+        "url_analysis": {
+          "scheme": "https",
+          "host": "paypal-verify-account.site",
+          "path": "/secure/confirm",
+          "port": null,
+          "is_https": true,
+          "has_ip_host": false,
+          "has_suspicious_path": false,
+          "path_keywords": [],
+          "malware_extension": false,
+          "advanced_suspicious_path": false,
+          "file_extension": null
+        },
+        "host_context": {
+          "type": "domain",
+          "tld": "site",
+          "tld_suspicious": true,
+          "dga_score": 0.489
+        },
+        "enriched_at": "2026-03-31T17:18:45.932776+00:00",
+        "score_breakdown": {
+          "base_type": 8,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 0.0,
+          "campaign": 7.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "https://microsoft-account-secure.xyz/auth/oauth2/token",
+      "ioc_type": "url",
+      "status": "active",
+      "reputation_score": 43,
+      "threat_categories": [
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_2"
+      ],
+      "first_seen": "2024-02-08T00:00:00+00:00",
+      "last_seen": "2024-04-22T00:00:00+00:00",
+      "tags": [
+        "phishing",
+        "oauth_abuse",
+        "lure_link"
+      ],
+      "confidence": 5,
+      "campaign": "CredStorm",
+      "mitre_techniques": [
+        "T1566.002",
+        "T1036",
+        "T1204",
+        "T1539",
+        "T1566"
+      ],
+      "enrichment": {
+        "url_analysis": {
+          "scheme": "https",
+          "host": "microsoft-account-secure.xyz",
+          "path": "/auth/oauth2/token",
+          "port": null,
+          "is_https": true,
+          "has_ip_host": false,
+          "has_suspicious_path": false,
+          "path_keywords": [],
+          "malware_extension": false,
+          "advanced_suspicious_path": false,
+          "file_extension": null
+        },
+        "host_context": {
+          "type": "domain",
+          "tld": "xyz",
+          "tld_suspicious": true,
+          "dga_score": 0.437
+        },
+        "enriched_at": "2026-03-31T17:18:45.932810+00:00",
+        "score_breakdown": {
+          "base_type": 8,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 0.0,
+          "campaign": 7.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "support@paypal-verify-account.site",
+      "ioc_type": "email",
+      "status": "active",
+      "reputation_score": 43,
+      "threat_categories": [
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_2"
+      ],
+      "first_seen": "2024-02-07T00:00:00+00:00",
+      "last_seen": "2024-04-21T00:00:00+00:00",
+      "tags": [
+        "phishing",
+        "sender_address",
+        "brand_impersonation",
+        "suspicious_tld:site"
+      ],
+      "confidence": 4,
+      "campaign": "CredStorm",
+      "mitre_techniques": [
+        "T1566.001",
+        "T1566.002",
+        "T1566",
+        "T1036",
+        "T1204"
+      ],
+      "enrichment": {
+        "email_analysis": {
+          "local_part": "support",
+          "domain": "paypal-verify-account.site",
+          "domain_tld": "site",
+          "domain_tld_suspicious": true,
+          "domain_dga_score": 0.489,
+          "possibly_disposable": false
+        },
+        "enriched_at": "2026-03-31T17:18:45.932873+00:00",
+        "score_breakdown": {
+          "base_type": 3,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 5.0,
+          "campaign": 7.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "admin@cred-collector.top",
+      "ioc_type": "email",
+      "status": "active",
+      "reputation_score": 43,
+      "threat_categories": [
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_2"
+      ],
+      "first_seen": "2024-02-14T00:00:00+00:00",
+      "last_seen": "2024-04-26T00:00:00+00:00",
+      "tags": [
+        "phishing",
+        "admin_email",
+        "suspicious_tld:top"
+      ],
+      "confidence": 4,
+      "campaign": "CredStorm",
+      "mitre_techniques": [
+        "T1566.001",
+        "T1566.002",
+        "T1566",
+        "T1036",
+        "T1204"
+      ],
+      "enrichment": {
+        "email_analysis": {
+          "local_part": "admin",
+          "domain": "cred-collector.top",
+          "domain_tld": "top",
+          "domain_tld_suspicious": true,
+          "domain_dga_score": 0.218,
+          "possibly_disposable": false
+        },
+        "enriched_at": "2026-03-31T17:18:45.933014+00:00",
+        "score_breakdown": {
+          "base_type": 3,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 5.0,
+          "campaign": 7.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "dumps@harvester-panel.xyz",
+      "ioc_type": "email",
+      "status": "active",
+      "reputation_score": 43,
+      "threat_categories": [
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_2"
+      ],
+      "first_seen": "2024-02-15T00:00:00+00:00",
+      "last_seen": "2024-04-27T00:00:00+00:00",
+      "tags": [
+        "phishing",
+        "data_exfil",
+        "suspicious_tld:xyz"
+      ],
+      "confidence": 4,
+      "campaign": "CredStorm",
+      "mitre_techniques": [
+        "T1566.001",
+        "T1566.002",
+        "T1566",
+        "T1036",
+        "T1204"
+      ],
+      "enrichment": {
+        "email_analysis": {
+          "local_part": "dumps",
+          "domain": "harvester-panel.xyz",
+          "domain_tld": "xyz",
+          "domain_tld_suspicious": true,
+          "domain_dga_score": 0.302,
+          "possibly_disposable": false
+        },
+        "enriched_at": "2026-03-31T17:18:45.933034+00:00",
+        "score_breakdown": {
+          "base_type": 3,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 5.0,
+          "campaign": 7.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "https://login-secure-update.club/verify/credentials",
+      "ioc_type": "url",
+      "status": "active",
+      "reputation_score": 43,
+      "threat_categories": [
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_2"
+      ],
+      "first_seen": "2024-02-05T00:00:00+00:00",
+      "last_seen": "2024-04-19T00:00:00+00:00",
+      "tags": [
+        "phishing",
+        "lure_link"
+      ],
+      "confidence": 5,
+      "campaign": "CredStorm",
+      "mitre_techniques": [
+        "T1566.002",
+        "T1036",
+        "T1204",
+        "T1539",
+        "T1566"
+      ],
+      "enrichment": {
+        "url_analysis": {
+          "scheme": "https",
+          "host": "login-secure-update.club",
+          "path": "/verify/credentials",
+          "port": null,
+          "is_https": true,
+          "has_ip_host": false,
+          "has_suspicious_path": false,
+          "path_keywords": [],
+          "malware_extension": false,
+          "advanced_suspicious_path": false,
+          "file_extension": null
+        },
+        "host_context": {
+          "type": "domain",
+          "tld": "club",
+          "tld_suspicious": true,
+          "dga_score": 0.473
+        },
+        "enriched_at": "2026-03-31T17:18:45.933068+00:00",
+        "score_breakdown": {
+          "base_type": 8,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 0.0,
+          "campaign": 7.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "91.92.109.88",
+      "ioc_type": "ipv4",
+      "status": "active",
+      "reputation_score": 41,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-01-22T00:00:00+00:00",
+      "last_seen": "2024-03-30T00:00:00+00:00",
+      "tags": [
+        "apt",
+        "c2"
+      ],
+      "confidence": 4,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1583.004",
+        "T1041",
+        "T1071",
+        "T1105"
+      ],
+      "enrichment": {
+        "network": {
+          "is_private": false,
+          "is_bogon": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "network_class": "A",
+          "possible_tor_exit": false
+        },
+        "geolocation": {
+          "country": "NL",
+          "asn": "AS60781",
+          "org": "LeaseWeb Netherlands",
+          "method": "prefix_heuristic"
+        },
+        "whois_hint": {
+          "network": "91.92.0.0/16",
+          "country": "NL",
+          "asn": "AS60781",
+          "org": "LeaseWeb Netherlands",
+          "rdap_hint": "https://rdap.arin.net/registry/ip/91.92.109.88",
+          "note": "Heuristic approximation — verify with live WHOIS/RDAP for accuracy"
+        },
+        "enriched_at": "2026-03-31T17:18:45.931464+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 0.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "45.77.33.201",
+      "ioc_type": "ipv4",
+      "status": "active",
+      "reputation_score": 41,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-02-05T00:00:00+00:00",
+      "last_seen": "2024-04-12T00:00:00+00:00",
+      "tags": [
+        "apt",
+        "c2"
+      ],
+      "confidence": 4,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1583.004",
+        "T1041",
+        "T1071",
+        "T1105"
+      ],
+      "enrichment": {
+        "network": {
+          "is_private": false,
+          "is_bogon": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "network_class": "A",
+          "possible_tor_exit": false
+        },
+        "geolocation": {
+          "country": "US",
+          "asn": "AS20473",
+          "org": "Vultr Holdings LLC",
+          "method": "prefix_heuristic"
+        },
+        "whois_hint": {
+          "network": "45.77.0.0/16",
+          "country": "US",
+          "asn": "AS20473",
+          "org": "Vultr Holdings LLC",
+          "rdap_hint": "https://rdap.arin.net/registry/ip/45.77.33.201",
+          "note": "Heuristic approximation — verify with live WHOIS/RDAP for accuracy"
+        },
+        "enriched_at": "2026-03-31T17:18:45.931535+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 0.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "45.142.212.100",
+      "ioc_type": "ipv4",
+      "status": "active",
+      "reputation_score": 41,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-03-10T00:00:00+00:00",
+      "last_seen": "2024-05-01T00:00:00+00:00",
+      "tags": [
+        "apt",
+        "c2"
+      ],
+      "confidence": 3,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1583.004",
+        "T1041",
+        "T1071",
+        "T1105"
+      ],
+      "enrichment": {
+        "network": {
+          "is_private": false,
+          "is_bogon": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "network_class": "A",
+          "possible_tor_exit": false
+        },
+        "geolocation": {
+          "country": "NL",
+          "asn": "AS211252",
+          "org": "Delis LLC",
+          "method": "prefix_heuristic"
+        },
+        "whois_hint": {
+          "network": "45.142.0.0/16",
+          "country": "NL",
+          "asn": "AS211252",
+          "org": "Delis LLC",
+          "rdap_hint": "https://rdap.arin.net/registry/ip/45.142.212.100",
+          "note": "Heuristic approximation — verify with live WHOIS/RDAP for accuracy"
+        },
+        "enriched_at": "2026-03-31T17:18:45.932143+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 0.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "45.142.212.115",
+      "ioc_type": "ipv4",
+      "status": "active",
+      "reputation_score": 41,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-03-12T00:00:00+00:00",
+      "last_seen": "2024-05-03T00:00:00+00:00",
+      "tags": [
+        "apt",
+        "c2"
+      ],
+      "confidence": 3,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1583.004",
+        "T1041",
+        "T1071",
+        "T1105"
+      ],
+      "enrichment": {
+        "network": {
+          "is_private": false,
+          "is_bogon": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "network_class": "A",
+          "possible_tor_exit": false
+        },
+        "geolocation": {
+          "country": "NL",
+          "asn": "AS211252",
+          "org": "Delis LLC",
+          "method": "prefix_heuristic"
+        },
+        "whois_hint": {
+          "network": "45.142.0.0/16",
+          "country": "NL",
+          "asn": "AS211252",
+          "org": "Delis LLC",
+          "rdap_hint": "https://rdap.arin.net/registry/ip/45.142.212.115",
+          "note": "Heuristic approximation — verify with live WHOIS/RDAP for accuracy"
+        },
+        "enriched_at": "2026-03-31T17:18:45.932158+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 0.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "94.102.61.215",
+      "ioc_type": "ipv4",
+      "status": "active",
+      "reputation_score": 40,
+      "threat_categories": [
+        "phishing"
+      ],
+      "feed_sources": [
+        "sample_feed_2"
+      ],
+      "first_seen": "2024-02-22T00:00:00+00:00",
+      "last_seen": "2024-05-02T00:00:00+00:00",
+      "tags": [
+        "phishing",
+        "hosting"
+      ],
+      "confidence": 3,
+      "campaign": "CredStorm",
+      "mitre_techniques": [
+        "T1071.001",
+        "T1090.003",
+        "T1583.004",
+        "T1036",
+        "T1041"
+      ],
+      "enrichment": {
+        "network": {
+          "is_private": false,
+          "is_bogon": false,
+          "is_loopback": false,
+          "is_multicast": false,
+          "network_class": "A",
+          "possible_tor_exit": false
+        },
+        "geolocation": {
+          "country": "NL",
+          "asn": "AS60781",
+          "org": "LeaseWeb Netherlands",
+          "method": "prefix_heuristic"
+        },
+        "whois_hint": {
+          "network": "94.102.0.0/16",
+          "country": "NL",
+          "asn": "AS60781",
+          "org": "LeaseWeb Netherlands",
+          "rdap_hint": "https://rdap.arin.net/registry/ip/94.102.61.215",
+          "note": "Heuristic approximation — verify with live WHOIS/RDAP for accuracy"
+        },
+        "enriched_at": "2026-03-31T17:18:45.932992+00:00",
+        "score_breakdown": {
+          "base_type": 5,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 0.0,
+          "campaign": 7.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "c2-operator@secure-api-gateway.net",
+      "ioc_type": "email",
+      "status": "active",
+      "reputation_score": 39,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-02-10T00:00:00+00:00",
+      "last_seen": "2024-04-10T00:00:00+00:00",
+      "tags": [
+        "lure"
+      ],
+      "confidence": 3,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1566.001",
+        "T1566.002",
+        "T1027",
+        "T1036",
+        "T1041"
+      ],
+      "enrichment": {
+        "email_analysis": {
+          "local_part": "c2-operator",
+          "domain": "secure-api-gateway.net",
+          "domain_tld": "net",
+          "domain_tld_suspicious": false,
+          "domain_dga_score": 0.399,
+          "possibly_disposable": false
+        },
+        "enriched_at": "2026-03-31T17:18:45.932084+00:00",
+        "score_breakdown": {
+          "base_type": 3,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 0.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "darkv-persist@protonmail.com",
+      "ioc_type": "email",
+      "status": "active",
+      "reputation_score": 39,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-01-15T00:00:00+00:00",
+      "last_seen": "2024-03-20T00:00:00+00:00",
+      "tags": [
+        "apt",
+        "opsec"
+      ],
+      "confidence": 3,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1566.001",
+        "T1566.002",
+        "T1027",
+        "T1036",
+        "T1041"
+      ],
+      "enrichment": {
+        "email_analysis": {
+          "local_part": "darkv-persist",
+          "domain": "protonmail.com",
+          "domain_tld": "com",
+          "domain_tld_suspicious": false,
+          "domain_dga_score": 0.173,
+          "possibly_disposable": false
+        },
+        "enriched_at": "2026-03-31T17:18:45.932308+00:00",
+        "score_breakdown": {
+          "base_type": 3,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": 0.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    },
+    {
+      "value": "d41d8cd98f00b204e9800998ecf8427e",
+      "ioc_type": "md5",
+      "status": "active",
+      "reputation_score": 6,
+      "threat_categories": [
+        "malware_c2"
+      ],
+      "feed_sources": [
+        "sample_feed_1"
+      ],
+      "first_seen": "2024-01-15T00:00:00+00:00",
+      "last_seen": "2024-01-15T00:00:00+00:00",
+      "tags": [
+        "null_hash",
+        "null_hash",
+        "hash_type:md5"
+      ],
+      "confidence": 3,
+      "campaign": "DarkViper",
+      "mitre_techniques": [
+        "T1027",
+        "T1059",
+        "T1547",
+        "T1566.001",
+        "T1036"
+      ],
+      "enrichment": {
+        "hash_analysis": {
+          "hash_type": "md5",
+          "is_null_hash": true,
+          "value_lower": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        "enriched_at": "2026-03-31T17:18:45.931856+00:00",
+        "score_breakdown": {
+          "base_type": 10,
+          "feed_presence": 7.0,
+          "feed_confidence": 12.0,
+          "recency": 0.5,
+          "context": -40.0,
+          "campaign": 8.0,
+          "mitre": 9
+        }
+      },
+      "notes": "",
+      "stix_id": null
+    }
+  ],
+  "mitre_coverage": [
+    {
+      "technique_id": "T1036",
+      "count": 56
+    },
+    {
+      "technique_id": "T1071.001",
+      "count": 44
+    },
+    {
+      "technique_id": "T1041",
+      "count": 44
+    },
+    {
+      "technique_id": "T1583.001",
+      "count": 28
+    },
+    {
+      "technique_id": "T1071.004",
+      "count": 23
+    },
+    {
+      "technique_id": "T1566.002",
+      "count": 21
+    },
+    {
+      "technique_id": "T1583.004",
+      "count": 18
+    },
+    {
+      "technique_id": "T1105",
+      "count": 18
+    },
+    {
+      "technique_id": "T1027",
+      "count": 17
+    },
+    {
+      "technique_id": "T1566",
+      "count": 16
+    },
+    {
+      "technique_id": "T1539",
+      "count": 15
+    },
+    {
+      "technique_id": "T1071",
+      "count": 13
+    },
+    {
+      "technique_id": "T1566.001",
+      "count": 13
+    },
+    {
+      "technique_id": "T1204",
+      "count": 12
+    },
+    {
+      "technique_id": "T1090.003",
+      "count": 6
+    },
+    {
+      "technique_id": "T1059",
+      "count": 5
+    },
+    {
+      "technique_id": "T1090",
+      "count": 4
+    },
+    {
+      "technique_id": "T1547",
+      "count": 2
+    }
+  ],
+  "correlation": {
+    "generated_at": "2026-03-31T17:18:45.939548+00:00",
+    "summary": {
+      "total_iocs": 71,
+      "total_clusters": 17,
+      "overlapping_ioc_count": 19,
+      "feeds_represented": 3,
+      "campaigns_represented": 2,
+      "correlation_methods": [
+        "cross_feed_exact",
+        "campaign_attribution",
+        "subnet_proximity",
+        "domain_pattern",
+        "temporal_cooccurrence",
+        "mitre_technique"
+      ]
+    },
+    "clusters": [
+      {
+        "cluster_id": "MITR-0042",
+        "method": "mitre_technique",
+        "ioc_count": 26,
+        "ioc_values": [
+          "45.153.160.140",
+          "darkvipr-update1.xyz",
+          "darkvipr-update2.xyz",
+          "xvnqpkrtdmb.top",
+          "bkztfwlmjvqr.top",
+          "qpnvbtlzxkfm.xyz",
+          "vk-cdn-update.net",
+          "secure-api-gateway.net",
+          "update-service-cdn.com",
+          "api-v3-telemetry.net",
+          "cdn-updates-live.xyz",
+          "http://darkvipr-update1.xyz/payload/loader.exe",
+          "nqzrblwtxvkm.club",
+          "xkzmvpqrtdwb.site",
+          "lpqvzknrwmtf.top",
+          "darkv-implant.net",
+          "vipr-exfil-drop.xyz",
+          "secure-login-verification.xyz",
+          "account-verify-portal.top",
+          "login-secure-update.club",
+          "paypal-verify-account.site",
+          "microsoft-account-secure.xyz",
+          "amazon-verify-login.top",
+          "bankofamerica-secure.club",
+          "wellsfargo-account-update.site",
+          "cred-collector.top"
+        ],
+        "ioc_types": [
+          "url",
+          "ipv4",
+          "domain"
+        ],
+        "feeds": [
+          "sample_feed_1",
+          "sample_feed_2",
+          "sample_stix_bundle"
+        ],
+        "feed_count": 3,
+        "campaigns": [
+          "CredStorm",
+          "DarkViper"
+        ],
+        "threat_categories": [
+          "phishing",
+          "malware_c2"
+        ],
+        "mitre_techniques": [
+          "T1071.001",
+          "T1583.001",
+          "T1583.004",
+          "T1036",
+          "T1041",
+          "T1071.004",
+          "T1105",
+          "T1027",
+          "T1566.002",
+          "T1539",
+          "T1566"
+        ],
+        "avg_reputation_score": 56.7,
+        "confidence_score": 1.0,
+        "notes": "ATT&CK overlap: 26 IOCs share techniques T1036, T1583.001. Common TTP profile suggests same actor or toolset."
+      },
+      {
+        "cluster_id": "MITR-0036",
+        "method": "mitre_technique",
+        "ioc_count": 29,
+        "ioc_values": [
+          "185.234.219.45",
+          "45.153.160.140",
+          "darkvipr-update1.xyz",
+          "darkvipr-update2.xyz",
+          "xvnqpkrtdmb.top",
+          "bkztfwlmjvqr.top",
+          "qpnvbtlzxkfm.xyz",
+          "vk-cdn-update.net",
+          "secure-api-gateway.net",
+          "update-service-cdn.com",
+          "api-v3-telemetry.net",
+          "cdn-updates-live.xyz",
+          "b94f6f125c79e3a5ffaa826f584c10d52ada669e6762ea2a6b684f8f39a73e88",
+          "http://185.234.219.45/gate.php",
+          "http://45.153.160.140/panel/admin",
+          "http://darkvipr-update1.xyz/payload/loader.exe",
+          "http://cdn-updates-live.xyz/update/setup.exe",
+          "http://secure-api-gateway.net/api/v2/beacon",
+          "nqzrblwtxvkm.club",
+          "xkzmvpqrtdwb.site",
+          "lpqvzknrwmtf.top",
+          "http://45.142.212.100/shell/cmd.php",
+          "http://nqzrblwtxvkm.club/dropper/install.exe",
+          "https://api-v3-telemetry.net/exfil/upload",
+          "darkv-implant.net",
+          "vipr-exfil-drop.xyz",
+          "harvester-panel.xyz",
+          "https://cred-collector.top/panel/submit.php",
+          "94.102.61.215"
+        ],
+        "ioc_types": [
+          "url",
+          "ipv4",
+          "sha256",
+          "domain"
+        ],
+        "feeds": [
+          "sample_feed_1",
+          "sample_feed_2",
+          "sample_stix_bundle"
+        ],
+        "feed_count": 3,
+        "campaigns": [
+          "CredStorm",
+          "DarkViper"
+        ],
+        "threat_categories": [
+          "phishing",
+          "malware_c2"
+        ],
+        "mitre_techniques": [
+          "T1071.001",
+          "T1583.004",
+          "T1036",
+          "T1041",
+          "T1071",
+          "T1583.001",
+          "T1071.004",
+          "T1566.001",
+          "T1027",
+          "T1059",
+          "T1105",
+          "T1539",
+          "T1566",
+          "T1566.002",
+          "T1204",
+          "T1090.003"
+        ],
+        "avg_reputation_score": 55.1,
+        "confidence_score": 1.0,
+        "notes": "ATT&CK overlap: 29 IOCs share techniques T1036, T1071.001. Common TTP profile suggests same actor or toolset."
+      },
+      {
+        "cluster_id": "MITR-0034",
+        "method": "mitre_technique",
+        "ioc_count": 25,
+        "ioc_values": [
+          "185.234.219.45",
+          "45.153.160.140",
+          "darkvipr-update1.xyz",
+          "darkvipr-update2.xyz",
+          "xvnqpkrtdmb.top",
+          "bkztfwlmjvqr.top",
+          "qpnvbtlzxkfm.xyz",
+          "vk-cdn-update.net",
+          "secure-api-gateway.net",
+          "update-service-cdn.com",
+          "api-v3-telemetry.net",
+          "cdn-updates-live.xyz",
+          "http://185.234.219.45/gate.php",
+          "http://45.153.160.140/panel/admin",
+          "http://cdn-updates-live.xyz/update/setup.exe",
+          "http://secure-api-gateway.net/api/v2/beacon",
+          "nqzrblwtxvkm.club",
+          "xkzmvpqrtdwb.site",
+          "lpqvzknrwmtf.top",
+          "http://45.142.212.100/shell/cmd.php",
+          "http://nqzrblwtxvkm.club/dropper/install.exe",
+          "https://api-v3-telemetry.net/exfil/upload",
+          "darkv-implant.net",
+          "vipr-exfil-drop.xyz",
+          "94.102.61.215"
+        ],
+        "ioc_types": [
+          "url",
+          "ipv4",
+          "domain"
+        ],
+        "feeds": [
+          "sample_feed_1",
+          "sample_feed_2",
+          "sample_stix_bundle"
+        ],
+        "feed_count": 3,
+        "campaigns": [
+          "CredStorm",
+          "DarkViper"
+        ],
+        "threat_categories": [
+          "phishing",
+          "malware_c2"
+        ],
+        "mitre_techniques": [
+          "T1071.001",
+          "T1583.004",
+          "T1036",
+          "T1041",
+          "T1071",
+          "T1583.001",
+          "T1071.004",
+          "T1105",
+          "T1027",
+          "T1090.003"
+        ],
+        "avg_reputation_score": 54.9,
+        "confidence_score": 1.0,
+        "notes": "ATT&CK overlap: 25 IOCs share techniques T1036, T1041, T1071.001. Common TTP profile suggests same actor or toolset."
+      },
+      {
+        "cluster_id": "MITR-0051",
+        "method": "mitre_technique",
+        "ioc_count": 18,
+        "ioc_values": [
+          "darkvipr-update1.xyz",
+          "darkvipr-update2.xyz",
+          "xvnqpkrtdmb.top",
+          "bkztfwlmjvqr.top",
+          "qpnvbtlzxkfm.xyz",
+          "vk-cdn-update.net",
+          "secure-api-gateway.net",
+          "update-service-cdn.com",
+          "api-v3-telemetry.net",
+          "cdn-updates-live.xyz",
+          "http://darkvipr-update1.xyz/payload/loader.exe",
+          "nqzrblwtxvkm.club",
+          "xkzmvpqrtdwb.site",
+          "lpqvzknrwmtf.top",
+          "darkv-implant.net",
+          "vipr-exfil-drop.xyz",
+          "harvester-panel.xyz",
+          "94.102.61.200"
+        ],
+        "ioc_types": [
+          "url",
+          "ipv4",
+          "domain"
+        ],
+        "feeds": [
+          "sample_feed_1",
+          "sample_feed_2",
+          "sample_stix_bundle"
+        ],
+        "feed_count": 3,
+        "campaigns": [
+          "CredStorm",
+          "DarkViper"
+        ],
+        "threat_categories": [
+          "phishing",
+          "malware_c2"
+        ],
+        "mitre_techniques": [
+          "T1583.001",
+          "T1071.001",
+          "T1036",
+          "T1071.004",
+          "T1041",
+          "T1105",
+          "T1027",
+          "T1539",
+          "T1566",
+          "T1566.002",
+          "T1090.003",
+          "T1583.004"
+        ],
+        "avg_reputation_score": 54.8,
+        "confidence_score": 1.0,
+        "notes": "ATT&CK overlap: 18 IOCs share techniques T1071.001, T1583.001. Common TTP profile suggests same actor or toolset."
+      },
+      {
+        "cluster_id": "MITR-0037",
+        "method": "mitre_technique",
+        "ioc_count": 23,
+        "ioc_values": [
+          "185.234.219.45",
+          "45.153.160.140",
+          "darkvipr-update1.xyz",
+          "darkvipr-update2.xyz",
+          "xvnqpkrtdmb.top",
+          "bkztfwlmjvqr.top",
+          "qpnvbtlzxkfm.xyz",
+          "vk-cdn-update.net",
+          "secure-api-gateway.net",
+          "update-service-cdn.com",
+          "api-v3-telemetry.net",
+          "cdn-updates-live.xyz",
+          "a1b2c3d4e5f6789012345678abcdef0123456789",
+          "malware-sender@darkvipr-update1.xyz",
+          "c2-operator@secure-api-gateway.net",
+          "nqzrblwtxvkm.club",
+          "xkzmvpqrtdwb.site",
+          "lpqvzknrwmtf.top",
+          "darkv-persist@protonmail.com",
+          "recon@darkvipr-update2.xyz",
+          "darkv-implant.net",
+          "vipr-exfil-drop.xyz",
+          "94.102.61.215"
+        ],
+        "ioc_types": [
+          "email",
+          "sha1",
+          "ipv4",
+          "domain"
+        ],
+        "feeds": [
+          "sample_feed_1",
+          "sample_feed_2",
+          "sample_stix_bundle"
+        ],
+        "feed_count": 3,
+        "campaigns": [
+          "CredStorm",
+          "DarkViper"
+        ],
+        "threat_categories": [
+          "phishing",
+          "malware_c2"
+        ],
+        "mitre_techniques": [
+          "T1071.001",
+          "T1583.004",
+          "T1036",
+          "T1041",
+          "T1071",
+          "T1583.001",
+          "T1071.004",
+          "T1027",
+          "T1059",
+          "T1566.001",
+          "T1566.002",
+          "T1090.003"
+        ],
+        "avg_reputation_score": 51.3,
+        "confidence_score": 1.0,
+        "notes": "ATT&CK overlap: 23 IOCs share techniques T1036, T1041. Common TTP profile suggests same actor or toolset."
+      },
+      {
+        "cluster_id": "CAMP-0020",
+        "method": "campaign_attribution",
+        "ioc_count": 47,
+        "ioc_values": [
+          "185.220.101.47",
+          "185.220.101.53",
+          "185.234.219.45",
+          "45.153.160.140",
+          "91.92.109.88",
+          "193.56.29.174",
+          "45.77.33.201",
+          "194.165.16.72",
+          "5.188.206.201",
+          "185.130.44.108",
+          "darkvipr-update1.xyz",
+          "darkvipr-update2.xyz",
+          "xvnqpkrtdmb.top",
+          "bkztfwlmjvqr.top",
+          "qpnvbtlzxkfm.xyz",
+          "vk-cdn-update.net",
+          "secure-api-gateway.net",
+          "update-service-cdn.com",
+          "api-v3-telemetry.net",
+          "cdn-updates-live.xyz",
+          "d41d8cd98f00b204e9800998ecf8427e",
+          "a1b2c3d4e5f6789012345678abcdef0123456789",
+          "b94f6f125c79e3a5ffaa826f584c10d52ada669e6762ea2a6b684f8f39a73e88",
+          "http://185.234.219.45/gate.php",
+          "http://45.153.160.140/panel/admin",
+          "http://darkvipr-update1.xyz/payload/loader.exe",
+          "http://cdn-updates-live.xyz/update/setup.exe",
+          "http://secure-api-gateway.net/api/v2/beacon",
+          "malware-sender@darkvipr-update1.xyz",
+          "c2-operator@secure-api-gateway.net",
+          "185.220.101.60",
+          "185.220.101.71",
+          "45.142.212.100",
+          "45.142.212.115",
+          "nqzrblwtxvkm.club",
+          "xkzmvpqrtdwb.site",
+          "lpqvzknrwmtf.top",
+          "f1e2d3c4b5a6978867584930abcdef123456789abcdef0123456789012345678",
+          "http://45.142.212.100/shell/cmd.php",
+          "http://nqzrblwtxvkm.club/dropper/install.exe",
+          "darkv-persist@protonmail.com",
+          "recon@darkvipr-update2.xyz",
+          "https://api-v3-telemetry.net/exfil/upload",
+          "176.123.1.45",
+          "176.123.1.67",
+          "darkv-implant.net",
+          "vipr-exfil-drop.xyz"
+        ],
+        "ioc_types": [
+          "md5",
+          "sha1",
+          "email",
+          "domain",
+          "ipv4",
+          "sha256",
+          "url"
+        ],
+        "feeds": [
+          "sample_feed_1",
+          "sample_feed_2",
+          "sample_stix_bundle"
+        ],
+        "feed_count": 3,
+        "campaigns": [
+          "DarkViper"
+        ],
+        "threat_categories": [
+          "phishing",
+          "tor_exit",
+          "malware_c2"
+        ],
+        "mitre_techniques": [
+          "T1071.001",
+          "T1090.003",
+          "T1090",
+          "T1583.004",
+          "T1041",
+          "T1036",
+          "T1071",
+          "T1583.001",
+          "T1105",
+          "T1071.004",
+          "T1027",
+          "T1059",
+          "T1547",
+          "T1566.001",
+          "T1566.002"
+        ],
+        "avg_reputation_score": 50.5,
+        "confidence_score": 1.0,
+        "notes": "Campaign 'DarkViper': 47 IOCs across 3 feed(s). All indicators attributed to this actor/campaign."
+      },
+      {
+        "cluster_id": "CAMP-0021",
+        "method": "campaign_attribution",
+        "ioc_count": 24,
+        "ioc_values": [
+          "secure-login-verification.xyz",
+          "account-verify-portal.top",
+          "login-secure-update.club",
+          "paypal-verify-account.site",
+          "microsoft-account-secure.xyz",
+          "amazon-verify-login.top",
+          "bankofamerica-secure.club",
+          "wellsfargo-account-update.site",
+          "https://secure-login-verification.xyz/login/verify?token=aK9mNv2",
+          "https://account-verify-portal.top/microsoft/signin",
+          "https://paypal-verify-account.site/secure/confirm",
+          "https://microsoft-account-secure.xyz/auth/oauth2/token",
+          "credstorm-phish@secure-login-verification.xyz",
+          "noreply@account-verify-portal.top",
+          "support@paypal-verify-account.site",
+          "cred-collector.top",
+          "harvester-panel.xyz",
+          "https://cred-collector.top/panel/submit.php",
+          "94.102.61.200",
+          "94.102.61.215",
+          "admin@cred-collector.top",
+          "dumps@harvester-panel.xyz",
+          "https://login-secure-update.club/verify/credentials",
+          "e3b0c44298fc1c149afbf4c8996fb924"
+        ],
+        "ioc_types": [
+          "md5",
+          "email",
+          "domain",
+          "ipv4",
+          "url"
+        ],
+        "feeds": [
+          "sample_feed_2",
+          "sample_stix_bundle"
+        ],
+        "feed_count": 2,
+        "campaigns": [
+          "CredStorm"
+        ],
+        "threat_categories": [
+          "phishing"
+        ],
+        "mitre_techniques": [
+          "T1566.002",
+          "T1583.001",
+          "T1071.004",
+          "T1036",
+          "T1539",
+          "T1566",
+          "T1204",
+          "T1566.001",
+          "T1071.001",
+          "T1105",
+          "T1090.003",
+          "T1583.004",
+          "T1041",
+          "T1027",
+          "T1059"
+        ],
+        "avg_reputation_score": 50.3,
+        "confidence_score": 0.667,
+        "notes": "Campaign 'CredStorm': 24 IOCs across 2 feed(s). All indicators attributed to this actor/campaign."
+      },
+      {
+        "cluster_id": "MITR-0030",
+        "method": "mitre_technique",
+        "ioc_count": 6,
+        "ioc_values": [
+          "185.220.101.47",
+          "185.220.101.53",
+          "185.220.101.60",
+          "185.220.101.71",
+          "94.102.61.200",
+          "94.102.61.215"
+        ],
+        "ioc_types": [
+          "ipv4"
+        ],
+        "feeds": [
+          "sample_feed_1",
+          "sample_feed_2",
+          "sample_stix_bundle"
+        ],
+        "feed_count": 3,
+        "campaigns": [
+          "CredStorm",
+          "DarkViper"
+        ],
+        "threat_categories": [
+          "phishing",
+          "tor_exit",
+          "malware_c2"
+        ],
+        "mitre_techniques": [
+          "T1071.001",
+          "T1090.003",
+          "T1090",
+          "T1583.004",
+          "T1041",
+          "T1566.002",
+          "T1583.001",
+          "T1036"
+        ],
+        "avg_reputation_score": 49.0,
+        "confidence_score": 1.0,
+        "notes": "ATT&CK overlap: 6 IOCs share techniques T1071.001, T1090.003, T1583.004. Common TTP profile suggests same actor or toolset."
+      },
+      {
+        "cluster_id": "MITR-0054",
+        "method": "mitre_technique",
+        "ioc_count": 16,
+        "ioc_values": [
+          "d41d8cd98f00b204e9800998ecf8427e",
+          "a1b2c3d4e5f6789012345678abcdef0123456789",
+          "http://185.234.219.45/gate.php",
+          "http://45.153.160.140/panel/admin",
+          "http://darkvipr-update1.xyz/payload/loader.exe",
+          "http://cdn-updates-live.xyz/update/setup.exe",
+          "http://secure-api-gateway.net/api/v2/beacon",
+          "malware-sender@darkvipr-update1.xyz",
+          "c2-operator@secure-api-gateway.net",
+          "f1e2d3c4b5a6978867584930abcdef123456789abcdef0123456789012345678",
+          "http://45.142.212.100/shell/cmd.php",
+          "http://nqzrblwtxvkm.club/dropper/install.exe",
+          "darkv-persist@protonmail.com",
+          "recon@darkvipr-update2.xyz",
+          "https://api-v3-telemetry.net/exfil/upload",
+          "e3b0c44298fc1c149afbf4c8996fb924"
+        ],
+        "ioc_types": [
+          "md5",
+          "email",
+          "sha1",
+          "sha256",
+          "url"
+        ],
+        "feeds": [
+          "sample_feed_1",
+          "sample_feed_2",
+          "sample_stix_bundle"
+        ],
+        "feed_count": 3,
+        "campaigns": [
+          "CredStorm",
+          "DarkViper"
+        ],
+        "threat_categories": [
+          "phishing",
+          "malware_c2"
+        ],
+        "mitre_techniques": [
+          "T1027",
+          "T1059",
+          "T1547",
+          "T1566.001",
+          "T1036",
+          "T1041",
+          "T1071",
+          "T1071.001",
+          "T1105",
+          "T1583.001",
+          "T1566.002",
+          "T1204"
+        ],
+        "avg_reputation_score": 48.6,
+        "confidence_score": 1.0,
+        "notes": "ATT&CK overlap: 16 IOCs share techniques T1027, T1036. Common TTP profile suggests same actor or toolset."
+      },
+      {
+        "cluster_id": "MITR-0066",
+        "method": "mitre_technique",
+        "ioc_count": 20,
+        "ioc_values": [
+          "malware-sender@darkvipr-update1.xyz",
+          "c2-operator@secure-api-gateway.net",
+          "darkv-persist@protonmail.com",
+          "recon@darkvipr-update2.xyz",
+          "secure-login-verification.xyz",
+          "account-verify-portal.top",
+          "paypal-verify-account.site",
+          "microsoft-account-secure.xyz",
+          "https://secure-login-verification.xyz/login/verify?token=aK9mNv2",
+          "https://account-verify-portal.top/microsoft/signin",
+          "https://paypal-verify-account.site/secure/confirm",
+          "https://microsoft-account-secure.xyz/auth/oauth2/token",
+          "credstorm-phish@secure-login-verification.xyz",
+          "noreply@account-verify-portal.top",
+          "support@paypal-verify-account.site",
+          "cred-collector.top",
+          "https://cred-collector.top/panel/submit.php",
+          "admin@cred-collector.top",
+          "dumps@harvester-panel.xyz",
+          "https://login-secure-update.club/verify/credentials"
+        ],
+        "ioc_types": [
+          "url",
+          "email",
+          "domain"
+        ],
+        "feeds": [
+          "sample_feed_1",
+          "sample_feed_2",
+          "sample_stix_bundle"
+        ],
+        "feed_count": 3,
+        "campaigns": [
+          "CredStorm",
+          "DarkViper"
+        ],
+        "threat_categories": [
+          "phishing",
+          "malware_c2"
+        ],
+        "mitre_techniques": [
+          "T1566.001",
+          "T1566.002",
+          "T1027",
+          "T1036",
+          "T1041",
+          "T1583.001",
+          "T1071.004",
+          "T1539",
+          "T1204",
+          "T1566",
+          "T1071.001",
+          "T1105"
+        ],
+        "avg_reputation_score": 48.4,
+        "confidence_score": 1.0,
+        "notes": "ATT&CK overlap: 20 IOCs share techniques T1036, T1566.002. Common TTP profile suggests same actor or toolset."
+      },
+      {
+        "cluster_id": "MITR-0047",
+        "method": "mitre_technique",
+        "ioc_count": 12,
+        "ioc_values": [
+          "91.92.109.88",
+          "193.56.29.174",
+          "45.77.33.201",
+          "194.165.16.72",
+          "5.188.206.201",
+          "185.130.44.108",
+          "http://darkvipr-update1.xyz/payload/loader.exe",
+          "45.142.212.100",
+          "45.142.212.115",
+          "176.123.1.45",
+          "176.123.1.67",
+          "https://cred-collector.top/panel/submit.php"
+        ],
+        "ioc_types": [
+          "ipv4",
+          "url"
+        ],
+        "feeds": [
+          "sample_feed_1",
+          "sample_feed_2",
+          "sample_stix_bundle"
+        ],
+        "feed_count": 3,
+        "campaigns": [
+          "CredStorm",
+          "DarkViper"
+        ],
+        "threat_categories": [
+          "phishing",
+          "malware_c2"
+        ],
+        "mitre_techniques": [
+          "T1071.001",
+          "T1583.004",
+          "T1041",
+          "T1071",
+          "T1105",
+          "T1583.001",
+          "T1027",
+          "T1036",
+          "T1566.002",
+          "T1204"
+        ],
+        "avg_reputation_score": 47.7,
+        "confidence_score": 1.0,
+        "notes": "ATT&CK overlap: 12 IOCs share techniques T1071.001, T1105. Common TTP profile suggests same actor or toolset."
+      },
+      {
+        "cluster_id": "MITR-0043",
+        "method": "mitre_technique",
+        "ioc_count": 2,
+        "ioc_values": [
+          "45.153.160.140",
+          "94.102.61.200"
+        ],
+        "ioc_types": [
+          "ipv4"
+        ],
+        "feeds": [
+          "sample_feed_1",
+          "sample_feed_2",
+          "sample_stix_bundle"
+        ],
+        "feed_count": 3,
+        "campaigns": [
+          "CredStorm",
+          "DarkViper"
+        ],
+        "threat_categories": [
+          "phishing",
+          "malware_c2"
+        ],
+        "mitre_techniques": [
+          "T1071.001",
+          "T1583.001",
+          "T1583.004",
+          "T1036",
+          "T1041",
+          "T1566.002",
+          "T1090.003"
+        ],
+        "avg_reputation_score": 47.5,
+        "confidence_score": 1.0,
+        "notes": "ATT&CK overlap: 2 IOCs share techniques T1071.001, T1583.001, T1583.004. Common TTP profile suggests same actor or toolset."
+      },
+      {
+        "cluster_id": "MITR-0028",
+        "method": "mitre_technique",
+        "ioc_count": 17,
+        "ioc_values": [
+          "185.220.101.47",
+          "185.220.101.53",
+          "185.234.219.45",
+          "45.153.160.140",
+          "91.92.109.88",
+          "193.56.29.174",
+          "45.77.33.201",
+          "194.165.16.72",
+          "5.188.206.201",
+          "185.130.44.108",
+          "185.220.101.60",
+          "185.220.101.71",
+          "45.142.212.100",
+          "45.142.212.115",
+          "176.123.1.45",
+          "176.123.1.67",
+          "94.102.61.215"
+        ],
+        "ioc_types": [
+          "ipv4"
+        ],
+        "feeds": [
+          "sample_feed_1",
+          "sample_feed_2",
+          "sample_stix_bundle"
+        ],
+        "feed_count": 3,
+        "campaigns": [
+          "CredStorm",
+          "DarkViper"
+        ],
+        "threat_categories": [
+          "phishing",
+          "tor_exit",
+          "malware_c2"
+        ],
+        "mitre_techniques": [
+          "T1071.001",
+          "T1090.003",
+          "T1090",
+          "T1583.004",
+          "T1041",
+          "T1036",
+          "T1071",
+          "T1583.001",
+          "T1105"
+        ],
+        "avg_reputation_score": 46.9,
+        "confidence_score": 1.0,
+        "notes": "ATT&CK overlap: 17 IOCs share techniques T1041, T1071.001, T1583.004. Common TTP profile suggests same actor or toolset."
+      },
+      {
+        "cluster_id": "MITR-0039",
+        "method": "mitre_technique",
+        "ioc_count": 12,
+        "ioc_values": [
+          "185.234.219.45",
+          "91.92.109.88",
+          "193.56.29.174",
+          "45.77.33.201",
+          "194.165.16.72",
+          "5.188.206.201",
+          "185.130.44.108",
+          "45.142.212.100",
+          "45.142.212.115",
+          "176.123.1.45",
+          "176.123.1.67",
+          "94.102.61.200"
+        ],
+        "ioc_types": [
+          "ipv4"
+        ],
+        "feeds": [
+          "sample_feed_1",
+          "sample_feed_2",
+          "sample_stix_bundle"
+        ],
+        "feed_count": 3,
+        "campaigns": [
+          "CredStorm",
+          "DarkViper"
+        ],
+        "threat_categories": [
+          "phishing",
+          "malware_c2"
+        ],
+        "mitre_techniques": [
+          "T1071.001",
+          "T1583.004",
+          "T1036",
+          "T1041",
+          "T1071",
+          "T1105",
+          "T1566.002",
+          "T1583.001",
+          "T1090.003"
+        ],
+        "avg_reputation_score": 45.3,
+        "confidence_score": 1.0,
+        "notes": "ATT&CK overlap: 12 IOCs share techniques T1071.001, T1583.004. Common TTP profile suggests same actor or toolset."
+      },
+      {
+        "cluster_id": "MITR-0057",
+        "method": "mitre_technique",
+        "ioc_count": 8,
+        "ioc_values": [
+          "d41d8cd98f00b204e9800998ecf8427e",
+          "b94f6f125c79e3a5ffaa826f584c10d52ada669e6762ea2a6b684f8f39a73e88",
+          "f1e2d3c4b5a6978867584930abcdef123456789abcdef0123456789012345678",
+          "credstorm-phish@secure-login-verification.xyz",
+          "noreply@account-verify-portal.top",
+          "support@paypal-verify-account.site",
+          "admin@cred-collector.top",
+          "dumps@harvester-panel.xyz"
+        ],
+        "ioc_types": [
+          "md5",
+          "email",
+          "sha256"
+        ],
+        "feeds": [
+          "sample_feed_1",
+          "sample_feed_2",
+          "sample_stix_bundle"
+        ],
+        "feed_count": 3,
+        "campaigns": [
+          "CredStorm",
+          "DarkViper"
+        ],
+        "threat_categories": [
+          "phishing",
+          "malware_c2"
+        ],
+        "mitre_techniques": [
+          "T1027",
+          "T1059",
+          "T1547",
+          "T1566.001",
+          "T1036",
+          "T1071.001",
+          "T1566.002",
+          "T1566",
+          "T1204"
+        ],
+        "avg_reputation_score": 41.5,
+        "confidence_score": 1.0,
+        "notes": "ATT&CK overlap: 8 IOCs share techniques T1036, T1566.001. Common TTP profile suggests same actor or toolset."
+      },
+      {
+        "cluster_id": "MITR-0055",
+        "method": "mitre_technique",
+        "ioc_count": 8,
+        "ioc_values": [
+          "d41d8cd98f00b204e9800998ecf8427e",
+          "b94f6f125c79e3a5ffaa826f584c10d52ada669e6762ea2a6b684f8f39a73e88",
+          "malware-sender@darkvipr-update1.xyz",
+          "c2-operator@secure-api-gateway.net",
+          "f1e2d3c4b5a6978867584930abcdef123456789abcdef0123456789012345678",
+          "darkv-persist@protonmail.com",
+          "recon@darkvipr-update2.xyz",
+          "e3b0c44298fc1c149afbf4c8996fb924"
+        ],
+        "ioc_types": [
+          "md5",
+          "email",
+          "sha256"
+        ],
+        "feeds": [
+          "sample_feed_1",
+          "sample_feed_2",
+          "sample_stix_bundle"
+        ],
+        "feed_count": 3,
+        "campaigns": [
+          "CredStorm",
+          "DarkViper"
+        ],
+        "threat_categories": [
+          "phishing",
+          "malware_c2"
+        ],
+        "mitre_techniques": [
+          "T1027",
+          "T1059",
+          "T1547",
+          "T1566.001",
+          "T1036",
+          "T1071.001",
+          "T1566.002",
+          "T1041",
+          "T1204"
+        ],
+        "avg_reputation_score": 39.8,
+        "confidence_score": 1.0,
+        "notes": "ATT&CK overlap: 8 IOCs share techniques T1027, T1036, T1566.001. Common TTP profile suggests same actor or toolset."
+      },
+      {
+        "cluster_id": "MITR-0052",
+        "method": "mitre_technique",
+        "ioc_count": 5,
+        "ioc_values": [
+          "d41d8cd98f00b204e9800998ecf8427e",
+          "a1b2c3d4e5f6789012345678abcdef0123456789",
+          "b94f6f125c79e3a5ffaa826f584c10d52ada669e6762ea2a6b684f8f39a73e88",
+          "f1e2d3c4b5a6978867584930abcdef123456789abcdef0123456789012345678",
+          "e3b0c44298fc1c149afbf4c8996fb924"
+        ],
+        "ioc_types": [
+          "md5",
+          "sha1",
+          "sha256"
+        ],
+        "feeds": [
+          "sample_feed_1",
+          "sample_feed_2",
+          "sample_stix_bundle"
+        ],
+        "feed_count": 3,
+        "campaigns": [
+          "CredStorm",
+          "DarkViper"
+        ],
+        "threat_categories": [
+          "phishing",
+          "malware_c2"
+        ],
+        "mitre_techniques": [
+          "T1027",
+          "T1059",
+          "T1547",
+          "T1566.001",
+          "T1036",
+          "T1041",
+          "T1071",
+          "T1071.001",
+          "T1204"
+        ],
+        "avg_reputation_score": 39.6,
+        "confidence_score": 1.0,
+        "notes": "ATT&CK overlap: 5 IOCs share techniques T1027, T1036, T1059. Common TTP profile suggests same actor or toolset."
+      }
+    ],
+    "overlapping_iocs": [
+      "185.220.101.47",
+      "185.234.219.45",
+      "45.153.160.140",
+      "darkvipr-update1.xyz",
+      "darkvipr-update2.xyz",
+      "secure-api-gateway.net",
+      "b94f6f125c79e3a5ffaa826f584c10d52ada669e6762ea2a6b684f8f39a73e88",
+      "http://185.234.219.45/gate.php",
+      "http://darkvipr-update1.xyz/payload/loader.exe",
+      "secure-login-verification.xyz",
+      "account-verify-portal.top",
+      "paypal-verify-account.site",
+      "microsoft-account-secure.xyz",
+      "https://secure-login-verification.xyz/login/verify?token=aK9mNv2",
+      "credstorm-phish@secure-login-verification.xyz",
+      "noreply@account-verify-portal.top",
+      "cred-collector.top",
+      "https://cred-collector.top/panel/submit.php",
+      "94.102.61.200"
+    ],
+    "feed_overlap_matrix": {
+      "sample_feed_1": {
+        "sample_feed_1": 47,
+        "sample_feed_2": 6,
+        "sample_stix_bundle": 9
+      },
+      "sample_feed_2": {
+        "sample_feed_1": 6,
+        "sample_feed_2": 30,
+        "sample_stix_bundle": 16
+      },
+      "sample_stix_bundle": {
+        "sample_feed_1": 9,
+        "sample_feed_2": 16,
+        "sample_stix_bundle": 19
+      }
+    }
+  }
+}

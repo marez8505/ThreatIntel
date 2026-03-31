@@ -1,0 +1,1068 @@
+{
+  "generated_at": "2026-03-31T17:18:45.939548+00:00",
+  "summary": {
+    "total_iocs": 71,
+    "total_clusters": 17,
+    "overlapping_ioc_count": 19,
+    "feeds_represented": 3,
+    "campaigns_represented": 2,
+    "correlation_methods": [
+      "cross_feed_exact",
+      "campaign_attribution",
+      "subnet_proximity",
+      "domain_pattern",
+      "temporal_cooccurrence",
+      "mitre_technique"
+    ]
+  },
+  "clusters": [
+    {
+      "cluster_id": "MITR-0042",
+      "method": "mitre_technique",
+      "ioc_count": 26,
+      "ioc_values": [
+        "45.153.160.140",
+        "darkvipr-update1.xyz",
+        "darkvipr-update2.xyz",
+        "xvnqpkrtdmb.top",
+        "bkztfwlmjvqr.top",
+        "qpnvbtlzxkfm.xyz",
+        "vk-cdn-update.net",
+        "secure-api-gateway.net",
+        "update-service-cdn.com",
+        "api-v3-telemetry.net",
+        "cdn-updates-live.xyz",
+        "http://darkvipr-update1.xyz/payload/loader.exe",
+        "nqzrblwtxvkm.club",
+        "xkzmvpqrtdwb.site",
+        "lpqvzknrwmtf.top",
+        "darkv-implant.net",
+        "vipr-exfil-drop.xyz",
+        "secure-login-verification.xyz",
+        "account-verify-portal.top",
+        "login-secure-update.club",
+        "paypal-verify-account.site",
+        "microsoft-account-secure.xyz",
+        "amazon-verify-login.top",
+        "bankofamerica-secure.club",
+        "wellsfargo-account-update.site",
+        "cred-collector.top"
+      ],
+      "ioc_types": [
+        "url",
+        "ipv4",
+        "domain"
+      ],
+      "feeds": [
+        "sample_feed_1",
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "feed_count": 3,
+      "campaigns": [
+        "CredStorm",
+        "DarkViper"
+      ],
+      "threat_categories": [
+        "phishing",
+        "malware_c2"
+      ],
+      "mitre_techniques": [
+        "T1071.001",
+        "T1583.001",
+        "T1583.004",
+        "T1036",
+        "T1041",
+        "T1071.004",
+        "T1105",
+        "T1027",
+        "T1566.002",
+        "T1539",
+        "T1566"
+      ],
+      "avg_reputation_score": 56.7,
+      "confidence_score": 1.0,
+      "notes": "ATT&CK overlap: 26 IOCs share techniques T1036, T1583.001. Common TTP profile suggests same actor or toolset."
+    },
+    {
+      "cluster_id": "MITR-0036",
+      "method": "mitre_technique",
+      "ioc_count": 29,
+      "ioc_values": [
+        "185.234.219.45",
+        "45.153.160.140",
+        "darkvipr-update1.xyz",
+        "darkvipr-update2.xyz",
+        "xvnqpkrtdmb.top",
+        "bkztfwlmjvqr.top",
+        "qpnvbtlzxkfm.xyz",
+        "vk-cdn-update.net",
+        "secure-api-gateway.net",
+        "update-service-cdn.com",
+        "api-v3-telemetry.net",
+        "cdn-updates-live.xyz",
+        "b94f6f125c79e3a5ffaa826f584c10d52ada669e6762ea2a6b684f8f39a73e88",
+        "http://185.234.219.45/gate.php",
+        "http://45.153.160.140/panel/admin",
+        "http://darkvipr-update1.xyz/payload/loader.exe",
+        "http://cdn-updates-live.xyz/update/setup.exe",
+        "http://secure-api-gateway.net/api/v2/beacon",
+        "nqzrblwtxvkm.club",
+        "xkzmvpqrtdwb.site",
+        "lpqvzknrwmtf.top",
+        "http://45.142.212.100/shell/cmd.php",
+        "http://nqzrblwtxvkm.club/dropper/install.exe",
+        "https://api-v3-telemetry.net/exfil/upload",
+        "darkv-implant.net",
+        "vipr-exfil-drop.xyz",
+        "harvester-panel.xyz",
+        "https://cred-collector.top/panel/submit.php",
+        "94.102.61.215"
+      ],
+      "ioc_types": [
+        "url",
+        "ipv4",
+        "sha256",
+        "domain"
+      ],
+      "feeds": [
+        "sample_feed_1",
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "feed_count": 3,
+      "campaigns": [
+        "CredStorm",
+        "DarkViper"
+      ],
+      "threat_categories": [
+        "phishing",
+        "malware_c2"
+      ],
+      "mitre_techniques": [
+        "T1071.001",
+        "T1583.004",
+        "T1036",
+        "T1041",
+        "T1071",
+        "T1583.001",
+        "T1071.004",
+        "T1566.001",
+        "T1027",
+        "T1059",
+        "T1105",
+        "T1539",
+        "T1566",
+        "T1566.002",
+        "T1204",
+        "T1090.003"
+      ],
+      "avg_reputation_score": 55.1,
+      "confidence_score": 1.0,
+      "notes": "ATT&CK overlap: 29 IOCs share techniques T1036, T1071.001. Common TTP profile suggests same actor or toolset."
+    },
+    {
+      "cluster_id": "MITR-0034",
+      "method": "mitre_technique",
+      "ioc_count": 25,
+      "ioc_values": [
+        "185.234.219.45",
+        "45.153.160.140",
+        "darkvipr-update1.xyz",
+        "darkvipr-update2.xyz",
+        "xvnqpkrtdmb.top",
+        "bkztfwlmjvqr.top",
+        "qpnvbtlzxkfm.xyz",
+        "vk-cdn-update.net",
+        "secure-api-gateway.net",
+        "update-service-cdn.com",
+        "api-v3-telemetry.net",
+        "cdn-updates-live.xyz",
+        "http://185.234.219.45/gate.php",
+        "http://45.153.160.140/panel/admin",
+        "http://cdn-updates-live.xyz/update/setup.exe",
+        "http://secure-api-gateway.net/api/v2/beacon",
+        "nqzrblwtxvkm.club",
+        "xkzmvpqrtdwb.site",
+        "lpqvzknrwmtf.top",
+        "http://45.142.212.100/shell/cmd.php",
+        "http://nqzrblwtxvkm.club/dropper/install.exe",
+        "https://api-v3-telemetry.net/exfil/upload",
+        "darkv-implant.net",
+        "vipr-exfil-drop.xyz",
+        "94.102.61.215"
+      ],
+      "ioc_types": [
+        "url",
+        "ipv4",
+        "domain"
+      ],
+      "feeds": [
+        "sample_feed_1",
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "feed_count": 3,
+      "campaigns": [
+        "CredStorm",
+        "DarkViper"
+      ],
+      "threat_categories": [
+        "phishing",
+        "malware_c2"
+      ],
+      "mitre_techniques": [
+        "T1071.001",
+        "T1583.004",
+        "T1036",
+        "T1041",
+        "T1071",
+        "T1583.001",
+        "T1071.004",
+        "T1105",
+        "T1027",
+        "T1090.003"
+      ],
+      "avg_reputation_score": 54.9,
+      "confidence_score": 1.0,
+      "notes": "ATT&CK overlap: 25 IOCs share techniques T1036, T1041, T1071.001. Common TTP profile suggests same actor or toolset."
+    },
+    {
+      "cluster_id": "MITR-0051",
+      "method": "mitre_technique",
+      "ioc_count": 18,
+      "ioc_values": [
+        "darkvipr-update1.xyz",
+        "darkvipr-update2.xyz",
+        "xvnqpkrtdmb.top",
+        "bkztfwlmjvqr.top",
+        "qpnvbtlzxkfm.xyz",
+        "vk-cdn-update.net",
+        "secure-api-gateway.net",
+        "update-service-cdn.com",
+        "api-v3-telemetry.net",
+        "cdn-updates-live.xyz",
+        "http://darkvipr-update1.xyz/payload/loader.exe",
+        "nqzrblwtxvkm.club",
+        "xkzmvpqrtdwb.site",
+        "lpqvzknrwmtf.top",
+        "darkv-implant.net",
+        "vipr-exfil-drop.xyz",
+        "harvester-panel.xyz",
+        "94.102.61.200"
+      ],
+      "ioc_types": [
+        "url",
+        "ipv4",
+        "domain"
+      ],
+      "feeds": [
+        "sample_feed_1",
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "feed_count": 3,
+      "campaigns": [
+        "CredStorm",
+        "DarkViper"
+      ],
+      "threat_categories": [
+        "phishing",
+        "malware_c2"
+      ],
+      "mitre_techniques": [
+        "T1583.001",
+        "T1071.001",
+        "T1036",
+        "T1071.004",
+        "T1041",
+        "T1105",
+        "T1027",
+        "T1539",
+        "T1566",
+        "T1566.002",
+        "T1090.003",
+        "T1583.004"
+      ],
+      "avg_reputation_score": 54.8,
+      "confidence_score": 1.0,
+      "notes": "ATT&CK overlap: 18 IOCs share techniques T1071.001, T1583.001. Common TTP profile suggests same actor or toolset."
+    },
+    {
+      "cluster_id": "MITR-0037",
+      "method": "mitre_technique",
+      "ioc_count": 23,
+      "ioc_values": [
+        "185.234.219.45",
+        "45.153.160.140",
+        "darkvipr-update1.xyz",
+        "darkvipr-update2.xyz",
+        "xvnqpkrtdmb.top",
+        "bkztfwlmjvqr.top",
+        "qpnvbtlzxkfm.xyz",
+        "vk-cdn-update.net",
+        "secure-api-gateway.net",
+        "update-service-cdn.com",
+        "api-v3-telemetry.net",
+        "cdn-updates-live.xyz",
+        "a1b2c3d4e5f6789012345678abcdef0123456789",
+        "malware-sender@darkvipr-update1.xyz",
+        "c2-operator@secure-api-gateway.net",
+        "nqzrblwtxvkm.club",
+        "xkzmvpqrtdwb.site",
+        "lpqvzknrwmtf.top",
+        "darkv-persist@protonmail.com",
+        "recon@darkvipr-update2.xyz",
+        "darkv-implant.net",
+        "vipr-exfil-drop.xyz",
+        "94.102.61.215"
+      ],
+      "ioc_types": [
+        "email",
+        "sha1",
+        "ipv4",
+        "domain"
+      ],
+      "feeds": [
+        "sample_feed_1",
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "feed_count": 3,
+      "campaigns": [
+        "CredStorm",
+        "DarkViper"
+      ],
+      "threat_categories": [
+        "phishing",
+        "malware_c2"
+      ],
+      "mitre_techniques": [
+        "T1071.001",
+        "T1583.004",
+        "T1036",
+        "T1041",
+        "T1071",
+        "T1583.001",
+        "T1071.004",
+        "T1027",
+        "T1059",
+        "T1566.001",
+        "T1566.002",
+        "T1090.003"
+      ],
+      "avg_reputation_score": 51.3,
+      "confidence_score": 1.0,
+      "notes": "ATT&CK overlap: 23 IOCs share techniques T1036, T1041. Common TTP profile suggests same actor or toolset."
+    },
+    {
+      "cluster_id": "CAMP-0020",
+      "method": "campaign_attribution",
+      "ioc_count": 47,
+      "ioc_values": [
+        "185.220.101.47",
+        "185.220.101.53",
+        "185.234.219.45",
+        "45.153.160.140",
+        "91.92.109.88",
+        "193.56.29.174",
+        "45.77.33.201",
+        "194.165.16.72",
+        "5.188.206.201",
+        "185.130.44.108",
+        "darkvipr-update1.xyz",
+        "darkvipr-update2.xyz",
+        "xvnqpkrtdmb.top",
+        "bkztfwlmjvqr.top",
+        "qpnvbtlzxkfm.xyz",
+        "vk-cdn-update.net",
+        "secure-api-gateway.net",
+        "update-service-cdn.com",
+        "api-v3-telemetry.net",
+        "cdn-updates-live.xyz",
+        "d41d8cd98f00b204e9800998ecf8427e",
+        "a1b2c3d4e5f6789012345678abcdef0123456789",
+        "b94f6f125c79e3a5ffaa826f584c10d52ada669e6762ea2a6b684f8f39a73e88",
+        "http://185.234.219.45/gate.php",
+        "http://45.153.160.140/panel/admin",
+        "http://darkvipr-update1.xyz/payload/loader.exe",
+        "http://cdn-updates-live.xyz/update/setup.exe",
+        "http://secure-api-gateway.net/api/v2/beacon",
+        "malware-sender@darkvipr-update1.xyz",
+        "c2-operator@secure-api-gateway.net",
+        "185.220.101.60",
+        "185.220.101.71",
+        "45.142.212.100",
+        "45.142.212.115",
+        "nqzrblwtxvkm.club",
+        "xkzmvpqrtdwb.site",
+        "lpqvzknrwmtf.top",
+        "f1e2d3c4b5a6978867584930abcdef123456789abcdef0123456789012345678",
+        "http://45.142.212.100/shell/cmd.php",
+        "http://nqzrblwtxvkm.club/dropper/install.exe",
+        "darkv-persist@protonmail.com",
+        "recon@darkvipr-update2.xyz",
+        "https://api-v3-telemetry.net/exfil/upload",
+        "176.123.1.45",
+        "176.123.1.67",
+        "darkv-implant.net",
+        "vipr-exfil-drop.xyz"
+      ],
+      "ioc_types": [
+        "md5",
+        "sha1",
+        "email",
+        "domain",
+        "ipv4",
+        "sha256",
+        "url"
+      ],
+      "feeds": [
+        "sample_feed_1",
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "feed_count": 3,
+      "campaigns": [
+        "DarkViper"
+      ],
+      "threat_categories": [
+        "phishing",
+        "tor_exit",
+        "malware_c2"
+      ],
+      "mitre_techniques": [
+        "T1071.001",
+        "T1090.003",
+        "T1090",
+        "T1583.004",
+        "T1041",
+        "T1036",
+        "T1071",
+        "T1583.001",
+        "T1105",
+        "T1071.004",
+        "T1027",
+        "T1059",
+        "T1547",
+        "T1566.001",
+        "T1566.002"
+      ],
+      "avg_reputation_score": 50.5,
+      "confidence_score": 1.0,
+      "notes": "Campaign 'DarkViper': 47 IOCs across 3 feed(s). All indicators attributed to this actor/campaign."
+    },
+    {
+      "cluster_id": "CAMP-0021",
+      "method": "campaign_attribution",
+      "ioc_count": 24,
+      "ioc_values": [
+        "secure-login-verification.xyz",
+        "account-verify-portal.top",
+        "login-secure-update.club",
+        "paypal-verify-account.site",
+        "microsoft-account-secure.xyz",
+        "amazon-verify-login.top",
+        "bankofamerica-secure.club",
+        "wellsfargo-account-update.site",
+        "https://secure-login-verification.xyz/login/verify?token=aK9mNv2",
+        "https://account-verify-portal.top/microsoft/signin",
+        "https://paypal-verify-account.site/secure/confirm",
+        "https://microsoft-account-secure.xyz/auth/oauth2/token",
+        "credstorm-phish@secure-login-verification.xyz",
+        "noreply@account-verify-portal.top",
+        "support@paypal-verify-account.site",
+        "cred-collector.top",
+        "harvester-panel.xyz",
+        "https://cred-collector.top/panel/submit.php",
+        "94.102.61.200",
+        "94.102.61.215",
+        "admin@cred-collector.top",
+        "dumps@harvester-panel.xyz",
+        "https://login-secure-update.club/verify/credentials",
+        "e3b0c44298fc1c149afbf4c8996fb924"
+      ],
+      "ioc_types": [
+        "md5",
+        "email",
+        "domain",
+        "ipv4",
+        "url"
+      ],
+      "feeds": [
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "feed_count": 2,
+      "campaigns": [
+        "CredStorm"
+      ],
+      "threat_categories": [
+        "phishing"
+      ],
+      "mitre_techniques": [
+        "T1566.002",
+        "T1583.001",
+        "T1071.004",
+        "T1036",
+        "T1539",
+        "T1566",
+        "T1204",
+        "T1566.001",
+        "T1071.001",
+        "T1105",
+        "T1090.003",
+        "T1583.004",
+        "T1041",
+        "T1027",
+        "T1059"
+      ],
+      "avg_reputation_score": 50.3,
+      "confidence_score": 0.667,
+      "notes": "Campaign 'CredStorm': 24 IOCs across 2 feed(s). All indicators attributed to this actor/campaign."
+    },
+    {
+      "cluster_id": "MITR-0030",
+      "method": "mitre_technique",
+      "ioc_count": 6,
+      "ioc_values": [
+        "185.220.101.47",
+        "185.220.101.53",
+        "185.220.101.60",
+        "185.220.101.71",
+        "94.102.61.200",
+        "94.102.61.215"
+      ],
+      "ioc_types": [
+        "ipv4"
+      ],
+      "feeds": [
+        "sample_feed_1",
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "feed_count": 3,
+      "campaigns": [
+        "CredStorm",
+        "DarkViper"
+      ],
+      "threat_categories": [
+        "phishing",
+        "tor_exit",
+        "malware_c2"
+      ],
+      "mitre_techniques": [
+        "T1071.001",
+        "T1090.003",
+        "T1090",
+        "T1583.004",
+        "T1041",
+        "T1566.002",
+        "T1583.001",
+        "T1036"
+      ],
+      "avg_reputation_score": 49.0,
+      "confidence_score": 1.0,
+      "notes": "ATT&CK overlap: 6 IOCs share techniques T1071.001, T1090.003, T1583.004. Common TTP profile suggests same actor or toolset."
+    },
+    {
+      "cluster_id": "MITR-0054",
+      "method": "mitre_technique",
+      "ioc_count": 16,
+      "ioc_values": [
+        "d41d8cd98f00b204e9800998ecf8427e",
+        "a1b2c3d4e5f6789012345678abcdef0123456789",
+        "http://185.234.219.45/gate.php",
+        "http://45.153.160.140/panel/admin",
+        "http://darkvipr-update1.xyz/payload/loader.exe",
+        "http://cdn-updates-live.xyz/update/setup.exe",
+        "http://secure-api-gateway.net/api/v2/beacon",
+        "malware-sender@darkvipr-update1.xyz",
+        "c2-operator@secure-api-gateway.net",
+        "f1e2d3c4b5a6978867584930abcdef123456789abcdef0123456789012345678",
+        "http://45.142.212.100/shell/cmd.php",
+        "http://nqzrblwtxvkm.club/dropper/install.exe",
+        "darkv-persist@protonmail.com",
+        "recon@darkvipr-update2.xyz",
+        "https://api-v3-telemetry.net/exfil/upload",
+        "e3b0c44298fc1c149afbf4c8996fb924"
+      ],
+      "ioc_types": [
+        "md5",
+        "email",
+        "sha1",
+        "sha256",
+        "url"
+      ],
+      "feeds": [
+        "sample_feed_1",
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "feed_count": 3,
+      "campaigns": [
+        "CredStorm",
+        "DarkViper"
+      ],
+      "threat_categories": [
+        "phishing",
+        "malware_c2"
+      ],
+      "mitre_techniques": [
+        "T1027",
+        "T1059",
+        "T1547",
+        "T1566.001",
+        "T1036",
+        "T1041",
+        "T1071",
+        "T1071.001",
+        "T1105",
+        "T1583.001",
+        "T1566.002",
+        "T1204"
+      ],
+      "avg_reputation_score": 48.6,
+      "confidence_score": 1.0,
+      "notes": "ATT&CK overlap: 16 IOCs share techniques T1027, T1036. Common TTP profile suggests same actor or toolset."
+    },
+    {
+      "cluster_id": "MITR-0066",
+      "method": "mitre_technique",
+      "ioc_count": 20,
+      "ioc_values": [
+        "malware-sender@darkvipr-update1.xyz",
+        "c2-operator@secure-api-gateway.net",
+        "darkv-persist@protonmail.com",
+        "recon@darkvipr-update2.xyz",
+        "secure-login-verification.xyz",
+        "account-verify-portal.top",
+        "paypal-verify-account.site",
+        "microsoft-account-secure.xyz",
+        "https://secure-login-verification.xyz/login/verify?token=aK9mNv2",
+        "https://account-verify-portal.top/microsoft/signin",
+        "https://paypal-verify-account.site/secure/confirm",
+        "https://microsoft-account-secure.xyz/auth/oauth2/token",
+        "credstorm-phish@secure-login-verification.xyz",
+        "noreply@account-verify-portal.top",
+        "support@paypal-verify-account.site",
+        "cred-collector.top",
+        "https://cred-collector.top/panel/submit.php",
+        "admin@cred-collector.top",
+        "dumps@harvester-panel.xyz",
+        "https://login-secure-update.club/verify/credentials"
+      ],
+      "ioc_types": [
+        "url",
+        "email",
+        "domain"
+      ],
+      "feeds": [
+        "sample_feed_1",
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "feed_count": 3,
+      "campaigns": [
+        "CredStorm",
+        "DarkViper"
+      ],
+      "threat_categories": [
+        "phishing",
+        "malware_c2"
+      ],
+      "mitre_techniques": [
+        "T1566.001",
+        "T1566.002",
+        "T1027",
+        "T1036",
+        "T1041",
+        "T1583.001",
+        "T1071.004",
+        "T1539",
+        "T1204",
+        "T1566",
+        "T1071.001",
+        "T1105"
+      ],
+      "avg_reputation_score": 48.4,
+      "confidence_score": 1.0,
+      "notes": "ATT&CK overlap: 20 IOCs share techniques T1036, T1566.002. Common TTP profile suggests same actor or toolset."
+    },
+    {
+      "cluster_id": "MITR-0047",
+      "method": "mitre_technique",
+      "ioc_count": 12,
+      "ioc_values": [
+        "91.92.109.88",
+        "193.56.29.174",
+        "45.77.33.201",
+        "194.165.16.72",
+        "5.188.206.201",
+        "185.130.44.108",
+        "http://darkvipr-update1.xyz/payload/loader.exe",
+        "45.142.212.100",
+        "45.142.212.115",
+        "176.123.1.45",
+        "176.123.1.67",
+        "https://cred-collector.top/panel/submit.php"
+      ],
+      "ioc_types": [
+        "ipv4",
+        "url"
+      ],
+      "feeds": [
+        "sample_feed_1",
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "feed_count": 3,
+      "campaigns": [
+        "CredStorm",
+        "DarkViper"
+      ],
+      "threat_categories": [
+        "phishing",
+        "malware_c2"
+      ],
+      "mitre_techniques": [
+        "T1071.001",
+        "T1583.004",
+        "T1041",
+        "T1071",
+        "T1105",
+        "T1583.001",
+        "T1027",
+        "T1036",
+        "T1566.002",
+        "T1204"
+      ],
+      "avg_reputation_score": 47.7,
+      "confidence_score": 1.0,
+      "notes": "ATT&CK overlap: 12 IOCs share techniques T1071.001, T1105. Common TTP profile suggests same actor or toolset."
+    },
+    {
+      "cluster_id": "MITR-0043",
+      "method": "mitre_technique",
+      "ioc_count": 2,
+      "ioc_values": [
+        "45.153.160.140",
+        "94.102.61.200"
+      ],
+      "ioc_types": [
+        "ipv4"
+      ],
+      "feeds": [
+        "sample_feed_1",
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "feed_count": 3,
+      "campaigns": [
+        "CredStorm",
+        "DarkViper"
+      ],
+      "threat_categories": [
+        "phishing",
+        "malware_c2"
+      ],
+      "mitre_techniques": [
+        "T1071.001",
+        "T1583.001",
+        "T1583.004",
+        "T1036",
+        "T1041",
+        "T1566.002",
+        "T1090.003"
+      ],
+      "avg_reputation_score": 47.5,
+      "confidence_score": 1.0,
+      "notes": "ATT&CK overlap: 2 IOCs share techniques T1071.001, T1583.001, T1583.004. Common TTP profile suggests same actor or toolset."
+    },
+    {
+      "cluster_id": "MITR-0028",
+      "method": "mitre_technique",
+      "ioc_count": 17,
+      "ioc_values": [
+        "185.220.101.47",
+        "185.220.101.53",
+        "185.234.219.45",
+        "45.153.160.140",
+        "91.92.109.88",
+        "193.56.29.174",
+        "45.77.33.201",
+        "194.165.16.72",
+        "5.188.206.201",
+        "185.130.44.108",
+        "185.220.101.60",
+        "185.220.101.71",
+        "45.142.212.100",
+        "45.142.212.115",
+        "176.123.1.45",
+        "176.123.1.67",
+        "94.102.61.215"
+      ],
+      "ioc_types": [
+        "ipv4"
+      ],
+      "feeds": [
+        "sample_feed_1",
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "feed_count": 3,
+      "campaigns": [
+        "CredStorm",
+        "DarkViper"
+      ],
+      "threat_categories": [
+        "phishing",
+        "tor_exit",
+        "malware_c2"
+      ],
+      "mitre_techniques": [
+        "T1071.001",
+        "T1090.003",
+        "T1090",
+        "T1583.004",
+        "T1041",
+        "T1036",
+        "T1071",
+        "T1583.001",
+        "T1105"
+      ],
+      "avg_reputation_score": 46.9,
+      "confidence_score": 1.0,
+      "notes": "ATT&CK overlap: 17 IOCs share techniques T1041, T1071.001, T1583.004. Common TTP profile suggests same actor or toolset."
+    },
+    {
+      "cluster_id": "MITR-0039",
+      "method": "mitre_technique",
+      "ioc_count": 12,
+      "ioc_values": [
+        "185.234.219.45",
+        "91.92.109.88",
+        "193.56.29.174",
+        "45.77.33.201",
+        "194.165.16.72",
+        "5.188.206.201",
+        "185.130.44.108",
+        "45.142.212.100",
+        "45.142.212.115",
+        "176.123.1.45",
+        "176.123.1.67",
+        "94.102.61.200"
+      ],
+      "ioc_types": [
+        "ipv4"
+      ],
+      "feeds": [
+        "sample_feed_1",
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "feed_count": 3,
+      "campaigns": [
+        "CredStorm",
+        "DarkViper"
+      ],
+      "threat_categories": [
+        "phishing",
+        "malware_c2"
+      ],
+      "mitre_techniques": [
+        "T1071.001",
+        "T1583.004",
+        "T1036",
+        "T1041",
+        "T1071",
+        "T1105",
+        "T1566.002",
+        "T1583.001",
+        "T1090.003"
+      ],
+      "avg_reputation_score": 45.3,
+      "confidence_score": 1.0,
+      "notes": "ATT&CK overlap: 12 IOCs share techniques T1071.001, T1583.004. Common TTP profile suggests same actor or toolset."
+    },
+    {
+      "cluster_id": "MITR-0057",
+      "method": "mitre_technique",
+      "ioc_count": 8,
+      "ioc_values": [
+        "d41d8cd98f00b204e9800998ecf8427e",
+        "b94f6f125c79e3a5ffaa826f584c10d52ada669e6762ea2a6b684f8f39a73e88",
+        "f1e2d3c4b5a6978867584930abcdef123456789abcdef0123456789012345678",
+        "credstorm-phish@secure-login-verification.xyz",
+        "noreply@account-verify-portal.top",
+        "support@paypal-verify-account.site",
+        "admin@cred-collector.top",
+        "dumps@harvester-panel.xyz"
+      ],
+      "ioc_types": [
+        "md5",
+        "email",
+        "sha256"
+      ],
+      "feeds": [
+        "sample_feed_1",
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "feed_count": 3,
+      "campaigns": [
+        "CredStorm",
+        "DarkViper"
+      ],
+      "threat_categories": [
+        "phishing",
+        "malware_c2"
+      ],
+      "mitre_techniques": [
+        "T1027",
+        "T1059",
+        "T1547",
+        "T1566.001",
+        "T1036",
+        "T1071.001",
+        "T1566.002",
+        "T1566",
+        "T1204"
+      ],
+      "avg_reputation_score": 41.5,
+      "confidence_score": 1.0,
+      "notes": "ATT&CK overlap: 8 IOCs share techniques T1036, T1566.001. Common TTP profile suggests same actor or toolset."
+    },
+    {
+      "cluster_id": "MITR-0055",
+      "method": "mitre_technique",
+      "ioc_count": 8,
+      "ioc_values": [
+        "d41d8cd98f00b204e9800998ecf8427e",
+        "b94f6f125c79e3a5ffaa826f584c10d52ada669e6762ea2a6b684f8f39a73e88",
+        "malware-sender@darkvipr-update1.xyz",
+        "c2-operator@secure-api-gateway.net",
+        "f1e2d3c4b5a6978867584930abcdef123456789abcdef0123456789012345678",
+        "darkv-persist@protonmail.com",
+        "recon@darkvipr-update2.xyz",
+        "e3b0c44298fc1c149afbf4c8996fb924"
+      ],
+      "ioc_types": [
+        "md5",
+        "email",
+        "sha256"
+      ],
+      "feeds": [
+        "sample_feed_1",
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "feed_count": 3,
+      "campaigns": [
+        "CredStorm",
+        "DarkViper"
+      ],
+      "threat_categories": [
+        "phishing",
+        "malware_c2"
+      ],
+      "mitre_techniques": [
+        "T1027",
+        "T1059",
+        "T1547",
+        "T1566.001",
+        "T1036",
+        "T1071.001",
+        "T1566.002",
+        "T1041",
+        "T1204"
+      ],
+      "avg_reputation_score": 39.8,
+      "confidence_score": 1.0,
+      "notes": "ATT&CK overlap: 8 IOCs share techniques T1027, T1036, T1566.001. Common TTP profile suggests same actor or toolset."
+    },
+    {
+      "cluster_id": "MITR-0052",
+      "method": "mitre_technique",
+      "ioc_count": 5,
+      "ioc_values": [
+        "d41d8cd98f00b204e9800998ecf8427e",
+        "a1b2c3d4e5f6789012345678abcdef0123456789",
+        "b94f6f125c79e3a5ffaa826f584c10d52ada669e6762ea2a6b684f8f39a73e88",
+        "f1e2d3c4b5a6978867584930abcdef123456789abcdef0123456789012345678",
+        "e3b0c44298fc1c149afbf4c8996fb924"
+      ],
+      "ioc_types": [
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "feeds": [
+        "sample_feed_1",
+        "sample_feed_2",
+        "sample_stix_bundle"
+      ],
+      "feed_count": 3,
+      "campaigns": [
+        "CredStorm",
+        "DarkViper"
+      ],
+      "threat_categories": [
+        "phishing",
+        "malware_c2"
+      ],
+      "mitre_techniques": [
+        "T1027",
+        "T1059",
+        "T1547",
+        "T1566.001",
+        "T1036",
+        "T1041",
+        "T1071",
+        "T1071.001",
+        "T1204"
+      ],
+      "avg_reputation_score": 39.6,
+      "confidence_score": 1.0,
+      "notes": "ATT&CK overlap: 5 IOCs share techniques T1027, T1036, T1059. Common TTP profile suggests same actor or toolset."
+    }
+  ],
+  "overlapping_iocs": [
+    "185.220.101.47",
+    "185.234.219.45",
+    "45.153.160.140",
+    "darkvipr-update1.xyz",
+    "darkvipr-update2.xyz",
+    "secure-api-gateway.net",
+    "b94f6f125c79e3a5ffaa826f584c10d52ada669e6762ea2a6b684f8f39a73e88",
+    "http://185.234.219.45/gate.php",
+    "http://darkvipr-update1.xyz/payload/loader.exe",
+    "secure-login-verification.xyz",
+    "account-verify-portal.top",
+    "paypal-verify-account.site",
+    "microsoft-account-secure.xyz",
+    "https://secure-login-verification.xyz/login/verify?token=aK9mNv2",
+    "credstorm-phish@secure-login-verification.xyz",
+    "noreply@account-verify-portal.top",
+    "cred-collector.top",
+    "https://cred-collector.top/panel/submit.php",
+    "94.102.61.200"
+  ],
+  "feed_overlap_matrix": {
+    "sample_feed_1": {
+      "sample_feed_1": 47,
+      "sample_feed_2": 6,
+      "sample_stix_bundle": 9
+    },
+    "sample_feed_2": {
+      "sample_feed_1": 6,
+      "sample_feed_2": 30,
+      "sample_stix_bundle": 16
+    },
+    "sample_stix_bundle": {
+      "sample_feed_1": 9,
+      "sample_feed_2": 16,
+      "sample_stix_bundle": 19
+    }
+  }
+}

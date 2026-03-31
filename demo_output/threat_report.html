@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ThreatIntel — Threat Intelligence Report</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #21262d;
+    --border: #30363d;
+    --text: #c9d1d9;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+    --critical: #f85149;
+    --high: #e3b341;
+    --medium: #d29922;
+    --low: #3fb950;
+    --benign: #8b949e;
+    --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; line-height: 1.6; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 20px 40px; }
+  .header h1 { font-size: 22px; font-weight: 600; color: #fff; }
+  .header .meta { color: var(--text-muted); font-size: 12px; margin-top: 4px; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 24px 40px; }
+
+  /* Cards */
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+  .stat-card .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); margin-bottom: 6px; }
+  .stat-card .value { font-size: 28px; font-weight: 700; color: #fff; }
+  .stat-card .sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+  /* Sections */
+  .section { margin-bottom: 40px; }
+  .section-title { font-size: 16px; font-weight: 600; color: #fff; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 16px; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: var(--surface2); color: var(--text-muted); font-weight: 500; padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 8px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--surface2); }
+  .mono { font-family: var(--mono); font-size: 12px; }
+
+  /* Score badges */
+  .score { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+  .score-critical { background: rgba(248,81,73,0.2); color: var(--critical); }
+  .score-high { background: rgba(227,179,65,0.2); color: var(--high); }
+  .score-medium { background: rgba(210,153,34,0.2); color: var(--medium); }
+  .score-low { background: rgba(63,185,80,0.15); color: var(--low); }
+  .score-benign { background: rgba(139,148,158,0.15); color: var(--benign); }
+
+  /* Tags */
+  .tag { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; background: var(--surface2); border: 1px solid var(--border); margin: 1px; white-space: nowrap; }
+
+  /* Distribution bar */
+  .dist-bar-wrap { margin: 4px 0; }
+  .dist-bar { height: 8px; border-radius: 4px; display: inline-block; min-width: 4px; }
+
+  /* Alert boxes */
+  .alert { border-left: 3px solid; padding: 12px 16px; border-radius: 0 6px 6px 0; margin-bottom: 12px; }
+  .alert-critical { background: rgba(248,81,73,0.08); border-color: var(--critical); }
+  .alert-high { background: rgba(227,179,65,0.08); border-color: var(--high); }
+  .alert-info { background: rgba(88,166,255,0.08); border-color: var(--accent); }
+  .alert-title { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+  .alert-body { font-size: 12px; color: var(--text-muted); }
+
+  /* MITRE technique pills */
+  .technique { display: inline-block; padding: 2px 7px; border-radius: 3px; font-size: 11px; font-family: var(--mono); background: rgba(88,166,255,0.1); color: var(--accent); border: 1px solid rgba(88,166,255,0.2); margin: 1px; }
+
+  /* Footer */
+  .footer { text-align: center; padding: 24px; color: var(--text-muted); font-size: 12px; border-top: 1px solid var(--border); margin-top: 48px; }
+
+  /* Donut chart via CSS */
+  .type-dist { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .type-pill { display: flex; align-items: center; gap: 6px; padding: 4px 10px; background: var(--surface2); border: 1px solid var(--border); border-radius: 20px; font-size: 12px; }
+  .type-dot { width: 8px; height: 8px; border-radius: 50%; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>&#x1F6E1; ThreatIntel — Threat Intelligence Report</h1>
+  <div class="meta">Generated 2026-03-31 17:18 UTC &nbsp;|&nbsp; ThreatIntel Platform by Edward Marez &nbsp;|&nbsp; 71 IOCs across 3 feed(s)</div>
+</div>
+
+<div class="container">
+
+  <!-- KPI Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="label">Total IOCs</div>
+      <div class="value">71</div>
+      <div class="sub">Active: 71 | Expired: 0</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Critical Risk</div>
+      <div class="value" style="color: var(--critical)">0</div>
+      <div class="sub">Score ≥ 80</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">High Risk</div>
+      <div class="value" style="color: var(--high)">9</div>
+      <div class="sub">Score 60–79</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Feeds Ingested</div>
+      <div class="value" style="color: var(--accent)">3</div>
+      <div class="sub">19 overlap IOCs</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Avg Score</div>
+      <div class="value">50.5</div>
+      <div class="sub">out of 100</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Campaigns</div>
+      <div class="value">2</div>
+      <div class="sub">Distinct threat actors</div>
+    </div>
+  </div>
+
+  <!-- Alerts -->
+  
+
+  <!-- IOC Type Distribution -->
+  <div class="section">
+    <div class="section-title">IOC Type Distribution</div>
+    <div class="type-dist">
+      
+      <div class="type-pill">
+        <div class="type-dot" style="background: #58a6ff"></div>
+        <strong>IPV4</strong>: 18
+      </div>
+      
+      <div class="type-pill">
+        <div class="type-dot" style="background: #3fb950"></div>
+        <strong>DOMAIN</strong>: 25
+      </div>
+      
+      <div class="type-pill">
+        <div class="type-dot" style="background: #f85149"></div>
+        <strong>MD5</strong>: 2
+      </div>
+      
+      <div class="type-pill">
+        <div class="type-dot" style="background: #e3b341"></div>
+        <strong>SHA1</strong>: 1
+      </div>
+      
+      <div class="type-pill">
+        <div class="type-dot" style="background: #bc8cff"></div>
+        <strong>SHA256</strong>: 2
+      </div>
+      
+      <div class="type-pill">
+        <div class="type-dot" style="background: #d29922"></div>
+        <strong>URL</strong>: 14
+      </div>
+      
+      <div class="type-pill">
+        <div class="type-dot" style="background: #79c0ff"></div>
+        <strong>EMAIL</strong>: 9
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- Correlation Clusters -->
+  
+  <div class="section">
+    <div class="section-title">Correlation Clusters (17 identified)</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Cluster ID</th>
+            <th>Method</th>
+            <th>IOCs</th>
+            <th>Feeds</th>
+            <th>Campaigns</th>
+            <th>Avg Score</th>
+            <th>ATT&amp;CK</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td class="mono">MITR-0042</td>
+            <td><span class="tag">mitre technique</span></td>
+            <td>26</td>
+            <td>3</td>
+            <td><span class="tag">CredStorm</span><span class="tag">DarkViper</span></td>
+            <td>
+              
+              <span class="score score-medium">57</span>
+              
+            </td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1583.001</span><span class="technique">T1583.004</span></td>
+            <td style="font-size: 12px; color: var(--text-muted)">ATT&CK overlap: 26 IOCs share techniques T1036, T1583.001. Common TTP profile suggests same actor or toolset.</td>
+          </tr>
+          
+          <tr>
+            <td class="mono">MITR-0036</td>
+            <td><span class="tag">mitre technique</span></td>
+            <td>29</td>
+            <td>3</td>
+            <td><span class="tag">CredStorm</span><span class="tag">DarkViper</span></td>
+            <td>
+              
+              <span class="score score-medium">55</span>
+              
+            </td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1583.004</span><span class="technique">T1036</span></td>
+            <td style="font-size: 12px; color: var(--text-muted)">ATT&CK overlap: 29 IOCs share techniques T1036, T1071.001. Common TTP profile suggests same actor or toolset.</td>
+          </tr>
+          
+          <tr>
+            <td class="mono">MITR-0034</td>
+            <td><span class="tag">mitre technique</span></td>
+            <td>25</td>
+            <td>3</td>
+            <td><span class="tag">CredStorm</span><span class="tag">DarkViper</span></td>
+            <td>
+              
+              <span class="score score-medium">55</span>
+              
+            </td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1583.004</span><span class="technique">T1036</span></td>
+            <td style="font-size: 12px; color: var(--text-muted)">ATT&CK overlap: 25 IOCs share techniques T1036, T1041, T1071.001. Common TTP profile suggests same actor or toolset.</td>
+          </tr>
+          
+          <tr>
+            <td class="mono">MITR-0051</td>
+            <td><span class="tag">mitre technique</span></td>
+            <td>18</td>
+            <td>3</td>
+            <td><span class="tag">CredStorm</span><span class="tag">DarkViper</span></td>
+            <td>
+              
+              <span class="score score-medium">55</span>
+              
+            </td>
+            <td><span class="technique">T1583.001</span><span class="technique">T1071.001</span><span class="technique">T1036</span></td>
+            <td style="font-size: 12px; color: var(--text-muted)">ATT&CK overlap: 18 IOCs share techniques T1071.001, T1583.001. Common TTP profile suggests same actor or toolset.</td>
+          </tr>
+          
+          <tr>
+            <td class="mono">MITR-0037</td>
+            <td><span class="tag">mitre technique</span></td>
+            <td>23</td>
+            <td>3</td>
+            <td><span class="tag">CredStorm</span><span class="tag">DarkViper</span></td>
+            <td>
+              
+              <span class="score score-medium">51</span>
+              
+            </td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1583.004</span><span class="technique">T1036</span></td>
+            <td style="font-size: 12px; color: var(--text-muted)">ATT&CK overlap: 23 IOCs share techniques T1036, T1041. Common TTP profile suggests same actor or toolset.</td>
+          </tr>
+          
+          <tr>
+            <td class="mono">CAMP-0020</td>
+            <td><span class="tag">campaign attribution</span></td>
+            <td>47</td>
+            <td>3</td>
+            <td><span class="tag">DarkViper</span></td>
+            <td>
+              
+              <span class="score score-medium">50</span>
+              
+            </td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1090.003</span><span class="technique">T1090</span></td>
+            <td style="font-size: 12px; color: var(--text-muted)">Campaign 'DarkViper': 47 IOCs across 3 feed(s). All indicators attributed to this actor/campaign.</td>
+          </tr>
+          
+          <tr>
+            <td class="mono">CAMP-0021</td>
+            <td><span class="tag">campaign attribution</span></td>
+            <td>24</td>
+            <td>2</td>
+            <td><span class="tag">CredStorm</span></td>
+            <td>
+              
+              <span class="score score-medium">50</span>
+              
+            </td>
+            <td><span class="technique">T1566.002</span><span class="technique">T1583.001</span><span class="technique">T1071.004</span></td>
+            <td style="font-size: 12px; color: var(--text-muted)">Campaign 'CredStorm': 24 IOCs across 2 feed(s). All indicators attributed to this actor/campaign.</td>
+          </tr>
+          
+          <tr>
+            <td class="mono">MITR-0030</td>
+            <td><span class="tag">mitre technique</span></td>
+            <td>6</td>
+            <td>3</td>
+            <td><span class="tag">CredStorm</span><span class="tag">DarkViper</span></td>
+            <td>
+              
+              <span class="score score-medium">49</span>
+              
+            </td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1090.003</span><span class="technique">T1090</span></td>
+            <td style="font-size: 12px; color: var(--text-muted)">ATT&CK overlap: 6 IOCs share techniques T1071.001, T1090.003, T1583.004. Common TTP profile suggests same actor or tools...</td>
+          </tr>
+          
+          <tr>
+            <td class="mono">MITR-0054</td>
+            <td><span class="tag">mitre technique</span></td>
+            <td>16</td>
+            <td>3</td>
+            <td><span class="tag">CredStorm</span><span class="tag">DarkViper</span></td>
+            <td>
+              
+              <span class="score score-medium">49</span>
+              
+            </td>
+            <td><span class="technique">T1027</span><span class="technique">T1059</span><span class="technique">T1547</span></td>
+            <td style="font-size: 12px; color: var(--text-muted)">ATT&CK overlap: 16 IOCs share techniques T1027, T1036. Common TTP profile suggests same actor or toolset.</td>
+          </tr>
+          
+          <tr>
+            <td class="mono">MITR-0066</td>
+            <td><span class="tag">mitre technique</span></td>
+            <td>20</td>
+            <td>3</td>
+            <td><span class="tag">CredStorm</span><span class="tag">DarkViper</span></td>
+            <td>
+              
+              <span class="score score-medium">48</span>
+              
+            </td>
+            <td><span class="technique">T1566.001</span><span class="technique">T1566.002</span><span class="technique">T1027</span></td>
+            <td style="font-size: 12px; color: var(--text-muted)">ATT&CK overlap: 20 IOCs share techniques T1036, T1566.002. Common TTP profile suggests same actor or toolset.</td>
+          </tr>
+          
+          <tr>
+            <td class="mono">MITR-0047</td>
+            <td><span class="tag">mitre technique</span></td>
+            <td>12</td>
+            <td>3</td>
+            <td><span class="tag">CredStorm</span><span class="tag">DarkViper</span></td>
+            <td>
+              
+              <span class="score score-medium">48</span>
+              
+            </td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1583.004</span><span class="technique">T1041</span></td>
+            <td style="font-size: 12px; color: var(--text-muted)">ATT&CK overlap: 12 IOCs share techniques T1071.001, T1105. Common TTP profile suggests same actor or toolset.</td>
+          </tr>
+          
+          <tr>
+            <td class="mono">MITR-0043</td>
+            <td><span class="tag">mitre technique</span></td>
+            <td>2</td>
+            <td>3</td>
+            <td><span class="tag">CredStorm</span><span class="tag">DarkViper</span></td>
+            <td>
+              
+              <span class="score score-medium">48</span>
+              
+            </td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1583.001</span><span class="technique">T1583.004</span></td>
+            <td style="font-size: 12px; color: var(--text-muted)">ATT&CK overlap: 2 IOCs share techniques T1071.001, T1583.001, T1583.004. Common TTP profile suggests same actor or tools...</td>
+          </tr>
+          
+          <tr>
+            <td class="mono">MITR-0028</td>
+            <td><span class="tag">mitre technique</span></td>
+            <td>17</td>
+            <td>3</td>
+            <td><span class="tag">CredStorm</span><span class="tag">DarkViper</span></td>
+            <td>
+              
+              <span class="score score-medium">47</span>
+              
+            </td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1090.003</span><span class="technique">T1090</span></td>
+            <td style="font-size: 12px; color: var(--text-muted)">ATT&CK overlap: 17 IOCs share techniques T1041, T1071.001, T1583.004. Common TTP profile suggests same actor or toolset.</td>
+          </tr>
+          
+          <tr>
+            <td class="mono">MITR-0039</td>
+            <td><span class="tag">mitre technique</span></td>
+            <td>12</td>
+            <td>3</td>
+            <td><span class="tag">CredStorm</span><span class="tag">DarkViper</span></td>
+            <td>
+              
+              <span class="score score-medium">45</span>
+              
+            </td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1583.004</span><span class="technique">T1036</span></td>
+            <td style="font-size: 12px; color: var(--text-muted)">ATT&CK overlap: 12 IOCs share techniques T1071.001, T1583.004. Common TTP profile suggests same actor or toolset.</td>
+          </tr>
+          
+          <tr>
+            <td class="mono">MITR-0057</td>
+            <td><span class="tag">mitre technique</span></td>
+            <td>8</td>
+            <td>3</td>
+            <td><span class="tag">CredStorm</span><span class="tag">DarkViper</span></td>
+            <td>
+              
+              <span class="score score-medium">42</span>
+              
+            </td>
+            <td><span class="technique">T1027</span><span class="technique">T1059</span><span class="technique">T1547</span></td>
+            <td style="font-size: 12px; color: var(--text-muted)">ATT&CK overlap: 8 IOCs share techniques T1036, T1566.001. Common TTP profile suggests same actor or toolset.</td>
+          </tr>
+          
+          <tr>
+            <td class="mono">MITR-0055</td>
+            <td><span class="tag">mitre technique</span></td>
+            <td>8</td>
+            <td>3</td>
+            <td><span class="tag">CredStorm</span><span class="tag">DarkViper</span></td>
+            <td>
+              
+              <span class="score score-low">40</span>
+              
+            </td>
+            <td><span class="technique">T1027</span><span class="technique">T1059</span><span class="technique">T1547</span></td>
+            <td style="font-size: 12px; color: var(--text-muted)">ATT&CK overlap: 8 IOCs share techniques T1027, T1036, T1566.001. Common TTP profile suggests same actor or toolset.</td>
+          </tr>
+          
+          <tr>
+            <td class="mono">MITR-0052</td>
+            <td><span class="tag">mitre technique</span></td>
+            <td>5</td>
+            <td>3</td>
+            <td><span class="tag">CredStorm</span><span class="tag">DarkViper</span></td>
+            <td>
+              
+              <span class="score score-low">40</span>
+              
+            </td>
+            <td><span class="technique">T1027</span><span class="technique">T1059</span><span class="technique">T1547</span></td>
+            <td style="font-size: 12px; color: var(--text-muted)">ATT&CK overlap: 5 IOCs share techniques T1027, T1036, T1059. Common TTP profile suggests same actor or toolset.</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+
+  <!-- Top IOCs Table -->
+  <div class="section">
+    <div class="section-title">Top IOCs by Reputation Score</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>IOC Value</th>
+            <th>Type</th>
+            <th>Score</th>
+            <th>Campaign</th>
+            <th>Feeds</th>
+            <th>ATT&amp;CK Techniques</th>
+            <th>Tags</th>
+            <th>Last Seen</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td style="color: var(--text-muted)">1</td>
+            <td class="mono">http://darkvipr-update1.xyz/payload/loader.exe</td>
+            <td><span class="tag">url</span></td>
+            <td>
+              
+              <span class="score score-high">66</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1, sample_stix_bundle</td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1583.001</span><span class="technique">T1105</span></td>
+            <td><span class="tag">dropper</span><span class="tag">exe_download</span><span class="tag">name:URL: http://darkvipr-update1.xyz/payload/loader.exe</span><span class="tag">malware:darkviper_loader</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-12-31</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">2</td>
+            <td class="mono">http://185.234.219.45/gate.php</td>
+            <td><span class="tag">url</span></td>
+            <td>
+              
+              <span class="score score-high">64</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1, sample_stix_bundle</td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1105</span><span class="technique">T1027</span></td>
+            <td><span class="tag">c2_panel</span><span class="tag">gate</span><span class="tag">name:URL: http://185.234.219.45/gate.php</span><span class="tag">malicious-activity</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-12-31</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">3</td>
+            <td class="mono">secure-login-verification.xyz</td>
+            <td><span class="tag">domain</span></td>
+            <td>
+              
+              <span class="score score-high">62</span>
+              
+            </td>
+            <td>CredStorm</td>
+            <td style="font-size: 12px">sample_feed_2, sample_stix_bundle</td>
+            <td><span class="technique">T1566.002</span><span class="technique">T1583.001</span><span class="technique">T1071.004</span></td>
+            <td><span class="tag">phishing</span><span class="tag">credential_harvesting</span><span class="tag">brand_impersonation</span><span class="tag">name:DOMAIN: secure-login-verification.xyz</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-12-31</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">4</td>
+            <td class="mono">account-verify-portal.top</td>
+            <td><span class="tag">domain</span></td>
+            <td>
+              
+              <span class="score score-high">62</span>
+              
+            </td>
+            <td>CredStorm</td>
+            <td style="font-size: 12px">sample_feed_2, sample_stix_bundle</td>
+            <td><span class="technique">T1566.002</span><span class="technique">T1583.001</span><span class="technique">T1071.004</span></td>
+            <td><span class="tag">phishing</span><span class="tag">credential_harvesting</span><span class="tag">malware:credstorm_kit</span><span class="tag">name:DOMAIN: account-verify-portal.top</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-12-31</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">5</td>
+            <td class="mono">paypal-verify-account.site</td>
+            <td><span class="tag">domain</span></td>
+            <td>
+              
+              <span class="score score-high">62</span>
+              
+            </td>
+            <td>CredStorm</td>
+            <td style="font-size: 12px">sample_feed_2, sample_stix_bundle</td>
+            <td><span class="technique">T1566.002</span><span class="technique">T1583.001</span><span class="technique">T1071.004</span></td>
+            <td><span class="tag">phishing</span><span class="tag">brand_impersonation</span><span class="tag">paypal</span><span class="tag">name:DOMAIN: paypal-verify-account.site</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-12-31</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">6</td>
+            <td class="mono">microsoft-account-secure.xyz</td>
+            <td><span class="tag">domain</span></td>
+            <td>
+              
+              <span class="score score-high">62</span>
+              
+            </td>
+            <td>CredStorm</td>
+            <td style="font-size: 12px">sample_feed_2, sample_stix_bundle</td>
+            <td><span class="technique">T1566.002</span><span class="technique">T1583.001</span><span class="technique">T1071.004</span></td>
+            <td><span class="tag">phishing</span><span class="tag">brand_impersonation</span><span class="tag">microsoft</span><span class="tag">name:DOMAIN: microsoft-account-secure.xyz</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-12-31</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">7</td>
+            <td class="mono">secure-api-gateway.net</td>
+            <td><span class="tag">domain</span></td>
+            <td>
+              
+              <span class="score score-high">61</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1, sample_feed_2, sample_stix_bundle</td>
+            <td><span class="technique">T1583.001</span><span class="technique">T1071.001</span><span class="technique">T1071.004</span></td>
+            <td><span class="tag">masquerading</span><span class="tag">c2</span><span class="tag">cross_campaign</span><span class="tag">overlap</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-12-31</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">8</td>
+            <td class="mono">http://cdn-updates-live.xyz/update/setup.exe</td>
+            <td><span class="tag">url</span></td>
+            <td>
+              
+              <span class="score score-high">61</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1105</span><span class="technique">T1027</span></td>
+            <td><span class="tag">dropper</span><span class="tag">exe_download</span><span class="tag">cleartext_http</span><span class="tag">malware_ext:.exe</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-04-12</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">9</td>
+            <td class="mono">http://nqzrblwtxvkm.club/dropper/install.exe</td>
+            <td><span class="tag">url</span></td>
+            <td>
+              
+              <span class="score score-high">61</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1105</span><span class="technique">T1027</span></td>
+            <td><span class="tag">dropper</span><span class="tag">install</span><span class="tag">cleartext_http</span><span class="tag">malware_ext:.exe</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-05-03</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">10</td>
+            <td class="mono">xvnqpkrtdmb.top</td>
+            <td><span class="tag">domain</span></td>
+            <td>
+              
+              <span class="score score-medium">59</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1071.004</span><span class="technique">T1071.001</span><span class="technique">T1583.001</span></td>
+            <td><span class="tag">dga</span><span class="tag">c2</span><span class="tag">dga_candidate</span><span class="tag">suspicious_tld:top</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-03-22</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">11</td>
+            <td class="mono">bkztfwlmjvqr.top</td>
+            <td><span class="tag">domain</span></td>
+            <td>
+              
+              <span class="score score-medium">59</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1071.004</span><span class="technique">T1071.001</span><span class="technique">T1583.001</span></td>
+            <td><span class="tag">dga</span><span class="tag">c2</span><span class="tag">dga_candidate</span><span class="tag">suspicious_tld:top</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-03-25</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">12</td>
+            <td class="mono">qpnvbtlzxkfm.xyz</td>
+            <td><span class="tag">domain</span></td>
+            <td>
+              
+              <span class="score score-medium">59</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1071.004</span><span class="technique">T1071.001</span><span class="technique">T1583.001</span></td>
+            <td><span class="tag">dga</span><span class="tag">c2</span><span class="tag">dga_candidate</span><span class="tag">suspicious_tld:xyz</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-03-28</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">13</td>
+            <td class="mono">http://45.153.160.140/panel/admin</td>
+            <td><span class="tag">url</span></td>
+            <td>
+              
+              <span class="score score-medium">59</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1105</span><span class="technique">T1027</span></td>
+            <td><span class="tag">c2_panel</span><span class="tag">webshell</span><span class="tag">cleartext_http</span><span class="tag">ip_literal_host</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-04-05</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">14</td>
+            <td class="mono">nqzrblwtxvkm.club</td>
+            <td><span class="tag">domain</span></td>
+            <td>
+              
+              <span class="score score-medium">59</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1071.004</span><span class="technique">T1071.001</span><span class="technique">T1583.001</span></td>
+            <td><span class="tag">dga</span><span class="tag">c2</span><span class="tag">dga_candidate</span><span class="tag">suspicious_tld:club</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-04-25</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">15</td>
+            <td class="mono">xkzmvpqrtdwb.site</td>
+            <td><span class="tag">domain</span></td>
+            <td>
+              
+              <span class="score score-medium">59</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1071.004</span><span class="technique">T1071.001</span><span class="technique">T1583.001</span></td>
+            <td><span class="tag">dga</span><span class="tag">c2</span><span class="tag">dga_candidate</span><span class="tag">suspicious_tld:site</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-04-28</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">16</td>
+            <td class="mono">lpqvzknrwmtf.top</td>
+            <td><span class="tag">domain</span></td>
+            <td>
+              
+              <span class="score score-medium">59</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1071.004</span><span class="technique">T1071.001</span><span class="technique">T1583.001</span></td>
+            <td><span class="tag">dga</span><span class="tag">c2</span><span class="tag">dga_candidate</span><span class="tag">suspicious_tld:top</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-05-01</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">17</td>
+            <td class="mono">http://45.142.212.100/shell/cmd.php</td>
+            <td><span class="tag">url</span></td>
+            <td>
+              
+              <span class="score score-medium">59</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1105</span><span class="technique">T1027</span></td>
+            <td><span class="tag">webshell</span><span class="tag">shell</span><span class="tag">cleartext_http</span><span class="tag">ip_literal_host</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-05-01</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">18</td>
+            <td class="mono">darkvipr-update1.xyz</td>
+            <td><span class="tag">domain</span></td>
+            <td>
+              
+              <span class="score score-medium">58</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1, sample_feed_2, sample_stix_bundle</td>
+            <td><span class="technique">T1583.001</span><span class="technique">T1071.001</span><span class="technique">T1036</span></td>
+            <td><span class="tag">dga</span><span class="tag">c2</span><span class="tag">beacon</span><span class="tag">cross_campaign</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-12-31</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">19</td>
+            <td class="mono">darkvipr-update2.xyz</td>
+            <td><span class="tag">domain</span></td>
+            <td>
+              
+              <span class="score score-medium">58</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1, sample_feed_2, sample_stix_bundle</td>
+            <td><span class="technique">T1583.001</span><span class="technique">T1036</span><span class="technique">T1071.001</span></td>
+            <td><span class="tag">dga</span><span class="tag">c2</span><span class="tag">beacon</span><span class="tag">cross_campaign</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-12-31</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">20</td>
+            <td class="mono">cdn-updates-live.xyz</td>
+            <td><span class="tag">domain</span></td>
+            <td>
+              
+              <span class="score score-medium">57</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1071.004</span><span class="technique">T1071.001</span><span class="technique">T1583.001</span></td>
+            <td><span class="tag">dga</span><span class="tag">c2</span><span class="tag">dga_candidate</span><span class="tag">suspicious_tld:xyz</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-04-20</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">21</td>
+            <td class="mono">login-secure-update.club</td>
+            <td><span class="tag">domain</span></td>
+            <td>
+              
+              <span class="score score-medium">57</span>
+              
+            </td>
+            <td>CredStorm</td>
+            <td style="font-size: 12px">sample_feed_2</td>
+            <td><span class="technique">T1071.004</span><span class="technique">T1583.001</span><span class="technique">T1036</span></td>
+            <td><span class="tag">phishing</span><span class="tag">fake_login</span><span class="tag">dga_candidate</span><span class="tag">suspicious_tld:club</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-04-19</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">22</td>
+            <td class="mono">amazon-verify-login.top</td>
+            <td><span class="tag">domain</span></td>
+            <td>
+              
+              <span class="score score-medium">57</span>
+              
+            </td>
+            <td>CredStorm</td>
+            <td style="font-size: 12px">sample_feed_2</td>
+            <td><span class="technique">T1071.004</span><span class="technique">T1583.001</span><span class="technique">T1036</span></td>
+            <td><span class="tag">phishing</span><span class="tag">brand_impersonation</span><span class="tag">amazon</span><span class="tag">dga_candidate</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-04-23</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">23</td>
+            <td class="mono">bankofamerica-secure.club</td>
+            <td><span class="tag">domain</span></td>
+            <td>
+              
+              <span class="score score-medium">57</span>
+              
+            </td>
+            <td>CredStorm</td>
+            <td style="font-size: 12px">sample_feed_2</td>
+            <td><span class="technique">T1071.004</span><span class="technique">T1583.001</span><span class="technique">T1036</span></td>
+            <td><span class="tag">phishing</span><span class="tag">brand_impersonation</span><span class="tag">banking</span><span class="tag">dga_candidate</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-04-24</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">24</td>
+            <td class="mono">wellsfargo-account-update.site</td>
+            <td><span class="tag">domain</span></td>
+            <td>
+              
+              <span class="score score-medium">57</span>
+              
+            </td>
+            <td>CredStorm</td>
+            <td style="font-size: 12px">sample_feed_2</td>
+            <td><span class="technique">T1071.004</span><span class="technique">T1583.001</span><span class="technique">T1036</span></td>
+            <td><span class="tag">phishing</span><span class="tag">brand_impersonation</span><span class="tag">banking</span><span class="tag">dga_candidate</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-04-25</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">25</td>
+            <td class="mono">https://cred-collector.top/panel/submit.php</td>
+            <td><span class="tag">url</span></td>
+            <td>
+              
+              <span class="score score-medium">57</span>
+              
+            </td>
+            <td>CredStorm</td>
+            <td style="font-size: 12px">sample_feed_2, sample_stix_bundle</td>
+            <td><span class="technique">T1566.002</span><span class="technique">T1071.001</span><span class="technique">T1036</span></td>
+            <td><span class="tag">phishing</span><span class="tag">panel</span><span class="tag">submit_form</span><span class="tag">name:URL: https://cred-collector.top/panel/submit.php</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-12-31</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">26</td>
+            <td class="mono">185.220.101.47</td>
+            <td><span class="tag">ipv4</span></td>
+            <td>
+              
+              <span class="score score-medium">56</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1, sample_stix_bundle</td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1090.003</span><span class="technique">T1090</span></td>
+            <td><span class="tag">apt</span><span class="tag">c2</span><span class="tag">tor</span><span class="tag">name:IPV4: 185.220.101.47</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-12-31</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">27</td>
+            <td class="mono">b94f6f125c79e3a5ffaa826f584c10d52ada669e6762ea2a6b684f8f39a73e88</td>
+            <td><span class="tag">sha256</span></td>
+            <td>
+              
+              <span class="score score-medium">55</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1, sample_feed_2, sample_stix_bundle</td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1566.001</span><span class="technique">T1027</span></td>
+            <td><span class="tag">implant</span><span class="tag">beacon</span><span class="tag">phishing</span><span class="tag">kit</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-12-31</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">28</td>
+            <td class="mono">http://secure-api-gateway.net/api/v2/beacon</td>
+            <td><span class="tag">url</span></td>
+            <td>
+              
+              <span class="score score-medium">55</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1105</span><span class="technique">T1027</span></td>
+            <td><span class="tag">c2_beacon</span><span class="tag">cleartext_http</span><span class="tag">suspicious_path</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-04-15</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">29</td>
+            <td class="mono">update-service-cdn.com</td>
+            <td><span class="tag">domain</span></td>
+            <td>
+              
+              <span class="score score-medium">52</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1071.004</span><span class="technique">T1071.001</span><span class="technique">T1583.001</span></td>
+            <td><span class="tag">masquerading</span><span class="tag">c2</span><span class="tag">dga_candidate</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-04-15</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">30</td>
+            <td class="mono">darkv-implant.net</td>
+            <td><span class="tag">domain</span></td>
+            <td>
+              
+              <span class="score score-medium">52</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1071.004</span><span class="technique">T1071.001</span><span class="technique">T1583.001</span></td>
+            <td><span class="tag">c2</span><span class="tag">apt</span><span class="tag">dga_candidate</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-05-10</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">31</td>
+            <td class="mono">cred-collector.top</td>
+            <td><span class="tag">domain</span></td>
+            <td>
+              
+              <span class="score score-medium">52</span>
+              
+            </td>
+            <td>CredStorm</td>
+            <td style="font-size: 12px">sample_feed_2, sample_stix_bundle</td>
+            <td><span class="technique">T1566.002</span><span class="technique">T1583.001</span><span class="technique">T1036</span></td>
+            <td><span class="tag">phishing</span><span class="tag">credential_harvesting</span><span class="tag">name:DOMAIN: cred-collector.top</span><span class="tag">malware:credstorm_kit</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-12-31</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">32</td>
+            <td class="mono">185.220.101.53</td>
+            <td><span class="tag">ipv4</span></td>
+            <td>
+              
+              <span class="score score-medium">51</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1090.003</span><span class="technique">T1090</span><span class="technique">T1071.001</span></td>
+            <td><span class="tag">apt</span><span class="tag">c2</span><span class="tag">tor</span><span class="tag">tor_exit_node</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-03-22</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">33</td>
+            <td class="mono">185.220.101.60</td>
+            <td><span class="tag">ipv4</span></td>
+            <td>
+              
+              <span class="score score-medium">51</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1090.003</span><span class="technique">T1090</span><span class="technique">T1071.001</span></td>
+            <td><span class="tag">apt</span><span class="tag">c2</span><span class="tag">tor</span><span class="tag">tor_exit_node</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-04-25</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">34</td>
+            <td class="mono">185.220.101.71</td>
+            <td><span class="tag">ipv4</span></td>
+            <td>
+              
+              <span class="score score-medium">51</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1090.003</span><span class="technique">T1090</span><span class="technique">T1071.001</span></td>
+            <td><span class="tag">apt</span><span class="tag">c2</span><span class="tag">tor</span><span class="tag">tor_exit_node</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-04-28</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">35</td>
+            <td class="mono">185.234.219.45</td>
+            <td><span class="tag">ipv4</span></td>
+            <td>
+              
+              <span class="score score-medium">50</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1, sample_feed_2, sample_stix_bundle</td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1583.004</span><span class="technique">T1036</span></td>
+            <td><span class="tag">apt</span><span class="tag">c2</span><span class="tag">phishing</span><span class="tag">hosting</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-12-31</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">36</td>
+            <td class="mono">45.153.160.140</td>
+            <td><span class="tag">ipv4</span></td>
+            <td>
+              
+              <span class="score score-medium">50</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1, sample_feed_2, sample_stix_bundle</td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1583.001</span><span class="technique">T1583.004</span></td>
+            <td><span class="tag">apt</span><span class="tag">c2</span><span class="tag">phishing</span><span class="tag">hosting</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-12-31</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">37</td>
+            <td class="mono">vipr-exfil-drop.xyz</td>
+            <td><span class="tag">domain</span></td>
+            <td>
+              
+              <span class="score score-medium">49</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1071.004</span><span class="technique">T1583.001</span></td>
+            <td><span class="tag">exfil</span><span class="tag">apt</span><span class="tag">suspicious_tld:xyz</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-05-10</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">38</td>
+            <td class="mono">193.56.29.174</td>
+            <td><span class="tag">ipv4</span></td>
+            <td>
+              
+              <span class="score score-medium">48</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1583.004</span><span class="technique">T1041</span></td>
+            <td><span class="tag">apt</span><span class="tag">c2</span><span class="tag">geo:high_risk:ua</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-04-10</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">39</td>
+            <td class="mono">194.165.16.72</td>
+            <td><span class="tag">ipv4</span></td>
+            <td>
+              
+              <span class="score score-medium">48</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1583.004</span><span class="technique">T1041</span></td>
+            <td><span class="tag">apt</span><span class="tag">c2</span><span class="tag">geo:high_risk:ru</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-04-15</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">40</td>
+            <td class="mono">5.188.206.201</td>
+            <td><span class="tag">ipv4</span></td>
+            <td>
+              
+              <span class="score score-medium">48</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1583.004</span><span class="technique">T1041</span></td>
+            <td><span class="tag">apt</span><span class="tag">c2</span><span class="tag">geo:high_risk:ru</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-04-18</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">41</td>
+            <td class="mono">176.123.1.45</td>
+            <td><span class="tag">ipv4</span></td>
+            <td>
+              
+              <span class="score score-medium">48</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1583.004</span><span class="technique">T1041</span></td>
+            <td><span class="tag">apt</span><span class="tag">c2</span><span class="tag">geo:high_risk:ua</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-05-05</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">42</td>
+            <td class="mono">176.123.1.67</td>
+            <td><span class="tag">ipv4</span></td>
+            <td>
+              
+              <span class="score score-medium">48</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1583.004</span><span class="technique">T1041</span></td>
+            <td><span class="tag">apt</span><span class="tag">c2</span><span class="tag">geo:high_risk:ua</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-05-08</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">43</td>
+            <td class="mono">https://secure-login-verification.xyz/login/verify?token=aK9mNv2</td>
+            <td><span class="tag">url</span></td>
+            <td>
+              
+              <span class="score score-medium">48</span>
+              
+            </td>
+            <td>CredStorm</td>
+            <td style="font-size: 12px">sample_feed_2, sample_stix_bundle</td>
+            <td><span class="technique">T1566.002</span><span class="technique">T1036</span><span class="technique">T1204</span></td>
+            <td><span class="tag">phishing</span><span class="tag">credential_harvesting</span><span class="tag">lure_link</span><span class="tag">malware:credstorm_kit</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-12-31</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">44</td>
+            <td class="mono">credstorm-phish@secure-login-verification.xyz</td>
+            <td><span class="tag">email</span></td>
+            <td>
+              
+              <span class="score score-medium">48</span>
+              
+            </td>
+            <td>CredStorm</td>
+            <td style="font-size: 12px">sample_feed_2, sample_stix_bundle</td>
+            <td><span class="technique">T1566.002</span><span class="technique">T1566.001</span><span class="technique">T1566</span></td>
+            <td><span class="tag">phishing</span><span class="tag">sender_address</span><span class="tag">name:EMAIL: credstorm-phish@secure-login-verification.xyz</span><span class="tag">malware:credstorm_kit</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-12-31</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">45</td>
+            <td class="mono">noreply@account-verify-portal.top</td>
+            <td><span class="tag">email</span></td>
+            <td>
+              
+              <span class="score score-medium">48</span>
+              
+            </td>
+            <td>CredStorm</td>
+            <td style="font-size: 12px">sample_feed_2, sample_stix_bundle</td>
+            <td><span class="technique">T1566.002</span><span class="technique">T1566.001</span><span class="technique">T1566</span></td>
+            <td><span class="tag">phishing</span><span class="tag">sender_address</span><span class="tag">malware:credstorm_kit</span><span class="tag">name:EMAIL: noreply@account-verify-portal.top</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-12-31</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">46</td>
+            <td class="mono">harvester-panel.xyz</td>
+            <td><span class="tag">domain</span></td>
+            <td>
+              
+              <span class="score score-medium">47</span>
+              
+            </td>
+            <td>CredStorm</td>
+            <td style="font-size: 12px">sample_feed_2</td>
+            <td><span class="technique">T1583.001</span><span class="technique">T1036</span><span class="technique">T1539</span></td>
+            <td><span class="tag">phishing</span><span class="tag">panel</span><span class="tag">suspicious_tld:xyz</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-04-27</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">47</td>
+            <td class="mono">a1b2c3d4e5f6789012345678abcdef0123456789</td>
+            <td><span class="tag">sha1</span></td>
+            <td>
+              
+              <span class="score score-medium">46</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1027</span><span class="technique">T1036</span><span class="technique">T1041</span></td>
+            <td><span class="tag">dropper</span><span class="tag">loader</span><span class="tag">hash_type:sha1</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-03-20</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">48</td>
+            <td class="mono">f1e2d3c4b5a6978867584930abcdef123456789abcdef0123456789012345678</td>
+            <td><span class="tag">sha256</span></td>
+            <td>
+              
+              <span class="score score-medium">46</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1027</span><span class="technique">T1059</span><span class="technique">T1547</span></td>
+            <td><span class="tag">loader</span><span class="tag">stager</span><span class="tag">hash_type:sha256</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-04-28</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">49</td>
+            <td class="mono">185.130.44.108</td>
+            <td><span class="tag">ipv4</span></td>
+            <td>
+              
+              <span class="score score-medium">45</span>
+              
+            </td>
+            <td>DarkViper</td>
+            <td style="font-size: 12px">sample_feed_1</td>
+            <td><span class="technique">T1071.001</span><span class="technique">T1583.004</span><span class="technique">T1041</span></td>
+            <td><span class="tag">apt</span><span class="tag">c2</span><span class="tag">geo:medium_risk:ro</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-04-20</td>
+          </tr>
+          
+          <tr>
+            <td style="color: var(--text-muted)">50</td>
+            <td class="mono">94.102.61.200</td>
+            <td><span class="tag">ipv4</span></td>
+            <td>
+              
+              <span class="score score-medium">45</span>
+              
+            </td>
+            <td>CredStorm</td>
+            <td style="font-size: 12px">sample_feed_2, sample_stix_bundle</td>
+            <td><span class="technique">T1566.002</span><span class="technique">T1583.001</span><span class="technique">T1071.001</span></td>
+            <td><span class="tag">phishing</span><span class="tag">hosting</span><span class="tag">name:IPV4: 94.102.61.200</span><span class="tag">malware:credstorm_kit</span></td>
+            <td style="font-size: 12px; white-space: nowrap">2024-12-31</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MITRE ATT&CK Coverage -->
+  
+  <div class="section">
+    <div class="section-title">MITRE ATT&amp;CK Technique Coverage</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Technique ID</th>
+            <th>Name</th>
+            <th>Tactic</th>
+            <th>IOC Count</th>
+            <th>ATT&amp;CK Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><span class="technique">T1036</span></td>
+            <td>Masquerading</td>
+            <td><span class="tag">Defense Evasion</span></td>
+            <td>56</td>
+            <td><a href="https://attack.mitre.org/techniques/T1036" target="_blank">&#x1F517; attack.mitre.org</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="technique">T1071.001</span></td>
+            <td>Application Layer Protocol: Web Protocols</td>
+            <td><span class="tag">Command and Control</span></td>
+            <td>44</td>
+            <td><a href="https://attack.mitre.org/techniques/T1071/001" target="_blank">&#x1F517; attack.mitre.org</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="technique">T1041</span></td>
+            <td>Exfiltration Over C2 Channel</td>
+            <td><span class="tag">Exfiltration</span></td>
+            <td>44</td>
+            <td><a href="https://attack.mitre.org/techniques/T1041" target="_blank">&#x1F517; attack.mitre.org</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="technique">T1583.001</span></td>
+            <td>Acquire Infrastructure: Domains</td>
+            <td><span class="tag">Resource Development</span></td>
+            <td>28</td>
+            <td><a href="https://attack.mitre.org/techniques/T1583/001" target="_blank">&#x1F517; attack.mitre.org</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="technique">T1071.004</span></td>
+            <td>Application Layer Protocol: DNS</td>
+            <td><span class="tag">Command and Control</span></td>
+            <td>23</td>
+            <td><a href="https://attack.mitre.org/techniques/T1071/004" target="_blank">&#x1F517; attack.mitre.org</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="technique">T1566.002</span></td>
+            <td>Phishing: Spearphishing Link</td>
+            <td><span class="tag">Initial Access</span></td>
+            <td>21</td>
+            <td><a href="https://attack.mitre.org/techniques/T1566/002" target="_blank">&#x1F517; attack.mitre.org</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="technique">T1583.004</span></td>
+            <td>Acquire Infrastructure: Server</td>
+            <td><span class="tag">Resource Development</span></td>
+            <td>18</td>
+            <td><a href="https://attack.mitre.org/techniques/T1583/004" target="_blank">&#x1F517; attack.mitre.org</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="technique">T1105</span></td>
+            <td>Ingress Tool Transfer</td>
+            <td><span class="tag">Command and Control</span></td>
+            <td>18</td>
+            <td><a href="https://attack.mitre.org/techniques/T1105" target="_blank">&#x1F517; attack.mitre.org</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="technique">T1027</span></td>
+            <td>Obfuscated Files or Information</td>
+            <td><span class="tag">Defense Evasion</span></td>
+            <td>17</td>
+            <td><a href="https://attack.mitre.org/techniques/T1027" target="_blank">&#x1F517; attack.mitre.org</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="technique">T1566</span></td>
+            <td>Phishing</td>
+            <td><span class="tag">Initial Access</span></td>
+            <td>16</td>
+            <td><a href="https://attack.mitre.org/techniques/T1566" target="_blank">&#x1F517; attack.mitre.org</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="technique">T1539</span></td>
+            <td>Steal Web Session Cookie</td>
+            <td><span class="tag">Credential Access</span></td>
+            <td>15</td>
+            <td><a href="https://attack.mitre.org/techniques/T1539" target="_blank">&#x1F517; attack.mitre.org</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="technique">T1071</span></td>
+            <td>Application Layer Protocol</td>
+            <td><span class="tag">Command and Control</span></td>
+            <td>13</td>
+            <td><a href="https://attack.mitre.org/techniques/T1071" target="_blank">&#x1F517; attack.mitre.org</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="technique">T1566.001</span></td>
+            <td>Phishing: Spearphishing Attachment</td>
+            <td><span class="tag">Initial Access</span></td>
+            <td>13</td>
+            <td><a href="https://attack.mitre.org/techniques/T1566/001" target="_blank">&#x1F517; attack.mitre.org</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="technique">T1204</span></td>
+            <td>User Execution</td>
+            <td><span class="tag">Execution</span></td>
+            <td>12</td>
+            <td><a href="https://attack.mitre.org/techniques/T1204" target="_blank">&#x1F517; attack.mitre.org</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="technique">T1090.003</span></td>
+            <td>Proxy: Multi-hop Proxy</td>
+            <td><span class="tag">Command and Control</span></td>
+            <td>6</td>
+            <td><a href="https://attack.mitre.org/techniques/T1090/003" target="_blank">&#x1F517; attack.mitre.org</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="technique">T1059</span></td>
+            <td>Command and Scripting Interpreter</td>
+            <td><span class="tag">Execution</span></td>
+            <td>5</td>
+            <td><a href="https://attack.mitre.org/techniques/T1059" target="_blank">&#x1F517; attack.mitre.org</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="technique">T1090</span></td>
+            <td>Proxy</td>
+            <td><span class="tag">Command and Control</span></td>
+            <td>4</td>
+            <td><a href="https://attack.mitre.org/techniques/T1090" target="_blank">&#x1F517; attack.mitre.org</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="technique">T1547</span></td>
+            <td>Boot or Logon Autostart Execution</td>
+            <td><span class="tag">Persistence</span></td>
+            <td>2</td>
+            <td><a href="https://attack.mitre.org/techniques/T1547" target="_blank">&#x1F517; attack.mitre.org</a></td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+
+  <!-- Feed Inventory -->
+  <div class="section">
+    <div class="section-title">Feed Inventory</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Feed ID</th>
+            <th>Format</th>
+            <th>IOC Count</th>
+            <th>Confidence</th>
+            <th>TTL (days)</th>
+            <th>Ingested At</th>
+            <th>Campaign</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td class="mono">sample_feed_1</td>
+            <td><span class="tag">csv</span></td>
+            <td>47</td>
+            <td>★★★☆☆</td>
+            <td>90</td>
+            <td style="font-size: 12px">2026-03-31T17:18:45.927647+00:00</td>
+            <td>—</td>
+          </tr>
+          
+          <tr>
+            <td class="mono">sample_feed_2</td>
+            <td><span class="tag">json</span></td>
+            <td>30</td>
+            <td>★★★☆☆</td>
+            <td>90</td>
+            <td style="font-size: 12px">2026-03-31T17:18:45.930119+00:00</td>
+            <td>—</td>
+          </tr>
+          
+          <tr>
+            <td class="mono">sample_stix_bundle</td>
+            <td><span class="tag">stix</span></td>
+            <td>19</td>
+            <td>★★★☆☆</td>
+            <td>90</td>
+            <td style="font-size: 12px">2026-03-31T17:18:45.931240+00:00</td>
+            <td>—</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  ThreatIntel Platform &mdash; Threat Intelligence Aggregator &amp; IOC Enrichment &mdash; Author: Edward Marez &mdash; MIT License<br>
+  Report generated 2026-03-31 17:18 UTC
+</div>
+
+</body>
+</html>

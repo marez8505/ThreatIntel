@@ -1,0 +1,1169 @@
+{
+  "type": "bundle",
+  "id": "bundle--d47f7194-503d-44e7-b3a2-6cc5f6f9c60c",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "name": "ThreatIntel Research Team",
+      "identity_class": "organization",
+      "description": "Fictitious CTI team for ThreatIntel platform sample data."
+    },
+    {
+      "type": "malware",
+      "spec_version": "2.1",
+      "id": "malware--5c75f250-0258-4e5d-8ded-68961a571c42",
+      "created": "2024-01-10T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "name": "DarkViper RAT",
+      "description": "A sophisticated remote access trojan associated with the DarkViper APT group. Features encrypted C2 communications, persistence via registry autorun, and lateral movement capabilities.",
+      "malware_types": [
+        "remote-access-trojan",
+        "backdoor"
+      ],
+      "is_family": true,
+      "aliases": [
+        "DVRat",
+        "DV_Loader",
+        "DarkViperImplant"
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "malware",
+      "spec_version": "2.1",
+      "id": "malware--f83a5bbf-c12c-4447-9656-f8f5eae73efd",
+      "created": "2024-02-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "name": "CredStorm Kit",
+      "description": "A phishing kit used by the CredStorm campaign for large-scale credential harvesting targeting financial institutions and enterprise SaaS platforms.",
+      "malware_types": [
+        "trojan"
+      ],
+      "is_family": true,
+      "aliases": [
+        "CSKit",
+        "CredHarvest"
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "malware",
+      "spec_version": "2.1",
+      "id": "malware--4e034d89-4a49-4dd3-b666-72b039af770c",
+      "created": "2024-01-15T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "name": "DarkViper Loader",
+      "description": "First-stage dropper used to fetch and execute the DarkViper RAT implant from C2 infrastructure.",
+      "malware_types": [
+        "downloader",
+        "dropper"
+      ],
+      "is_family": false,
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--5543bfa5-a695-4cab-bc23-550e3bed181c",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "name": "Application Layer Protocol: Web Protocols",
+      "description": "DarkViper uses HTTPS for C2 communications to blend with legitimate web traffic.",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1071.001",
+          "url": "https://attack.mitre.org/techniques/T1071/001"
+        }
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--6cc472aa-3e2d-4180-9385-b9f5e96a83ad",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "name": "Phishing: Spearphishing Link",
+      "description": "CredStorm distributes phishing links via email to harvest credentials from targeted users.",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.002",
+          "url": "https://attack.mitre.org/techniques/T1566/002"
+        }
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--6919fb4a-2c52-4301-8b7b-775cf8d539a6",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "name": "Acquire Infrastructure: Domains",
+      "description": "DarkViper and CredStorm both register domains mimicking legitimate services for C2 and phishing.",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1583.001",
+          "url": "https://attack.mitre.org/techniques/T1583/001"
+        }
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--83c6cb08-64f9-4353-a82e-df08f0d4d420",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "name": "Proxy: Multi-hop Proxy",
+      "description": "DarkViper routes C2 traffic through Tor exit nodes to obscure true origin.",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1090.003",
+          "url": "https://attack.mitre.org/techniques/T1090/003"
+        }
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--bf7affb4-e75a-4565-81b9-8638e938906c",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "name": "Data Encrypted for Impact",
+      "description": "Secondary payload capability for DarkViper RAT includes ransomware module.",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1486",
+          "url": "https://attack.mitre.org/techniques/T1486"
+        }
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "campaign",
+      "spec_version": "2.1",
+      "id": "campaign--f1ce53e3-01b2-48f4-afe9-22fbd7f2d443",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "name": "DarkViper APT Campaign",
+      "description": "A sophisticated advanced persistent threat (APT) campaign targeting government, defense, and financial sector organizations across North America and Europe. Known for long-dwell-time implants, encrypted C2, and Tor-based anonymization.",
+      "first_seen": "2024-01-01T00:00:00Z",
+      "last_seen": "2024-05-10T00:00:00Z",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "campaign",
+      "spec_version": "2.1",
+      "id": "campaign--6747eaf8-e2d4-41d7-9f55-77694e02f8a3",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "name": "CredStorm Phishing Campaign",
+      "description": "Large-scale phishing campaign conducting credential harvesting against financial institutions and enterprise SaaS users via brand impersonation.",
+      "first_seen": "2024-02-01T00:00:00Z",
+      "last_seen": "2024-05-10T00:00:00Z",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--4179a6e1-6df0-432a-9875-d0d0a980ac71",
+      "created": "2024-01-15T00:00:00Z",
+      "modified": "2024-01-15T00:00:00Z",
+      "name": "IPV4: 185.220.101.47",
+      "description": "Malicious indicator associated with DarkViper campaign.",
+      "indicator_types": [
+        "malicious-activity",
+        "apt"
+      ],
+      "pattern": "[ipv4-addr:value = '185.220.101.47']",
+      "pattern_type": "stix",
+      "valid_from": "2024-01-15T00:00:00Z",
+      "valid_until": "2024-12-31T23:59:59Z",
+      "confidence": 90,
+      "labels": [
+        "malicious-activity",
+        "apt"
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--5e5dcdf4-7741-47c3-bfe3-c076ff98fa95",
+      "created": "2024-01-18T00:00:00Z",
+      "modified": "2024-01-18T00:00:00Z",
+      "name": "IPV4: 185.234.219.45",
+      "description": "Malicious indicator associated with DarkViper campaign.",
+      "indicator_types": [
+        "malicious-activity",
+        "apt"
+      ],
+      "pattern": "[ipv4-addr:value = '185.234.219.45']",
+      "pattern_type": "stix",
+      "valid_from": "2024-01-18T00:00:00Z",
+      "valid_until": "2024-12-31T23:59:59Z",
+      "confidence": 85,
+      "labels": [
+        "malicious-activity",
+        "apt"
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--b5c9573e-c728-4a4e-9c10-40a4d4e9f520",
+      "created": "2024-01-20T00:00:00Z",
+      "modified": "2024-01-20T00:00:00Z",
+      "name": "IPV4: 45.153.160.140",
+      "description": "Malicious indicator associated with DarkViper/CredStorm (shared) campaign.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '45.153.160.140']",
+      "pattern_type": "stix",
+      "valid_from": "2024-01-20T00:00:00Z",
+      "valid_until": "2024-12-31T23:59:59Z",
+      "confidence": 80,
+      "labels": [
+        "malicious-activity"
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ad4142bd-bb53-46d2-bef6-f5540bc9231b",
+      "created": "2024-01-15T00:00:00Z",
+      "modified": "2024-01-15T00:00:00Z",
+      "name": "DOMAIN: darkvipr-update1.xyz",
+      "description": "Malicious indicator associated with DarkViper campaign.",
+      "indicator_types": [
+        "malicious-activity",
+        "apt"
+      ],
+      "pattern": "[domain-name:value = 'darkvipr-update1.xyz']",
+      "pattern_type": "stix",
+      "valid_from": "2024-01-15T00:00:00Z",
+      "valid_until": "2024-12-31T23:59:59Z",
+      "confidence": 95,
+      "labels": [
+        "malicious-activity",
+        "apt"
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--e971bf87-0341-42b3-9422-d78adb69b06b",
+      "created": "2024-01-15T00:00:00Z",
+      "modified": "2024-01-15T00:00:00Z",
+      "name": "DOMAIN: darkvipr-update2.xyz",
+      "description": "Malicious indicator associated with DarkViper campaign.",
+      "indicator_types": [
+        "malicious-activity",
+        "apt"
+      ],
+      "pattern": "[domain-name:value = 'darkvipr-update2.xyz']",
+      "pattern_type": "stix",
+      "valid_from": "2024-01-15T00:00:00Z",
+      "valid_until": "2024-12-31T23:59:59Z",
+      "confidence": 95,
+      "labels": [
+        "malicious-activity",
+        "apt"
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--e57cb619-5a42-43f6-a04f-3932680edfd8",
+      "created": "2024-02-08T00:00:00Z",
+      "modified": "2024-02-08T00:00:00Z",
+      "name": "DOMAIN: secure-api-gateway.net",
+      "description": "Malicious indicator associated with DarkViper campaign.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'secure-api-gateway.net']",
+      "pattern_type": "stix",
+      "valid_from": "2024-02-08T00:00:00Z",
+      "valid_until": "2024-12-31T23:59:59Z",
+      "confidence": 88,
+      "labels": [
+        "malicious-activity"
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--6ce9ba3e-e2c3-47e2-a5ab-ddf3cf2af71c",
+      "created": "2024-01-22T00:00:00Z",
+      "modified": "2024-01-22T00:00:00Z",
+      "name": "SHA256: b94f6f125c79e3a5ffaa826f584c10d52ada669e6762ea2a6b684f8f39a73e88",
+      "description": "Malicious indicator associated with DarkViper campaign.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'b94f6f125c79e3a5ffaa826f584c10d52ada669e6762ea2a6b684f8f39a73e88']",
+      "pattern_type": "stix",
+      "valid_from": "2024-01-22T00:00:00Z",
+      "valid_until": "2024-12-31T23:59:59Z",
+      "confidence": 92,
+      "labels": [
+        "malicious-activity"
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--c2fd9e4b-92d9-48ec-bb57-0bae2ead8e35",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "name": "SHA256: 1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2",
+      "description": "Malicious indicator associated with DarkViper campaign.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2']",
+      "pattern_type": "stix",
+      "valid_from": "2024-03-01T00:00:00Z",
+      "valid_until": "2024-12-31T23:59:59Z",
+      "confidence": 88,
+      "labels": [
+        "malicious-activity"
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--880fe506-0c1c-4d1f-9600-f2de5821a600",
+      "created": "2024-01-20T00:00:00Z",
+      "modified": "2024-01-20T00:00:00Z",
+      "name": "URL: http://185.234.219.45/gate.php",
+      "description": "Malicious indicator associated with DarkViper campaign.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'http://185.234.219.45/gate.php']",
+      "pattern_type": "stix",
+      "valid_from": "2024-01-20T00:00:00Z",
+      "valid_until": "2024-12-31T23:59:59Z",
+      "confidence": 95,
+      "labels": [
+        "malicious-activity"
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--f9145c10-d1dd-41ff-a722-14b0ec3bc092",
+      "created": "2024-01-25T00:00:00Z",
+      "modified": "2024-01-25T00:00:00Z",
+      "name": "URL: http://darkvipr-update1.xyz/payload/loader.exe",
+      "description": "Malicious indicator associated with DarkViper campaign.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'http://darkvipr-update1.xyz/payload/loader.exe']",
+      "pattern_type": "stix",
+      "valid_from": "2024-01-25T00:00:00Z",
+      "valid_until": "2024-12-31T23:59:59Z",
+      "confidence": 98,
+      "labels": [
+        "malicious-activity"
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--3ffc07ce-5cfe-48c1-8659-3c55cb0bdce1",
+      "created": "2024-02-01T00:00:00Z",
+      "modified": "2024-02-01T00:00:00Z",
+      "name": "DOMAIN: secure-login-verification.xyz",
+      "description": "Malicious indicator associated with CredStorm campaign.",
+      "indicator_types": [
+        "phishing"
+      ],
+      "pattern": "[domain-name:value = 'secure-login-verification.xyz']",
+      "pattern_type": "stix",
+      "valid_from": "2024-02-01T00:00:00Z",
+      "valid_until": "2024-12-31T23:59:59Z",
+      "confidence": 90,
+      "labels": [
+        "phishing"
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--f2b4f84f-8d6e-4f91-9719-e3f86fbb7b42",
+      "created": "2024-02-03T00:00:00Z",
+      "modified": "2024-02-03T00:00:00Z",
+      "name": "DOMAIN: account-verify-portal.top",
+      "description": "Malicious indicator associated with CredStorm campaign.",
+      "indicator_types": [
+        "phishing"
+      ],
+      "pattern": "[domain-name:value = 'account-verify-portal.top']",
+      "pattern_type": "stix",
+      "valid_from": "2024-02-03T00:00:00Z",
+      "valid_until": "2024-12-31T23:59:59Z",
+      "confidence": 90,
+      "labels": [
+        "phishing"
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--50cda70a-e619-46fc-9fcd-786ab481039a",
+      "created": "2024-02-07T00:00:00Z",
+      "modified": "2024-02-07T00:00:00Z",
+      "name": "DOMAIN: paypal-verify-account.site",
+      "description": "Malicious indicator associated with CredStorm campaign.",
+      "indicator_types": [
+        "phishing"
+      ],
+      "pattern": "[domain-name:value = 'paypal-verify-account.site']",
+      "pattern_type": "stix",
+      "valid_from": "2024-02-07T00:00:00Z",
+      "valid_until": "2024-12-31T23:59:59Z",
+      "confidence": 92,
+      "labels": [
+        "phishing"
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--b89ad00c-5c5b-431b-b602-dbbfda226e55",
+      "created": "2024-02-08T00:00:00Z",
+      "modified": "2024-02-08T00:00:00Z",
+      "name": "DOMAIN: microsoft-account-secure.xyz",
+      "description": "Malicious indicator associated with CredStorm campaign.",
+      "indicator_types": [
+        "phishing"
+      ],
+      "pattern": "[domain-name:value = 'microsoft-account-secure.xyz']",
+      "pattern_type": "stix",
+      "valid_from": "2024-02-08T00:00:00Z",
+      "valid_until": "2024-12-31T23:59:59Z",
+      "confidence": 92,
+      "labels": [
+        "phishing"
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--fc007854-9af9-4159-909a-3f94ce170c2b",
+      "created": "2024-02-01T00:00:00Z",
+      "modified": "2024-02-01T00:00:00Z",
+      "name": "URL: https://secure-login-verification.xyz/login/verify?token=aK9mNv2",
+      "description": "Malicious indicator associated with CredStorm campaign.",
+      "indicator_types": [
+        "phishing"
+      ],
+      "pattern": "[url:value = 'https://secure-login-verification.xyz/login/verify?token=aK9mNv2']",
+      "pattern_type": "stix",
+      "valid_from": "2024-02-01T00:00:00Z",
+      "valid_until": "2024-12-31T23:59:59Z",
+      "confidence": 95,
+      "labels": [
+        "phishing"
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--126e7842-350e-4bf3-90d7-0e8a1622feb0",
+      "created": "2024-02-01T00:00:00Z",
+      "modified": "2024-02-01T00:00:00Z",
+      "name": "EMAIL: credstorm-phish@secure-login-verification.xyz",
+      "description": "Malicious indicator associated with CredStorm campaign.",
+      "indicator_types": [
+        "phishing"
+      ],
+      "pattern": "[email-addr:value = 'credstorm-phish@secure-login-verification.xyz']",
+      "pattern_type": "stix",
+      "valid_from": "2024-02-01T00:00:00Z",
+      "valid_until": "2024-12-31T23:59:59Z",
+      "confidence": 88,
+      "labels": [
+        "phishing"
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--8e815e90-a1ea-4802-8938-1e007d097895",
+      "created": "2024-02-03T00:00:00Z",
+      "modified": "2024-02-03T00:00:00Z",
+      "name": "EMAIL: noreply@account-verify-portal.top",
+      "description": "Malicious indicator associated with CredStorm campaign.",
+      "indicator_types": [
+        "phishing"
+      ],
+      "pattern": "[email-addr:value = 'noreply@account-verify-portal.top']",
+      "pattern_type": "stix",
+      "valid_from": "2024-02-03T00:00:00Z",
+      "valid_until": "2024-12-31T23:59:59Z",
+      "confidence": 88,
+      "labels": [
+        "phishing"
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--bb330320-579f-4571-b0fc-90beebcc7daa",
+      "created": "2024-02-20T00:00:00Z",
+      "modified": "2024-02-20T00:00:00Z",
+      "name": "IPV4: 94.102.61.200",
+      "description": "Malicious indicator associated with CredStorm campaign.",
+      "indicator_types": [
+        "phishing"
+      ],
+      "pattern": "[ipv4-addr:value = '94.102.61.200']",
+      "pattern_type": "stix",
+      "valid_from": "2024-02-20T00:00:00Z",
+      "valid_until": "2024-12-31T23:59:59Z",
+      "confidence": 80,
+      "labels": [
+        "phishing"
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--51450be9-17f0-492e-9d12-98b3cb6f12cc",
+      "created": "2024-02-14T00:00:00Z",
+      "modified": "2024-02-14T00:00:00Z",
+      "name": "DOMAIN: cred-collector.top",
+      "description": "Malicious indicator associated with CredStorm campaign.",
+      "indicator_types": [
+        "phishing"
+      ],
+      "pattern": "[domain-name:value = 'cred-collector.top']",
+      "pattern_type": "stix",
+      "valid_from": "2024-02-14T00:00:00Z",
+      "valid_until": "2024-12-31T23:59:59Z",
+      "confidence": 90,
+      "labels": [
+        "phishing"
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--c9d52fa1-343c-493d-b451-f647ca2a3380",
+      "created": "2024-02-14T00:00:00Z",
+      "modified": "2024-02-14T00:00:00Z",
+      "name": "URL: https://cred-collector.top/panel/submit.php",
+      "description": "Malicious indicator associated with CredStorm campaign.",
+      "indicator_types": [
+        "phishing"
+      ],
+      "pattern": "[url:value = 'https://cred-collector.top/panel/submit.php']",
+      "pattern_type": "stix",
+      "valid_from": "2024-02-14T00:00:00Z",
+      "valid_until": "2024-12-31T23:59:59Z",
+      "confidence": 95,
+      "labels": [
+        "phishing"
+      ],
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--cd497afa-1e4f-4004-9147-6aa1c2568182",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--4179a6e1-6df0-432a-9875-d0d0a980ac71",
+      "target_ref": "malware--5c75f250-0258-4e5d-8ded-68961a571c42",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--1df4de5b-3591-4a32-bb26-077349d71fde",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--4179a6e1-6df0-432a-9875-d0d0a980ac71",
+      "target_ref": "attack-pattern--5543bfa5-a695-4cab-bc23-550e3bed181c",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--7a6fe313-d732-4215-b576-f2bd3d931430",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--4179a6e1-6df0-432a-9875-d0d0a980ac71",
+      "target_ref": "attack-pattern--83c6cb08-64f9-4353-a82e-df08f0d4d420",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--2cdc4167-7690-4f10-a9d0-2c08549aacf5",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--5e5dcdf4-7741-47c3-bfe3-c076ff98fa95",
+      "target_ref": "malware--5c75f250-0258-4e5d-8ded-68961a571c42",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--30dbd060-4544-4322-b047-1d7f9b06634a",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--5e5dcdf4-7741-47c3-bfe3-c076ff98fa95",
+      "target_ref": "attack-pattern--5543bfa5-a695-4cab-bc23-550e3bed181c",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--945dde69-6315-409c-a5d6-441a69213906",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--b5c9573e-c728-4a4e-9c10-40a4d4e9f520",
+      "target_ref": "malware--5c75f250-0258-4e5d-8ded-68961a571c42",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--4ffe2ccc-45b7-420e-8b5d-36bd7cc1fd2d",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--b5c9573e-c728-4a4e-9c10-40a4d4e9f520",
+      "target_ref": "attack-pattern--5543bfa5-a695-4cab-bc23-550e3bed181c",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c782f89f-48c9-4584-a66c-1a1f7128a7df",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--b5c9573e-c728-4a4e-9c10-40a4d4e9f520",
+      "target_ref": "attack-pattern--6919fb4a-2c52-4301-8b7b-775cf8d539a6",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--fae354cd-cc2f-4f23-bcfb-b322cff1b6c3",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--ad4142bd-bb53-46d2-bef6-f5540bc9231b",
+      "target_ref": "malware--5c75f250-0258-4e5d-8ded-68961a571c42",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9bff573f-26e9-482b-812e-0177387bd914",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--ad4142bd-bb53-46d2-bef6-f5540bc9231b",
+      "target_ref": "attack-pattern--6919fb4a-2c52-4301-8b7b-775cf8d539a6",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--32d26484-a37d-413c-ade2-cb1b91102136",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--ad4142bd-bb53-46d2-bef6-f5540bc9231b",
+      "target_ref": "attack-pattern--5543bfa5-a695-4cab-bc23-550e3bed181c",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--dc37ad68-5699-4ef1-a8ce-b4dbc8081fb1",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--e971bf87-0341-42b3-9422-d78adb69b06b",
+      "target_ref": "malware--5c75f250-0258-4e5d-8ded-68961a571c42",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--b5842f19-09be-4857-8504-d17ac5511b90",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--e971bf87-0341-42b3-9422-d78adb69b06b",
+      "target_ref": "attack-pattern--6919fb4a-2c52-4301-8b7b-775cf8d539a6",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--289d04d7-0b3d-436e-a394-f0f58884370b",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--e57cb619-5a42-43f6-a04f-3932680edfd8",
+      "target_ref": "malware--5c75f250-0258-4e5d-8ded-68961a571c42",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ce89d79d-d7c1-4785-af50-245fb95df001",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--e57cb619-5a42-43f6-a04f-3932680edfd8",
+      "target_ref": "attack-pattern--6919fb4a-2c52-4301-8b7b-775cf8d539a6",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6853ba6b-8c7a-413f-b2ca-d1871841f2b6",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--e57cb619-5a42-43f6-a04f-3932680edfd8",
+      "target_ref": "attack-pattern--5543bfa5-a695-4cab-bc23-550e3bed181c",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--85353ba9-8dd2-4b65-924d-060dbcb28580",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--6ce9ba3e-e2c3-47e2-a5ab-ddf3cf2af71c",
+      "target_ref": "malware--4e034d89-4a49-4dd3-b666-72b039af770c",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--319a534c-5970-4914-bc5f-5716bd89574b",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--6ce9ba3e-e2c3-47e2-a5ab-ddf3cf2af71c",
+      "target_ref": "attack-pattern--5543bfa5-a695-4cab-bc23-550e3bed181c",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--8a8d885e-5359-4d65-88fd-799f741c39af",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--c2fd9e4b-92d9-48ec-bb57-0bae2ead8e35",
+      "target_ref": "malware--5c75f250-0258-4e5d-8ded-68961a571c42",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--b31fd50b-ffba-4ea8-816d-042a91add7ac",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--880fe506-0c1c-4d1f-9600-f2de5821a600",
+      "target_ref": "malware--5c75f250-0258-4e5d-8ded-68961a571c42",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--06e6841f-dd3e-416b-b188-d5be984f9fcc",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--880fe506-0c1c-4d1f-9600-f2de5821a600",
+      "target_ref": "attack-pattern--5543bfa5-a695-4cab-bc23-550e3bed181c",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--1e8ff395-f3ae-44bb-9027-f3ec85592793",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--f9145c10-d1dd-41ff-a722-14b0ec3bc092",
+      "target_ref": "malware--4e034d89-4a49-4dd3-b666-72b039af770c",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--80bace07-e783-41ad-8e5e-043c9fdc6dec",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--f9145c10-d1dd-41ff-a722-14b0ec3bc092",
+      "target_ref": "attack-pattern--5543bfa5-a695-4cab-bc23-550e3bed181c",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--8d235081-e38d-4656-93dc-96b766425355",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--f9145c10-d1dd-41ff-a722-14b0ec3bc092",
+      "target_ref": "attack-pattern--6919fb4a-2c52-4301-8b7b-775cf8d539a6",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c2fdd1be-2d99-4401-90e5-e81c953e91d2",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--3ffc07ce-5cfe-48c1-8659-3c55cb0bdce1",
+      "target_ref": "malware--f83a5bbf-c12c-4447-9656-f8f5eae73efd",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f3cc572f-65aa-4b99-8889-fffb542f41be",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--3ffc07ce-5cfe-48c1-8659-3c55cb0bdce1",
+      "target_ref": "attack-pattern--6cc472aa-3e2d-4180-9385-b9f5e96a83ad",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c8515d70-a088-4b28-aa42-f92a3419015a",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--3ffc07ce-5cfe-48c1-8659-3c55cb0bdce1",
+      "target_ref": "attack-pattern--6919fb4a-2c52-4301-8b7b-775cf8d539a6",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--1614c820-702c-4079-a67e-d27c49c541c7",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--f2b4f84f-8d6e-4f91-9719-e3f86fbb7b42",
+      "target_ref": "malware--f83a5bbf-c12c-4447-9656-f8f5eae73efd",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--b5169b7c-7568-4db5-8d4d-c3aa8947c9ae",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--f2b4f84f-8d6e-4f91-9719-e3f86fbb7b42",
+      "target_ref": "attack-pattern--6cc472aa-3e2d-4180-9385-b9f5e96a83ad",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--79409545-c3ea-4a7c-9c50-060dac0dca54",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--f2b4f84f-8d6e-4f91-9719-e3f86fbb7b42",
+      "target_ref": "attack-pattern--6919fb4a-2c52-4301-8b7b-775cf8d539a6",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3958bf9e-f500-4377-a428-0fd7b3db0dff",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--50cda70a-e619-46fc-9fcd-786ab481039a",
+      "target_ref": "malware--f83a5bbf-c12c-4447-9656-f8f5eae73efd",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--30bf2268-4160-49e9-b85b-c95be6c8e303",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--50cda70a-e619-46fc-9fcd-786ab481039a",
+      "target_ref": "attack-pattern--6cc472aa-3e2d-4180-9385-b9f5e96a83ad",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a7b8b075-e138-4f16-932e-61c7ad73f1f4",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--50cda70a-e619-46fc-9fcd-786ab481039a",
+      "target_ref": "attack-pattern--6919fb4a-2c52-4301-8b7b-775cf8d539a6",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--774c015e-67af-4282-89dd-584e01f46241",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--b89ad00c-5c5b-431b-b602-dbbfda226e55",
+      "target_ref": "malware--f83a5bbf-c12c-4447-9656-f8f5eae73efd",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--281a9df1-18f5-4c5a-a3b8-c0c0d600d84f",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--b89ad00c-5c5b-431b-b602-dbbfda226e55",
+      "target_ref": "attack-pattern--6cc472aa-3e2d-4180-9385-b9f5e96a83ad",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--2fd52877-b552-40aa-ad5f-62e779822ada",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--b89ad00c-5c5b-431b-b602-dbbfda226e55",
+      "target_ref": "attack-pattern--6919fb4a-2c52-4301-8b7b-775cf8d539a6",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6a11c47a-b930-48a8-b8cb-58c682055bac",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--fc007854-9af9-4159-909a-3f94ce170c2b",
+      "target_ref": "malware--f83a5bbf-c12c-4447-9656-f8f5eae73efd",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--cb62b88b-0baf-43f3-9fd9-77101a53fb5b",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--fc007854-9af9-4159-909a-3f94ce170c2b",
+      "target_ref": "attack-pattern--6cc472aa-3e2d-4180-9385-b9f5e96a83ad",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--5be994fd-6a9f-4e08-bac9-2060b8ae7a0c",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--126e7842-350e-4bf3-90d7-0e8a1622feb0",
+      "target_ref": "malware--f83a5bbf-c12c-4447-9656-f8f5eae73efd",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--adc56656-eae4-4797-b41c-7122abc2f2f5",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--126e7842-350e-4bf3-90d7-0e8a1622feb0",
+      "target_ref": "attack-pattern--6cc472aa-3e2d-4180-9385-b9f5e96a83ad",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--97c49e48-aabd-45c5-81fc-0f649c027d53",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--8e815e90-a1ea-4802-8938-1e007d097895",
+      "target_ref": "malware--f83a5bbf-c12c-4447-9656-f8f5eae73efd",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e73850e4-dd0a-43e1-8cb4-3adbc87f699a",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--8e815e90-a1ea-4802-8938-1e007d097895",
+      "target_ref": "attack-pattern--6cc472aa-3e2d-4180-9385-b9f5e96a83ad",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f6874e55-be81-4a0a-837e-7cfff0b8f8a0",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--bb330320-579f-4571-b0fc-90beebcc7daa",
+      "target_ref": "malware--f83a5bbf-c12c-4447-9656-f8f5eae73efd",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9603a751-a617-4e46-a097-51bf7a1a9c9c",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--bb330320-579f-4571-b0fc-90beebcc7daa",
+      "target_ref": "attack-pattern--6cc472aa-3e2d-4180-9385-b9f5e96a83ad",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9e09302c-0ec4-456b-8829-b536988efc59",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--bb330320-579f-4571-b0fc-90beebcc7daa",
+      "target_ref": "attack-pattern--6919fb4a-2c52-4301-8b7b-775cf8d539a6",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--cc0808d5-9271-4b01-a0da-61600d93069b",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--51450be9-17f0-492e-9d12-98b3cb6f12cc",
+      "target_ref": "malware--f83a5bbf-c12c-4447-9656-f8f5eae73efd",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--151ed4e6-f0b3-4ae8-abc6-c95e746c57bf",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--51450be9-17f0-492e-9d12-98b3cb6f12cc",
+      "target_ref": "attack-pattern--6cc472aa-3e2d-4180-9385-b9f5e96a83ad",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--58a30184-973d-41e7-a9e4-2d32a5254aab",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--51450be9-17f0-492e-9d12-98b3cb6f12cc",
+      "target_ref": "attack-pattern--6919fb4a-2c52-4301-8b7b-775cf8d539a6",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--4f63277c-27dd-4e6d-a86a-f19945add1bd",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--c9d52fa1-343c-493d-b451-f647ca2a3380",
+      "target_ref": "malware--f83a5bbf-c12c-4447-9656-f8f5eae73efd",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--21ddf96d-1ae5-4136-ac11-11139633aaf7",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "indicator--c9d52fa1-343c-493d-b451-f647ca2a3380",
+      "target_ref": "attack-pattern--6cc472aa-3e2d-4180-9385-b9f5e96a83ad",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--aa56b013-0357-42e5-a2bf-5ca58a5ec600",
+      "created": "2024-03-01T00:00:00Z",
+      "modified": "2024-03-01T00:00:00Z",
+      "relationship_type": "uses",
+      "source_ref": "malware--5c75f250-0258-4e5d-8ded-68961a571c42",
+      "target_ref": "malware--4e034d89-4a49-4dd3-b666-72b039af770c",
+      "description": "DarkViper RAT is delivered via DarkViper Loader as first-stage dropper.",
+      "created_by_ref": "identity--c3b32fdd-d738-4e69-9948-1e32c1f71486"
+    }
+  ]
+}
