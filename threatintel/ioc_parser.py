@@ -16,7 +16,8 @@ import csv
 import io
 import json
 import re
-import xml.etree.ElementTree as ET
+import defusedxml.ElementTree as ET
+from defusedxml.common import DefusedXmlException
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -501,9 +502,11 @@ def parse_openioc(
     metadata: Dict[str, Any] = {"format": "openioc", "source_file": path}
 
     try:
+        # defusedxml blocks external entities and exponential entity expansion
+        # (XXE / billion laughs) while keeping the ElementTree API.
         tree = ET.parse(path)
         root = tree.getroot()
-    except ET.ParseError as exc:
+    except (ET.ParseError, DefusedXmlException) as exc:
         raise ValueError(f"OpenIOC XML parse error: {exc}") from exc
 
     # Handle namespace
