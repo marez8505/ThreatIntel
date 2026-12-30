@@ -394,7 +394,7 @@ class ReportGenerator:
 
     def __init__(self, title: str = "ThreatIntel — Threat Intelligence Report"):
         self.title = title
-        self._env = Environment(loader=BaseLoader())
+        self._env = Environment(loader=BaseLoader(), autoescape=True)
 
     def generate_html(
         self,
